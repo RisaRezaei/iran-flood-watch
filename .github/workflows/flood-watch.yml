@@ -1,9 +1,8 @@
 name: Flood watch
 
 # Checks whether GloFAS or any of the seven rain ensembles has published a new run and updates
-# only then. GitHub's schedule starts it four times an hour; GitHub often delays or skips
-# scheduled runs, so more slots mean fewer long gaps. An outside scheduler can also start it
-# (workflow_dispatch) to make the timing regular.
+# only then. cron-job.org starts it every 10 minutes through the API (workflow_dispatch).
+# GitHub's own schedule below is a backup: GitHub often delays or skips scheduled runs.
 on:
   workflow_dispatch:
     inputs:
