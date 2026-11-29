@@ -1,4 +1,4 @@
-Iran Flood Watch — updated 29 Nov 2026, 22:00 (Tehran time)
+Iran Flood Watch — updated 30 Nov 2026, 00:00 (Tehran time)
 River model: GloFAS v4, run 2026-11-28 00 UTC
 Rain models (7): ECMWF IFS ENS 2026-11-29 06 UTC; ECMWF AIFS ENS 2026-11-29 06 UTC; Google WeatherNext 2 2026-11-29 00 UTC; NOAA GEFS 2026-11-29 06 UTC; DWD ICON-EPS 2026-11-29 12 UTC; ECCC GEPS 2026-11-29 12 UTC; Met Office MOGREPS-G 2026-11-29 06 UTC
 Rivers: 0 severe, 0 high, 0 moderate, 29 normal
