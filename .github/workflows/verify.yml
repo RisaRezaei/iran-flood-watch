@@ -1,0 +1,41 @@
+name: Verify
+
+# Scores the warning thresholds on past floods. Results go to the verify-data branch.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'Which step to run'
+        type: choice
+        options: [reports]
+        default: reports
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run step
+        run: |
+          mkdir -p out
+          case "${{ inputs.step }}" in
+            reports) node tools/verify/fetch-reports.mjs out/reports ;;
+          esac
+      - name: Save to verify-data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin verify-data && git worktree add vd origin/verify-data || { git worktree add --detach vd && cd vd && git checkout --orphan tmp && git rm -rq . ; cd ..; }
+          cp -r out/* vd/
+          cd vd && git add -A && git commit -qm "Verification data: ${{ inputs.step }}" && git push origin HEAD:verify-data
