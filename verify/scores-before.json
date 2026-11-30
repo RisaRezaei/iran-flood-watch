@@ -2285,6 +2285,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2019-03-14",
+     "daysBeforeOnset": 3,
      "maxLeadArchived": 4
     }
    ]
@@ -2308,6 +2310,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2019-03-22",
+     "daysBeforeOnset": 3,
      "maxLeadArchived": 4
     }
    ]
@@ -2331,6 +2335,8 @@
       "7": 0
      },
      "warnedDaysAhead": 2,
+     "firstIssued": "2019-03-30",
+     "daysBeforeOnset": 1,
      "maxLeadArchived": 4
     },
     {
@@ -2345,6 +2351,8 @@
       "7": 0
      },
      "warnedDaysAhead": 3,
+     "firstIssued": "2019-03-29",
+     "daysBeforeOnset": 2,
      "maxLeadArchived": 4
     }
    ]
@@ -2368,6 +2376,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2020-01-07",
+     "daysBeforeOnset": 3,
      "maxLeadArchived": 4
     },
     {
@@ -2382,6 +2392,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2020-01-06",
+     "daysBeforeOnset": 4,
      "maxLeadArchived": 4
     },
     {
@@ -2396,6 +2408,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2020-01-07",
+     "daysBeforeOnset": 3,
      "maxLeadArchived": 4
     }
    ]
@@ -2419,6 +2433,8 @@
       "7": 1
      },
      "warnedDaysAhead": 7,
+     "firstIssued": "2021-12-28",
+     "daysBeforeOnset": 4,
      "maxLeadArchived": 7
     }
    ]
@@ -2442,6 +2458,8 @@
       "7": 0
      },
      "warnedDaysAhead": 0,
+     "firstIssued": null,
+     "daysBeforeOnset": null,
      "maxLeadArchived": 7
     }
    ]
@@ -2465,6 +2483,8 @@
       "7": 0
      },
      "warnedDaysAhead": 3,
+     "firstIssued": "2022-07-26",
+     "daysBeforeOnset": 3,
      "maxLeadArchived": 7
     }
    ]
@@ -2488,6 +2508,8 @@
       "7": 0
      },
      "warnedDaysAhead": 0,
+     "firstIssued": null,
+     "daysBeforeOnset": null,
      "maxLeadArchived": 7
     }
    ]
@@ -2515,6 +2537,8 @@
       "7": 2
      },
      "warnedDaysAhead": 7,
+     "firstIssued": "2024-02-22",
+     "daysBeforeOnset": 4,
      "maxLeadArchived": 7
     },
     {
@@ -2529,6 +2553,8 @@
       "7": 1
      },
      "warnedDaysAhead": 7,
+     "firstIssued": "2024-02-22",
+     "daysBeforeOnset": 4,
      "maxLeadArchived": 7
     },
     {
@@ -2543,6 +2569,8 @@
       "7": 1
      },
      "warnedDaysAhead": 7,
+     "firstIssued": "2024-02-20",
+     "daysBeforeOnset": 6,
      "maxLeadArchived": 7
     }
    ]
@@ -2571,6 +2599,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2026-11-03",
+     "daysBeforeOnset": 2,
      "maxLeadArchived": 7
     },
     {
@@ -2585,6 +2615,8 @@
       "7": 0
      },
      "warnedDaysAhead": 2,
+     "firstIssued": "2026-11-05",
+     "daysBeforeOnset": 0,
      "maxLeadArchived": 7
     },
     {
@@ -2599,6 +2631,8 @@
       "7": 0
      },
      "warnedDaysAhead": 0,
+     "firstIssued": null,
+     "daysBeforeOnset": null,
      "maxLeadArchived": 7
     },
     {
@@ -2613,6 +2647,8 @@
       "7": 0
      },
      "warnedDaysAhead": 4,
+     "firstIssued": "2026-11-06",
+     "daysBeforeOnset": -1,
      "maxLeadArchived": 7
     }
    ]

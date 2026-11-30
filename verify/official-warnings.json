@@ -1,0 +1,28 @@
+{
+ "about": "Warnings the Iran Meteorological Organization (IRIMO) issued before the recent named floods, as reported in Iranian news. IRIMO warnings cover provinces or parts of them; Iran Flood Watch warns for single sites. Dates are Gregorian; the Persian date reported is given alongside. 'firstWarning' is the earliest IRIMO warning found that covered the flooded area for those days; 'daysBefore' counts from it to the first flood day.",
+ "events": [
+  {"id": "2019-03-golestan", "flood": "2019-03-17", "firstWarning": "2019-03-16", "faDate": "25 Esfand 1397", "daysBefore": 1, "level": "warning notice (level not reported)",
+   "note": "Golestan's regional water company called the notice late: it reached them on 25 Esfand; rain began the night of 26 Esfand and peaked on 27-28 Esfand.",
+   "sources": ["https://www.sharghdaily.com/بخش-%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87-100/219527-%D8%A7%D8%B1-%D8%AF%D8%B1", "https://donya-e-eqtesad.com/fa/tiny/news-3511460"]},
+  {"id": "2019-03-shiraz", "flood": "2019-03-25", "firstWarning": "2019-03-24", "faDate": "4 Farvardin 1398", "daysBefore": 1, "level": "notice naming Fars for floods on 5 Farvardin (yellow for the earlier system)",
+   "sources": ["https://tejaratnews.com/?p=362113", "https://www.eghtesadonline.com/fa/news/831935/فارس-دوباره-بارانی-می-شود"]},
+  {"id": "2019-04-lorestan", "flood": "2019-04-01", "firstWarning": "2019-03-30", "faDate": "10 Farvardin 1398", "daysBefore": 2, "level": "flood likely in Lorestan and Khuzestan on 11-12 Farvardin",
+   "sources": ["https://www.entekhab.ir/fa/amp/news/467734", "https://fararu.com/fa/news/394827/"]},
+  {"id": "2020-01-sistan", "flood": "2020-01-10", "firstWarning": "2020-01-08", "faDate": "18 Dey 1398", "daysBefore": 2, "level": "provincial warning of heavy to very heavy rain",
+   "sources": ["https://www.entekhab.ir/fa/amp/news/523006"]},
+  {"id": "2022-01-south", "flood": "2021-12-30", "firstWarning": "2021-12-29", "faDate": "8 Dey 1400", "daysBefore": 1, "level": "orange (14 provinces, Sistan and Baluchestan from 9 Dey)",
+   "note": "Chabahar's heaviest rain fell on 9 Dey (30 December), before the 1 January start given by the IFRC report.",
+   "sources": ["https://aftabnews.ir/fa/news/745844/هشدار-نارنجی-هواشناسی-برف-و-باران-شدید-در-14-استان", "https://tasnimnews.ir/2635104"]},
+  {"id": "2022-07-estahban", "flood": "2022-07-22", "firstWarning": "2022-07-20", "faDate": "29 Tir 1401", "daysBefore": 2, "level": "disputed: showers and thunderstorms in Fars; the provincial crisis office says it was not orange, the Red Crescent says orange without a place",
+   "note": "IRIMO measured 0.7 mm in Estahban city that day; the storm hit the Roudbal valley.",
+   "sources": ["https://donya-e-eqtesad.com/fa/tiny/news-3884326", "https://www.etemadonline.com/بخش-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-23/565289", "https://fararu.com/fa/news/563958/"]},
+  {"id": "2022-07-tehran", "flood": "2022-07-27", "firstWarning": "2022-07-23", "faDate": "1 Mordad 1401", "daysBefore": 4, "level": "orange, then red the next day (monsoon storms); orange for the northern heights of Tehran before the flood",
+   "sources": ["https://www.sharghdaily.com/بخش-%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87-100/851926", "https://www.asriran.com/fa/news/851828", "https://www.kojaro.com/2022/7/28/193802/imamzadeh-davood-flood-damage/"]},
+  {"id": "2022-07-firuzkuh", "flood": "2022-07-29", "firstWarning": "2022-07-23", "faDate": "1 Mordad 1401", "daysBefore": 6, "level": "orange for Tehran province (same monsoon warnings)",
+   "sources": ["https://www.hamshahrionline.ir/news/693746", "https://www.kojaro.com/2022/7/28/193800/flood-danger-tonight-tehran/"]},
+  {"id": "2024-02-sistan", "flood": "2024-02-25", "firstWarning": "2024-02-24", "faDate": "5 Esfand 1402", "daysBefore": 1, "level": "orange for three days from 6 Esfand; new orange on 8 Esfand; red later",
+   "sources": ["https://www.sharghdaily.com/بخش-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-54/921109"]},
+  {"id": "2026-11-west", "flood": "2026-11-05", "firstWarning": "2026-11-03", "faDate": "12-13 Aban 1405", "daysBefore": 2, "level": "orange for Kermanshah from 13 Aban; crisis office on 13 Aban: floods certain in north Khuzestan, south Lorestan and northern Tehran; first red of the year on 15 Aban for Saturday 17 Aban (Lorestan south and east, Khuzestan, Kurdistan)",
+   "sources": ["https://www.mehrnews.com/news/6999188", "https://aftabnews.ir/fa/news/1075678/", "https://www.mehrnews.com/news/7001910"]}
+ ]
+}

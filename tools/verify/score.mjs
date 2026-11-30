@@ -127,6 +127,7 @@ if (fdir) {
     F.sites.forEach((sid, k) => {
       const D = data[`rain:${sid}`], s = D.site;
       const leads = {};
+      let earliest = null; // earliest forecast issue day that showed Moderate or above on a flood day
       for (let L = 1; L <= 7; L++) {
         let best = 0;
         for (let n = day(ev.from) - 1; n <= day(ev.to) + 1; n++) {
@@ -145,13 +146,13 @@ if (fdir) {
             const share = (pick, thr) => { const xs = vals.map(pick).filter((x) => x != null); return xs.length ? xs.filter((x) => x > thr[rp]).length / xs.length : 0; };
             const m = rp === 'rp2' ? modF('rain', n) : 1, sc = (t) => ({ ...t, rp2: t.rp2 * m });
             const sh = Math.max(share((v) => v.p1, sc(s.thr)), share((v) => v.p3, sc(s.thr3)), share((v) => v.e1, sc(s.thrE)), share((v) => v.e3, sc(s.thrE3)));
-            if (sh >= minP) { best = Math.max(best, lev); break; }
+            if (sh >= minP) { best = Math.max(best, lev); if (earliest == null || n - L < earliest) earliest = n - L; break; }
           }
         }
         leads[L] = best;
       }
       const maxLead = Object.entries(leads).filter(([, l]) => l >= 1).map(([L]) => +L).reduce((a, b) => Math.max(a, b), 0);
-      out.sites.push({ key: `rain:${sid}`, leads, warnedDaysAhead: maxLead, maxLeadArchived: Math.max(0, ...models.map((mm) => Math.max(0, ...Object.values(F.models[mm][k]).flatMap((o) => Object.keys(o).filter((kk) => kk.startsWith('precipitation_previous')).map((kk) => +kk.slice(-1)))))) });
+      out.sites.push({ key: `rain:${sid}`, leads, warnedDaysAhead: maxLead, firstIssued: earliest == null ? null : iso(earliest), daysBeforeOnset: earliest == null ? null : day(ev.from) - earliest, maxLeadArchived: Math.max(0, ...models.map((mm) => Math.max(0, ...Object.values(F.models[mm][k]).flatMap((o) => Object.keys(o).filter((kk) => kk.startsWith('precipitation_previous')).map((kk) => +kk.slice(-1)))))) });
     });
     res.forecasts.push(out);
   }
