@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Copyright © 2026 Parisa Abbasalizadehrezaei. All rights reserved. See LICENSE.
-// Builds docs/verify.html, the accuracy page, from verify/scores.json (the live rule) and
-// verify/scores-before.json (Moderate at the full 2-year level).
+// Builds docs/verify.html, the accuracy page, from verify/scores.json (the live rule),
+// verify/scores-before.json (Moderate at the full 2-year level) and verify/storm-risk.json
+// (the summer storm-risk check).
 //   node tools/verify/build-page.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -12,6 +13,7 @@ const events = (await j('verify/events-recent.json')).events;
 const sites = await j('src/sites.json');
 const eric = await j('verify/eric.json');
 const official = (await j('verify/official-warnings.json')).events;
+const storm = await j('verify/storm-risk.json');
 
 const siteName = (key) => {
   const [kind, id] = key.split(':');
@@ -25,11 +27,16 @@ const rows = [];
 for (const ev of now.recent) {
   const evOld = old.recent.find((e) => e.id === ev.id);
   const fc = (now.forecasts || []).find((f) => f.id === ev.id);
+  const st = storm.recent.find((e) => e.id === ev.id);
   for (const s of ev.sites) {
     const f = fc && fc.sites.find((x) => x.key === s.key);
+    // the summer storm-risk check is Moderate-only and runs April–September at rain points
+    const sf = st && st.sites.find((x) => x.key === s.key);
+    const byStorm = !!(sf && sf.flagged);
     rows.push({
       id: ev.id, label: ev.label, from: ev.from, to: ev.to, source: ev.source, key: s.key, kind: s.key.split(':')[0], name: siteName(s.key),
-      level: s.level, levelBefore: evOld.sites.find((x) => x.key === s.key).level,
+      level: Math.max(s.level, byStorm ? 1 : 0), levelRain: s.level, byStorm, vapour: sf ? { max: sf.vapourMax, thr: sf.threshold } : null,
+      levelBefore: evOld.sites.find((x) => x.key === s.key).level,
       models: f ? fc.models.map((m) => MODEL[m] || m) : null, ahead: f ? f.warnedDaysAhead : null, archive: f ? f.maxLeadArchived : null, leads: f ? f.leads : null,
     });
   }
@@ -53,6 +60,7 @@ const D = {
   split: { before: old.split, now: now.split },
   period: now.period, years: now.years, factor: now.moderateFactor,
   ground: now.ground,
+  storm: { all: { rain: storm.warm.live, both: storm.warm.both }, test: { rain: storm.test.live, both: storm.test.both }, alone: storm.warm.risk, chance: storm.warm.chance },
 };
 // head-to-head 1: Iran Meteorological Organization warnings vs our archived forecasts
 const dayN = (s) => Math.round(Date.parse(`${s}T00:00:00Z`) / 864e5);
@@ -72,6 +80,10 @@ const nRecent = rows.length, hitsNow = hitN(rows, 'level'), hitsBefore = hitN(ro
 const fcRows = rows.filter((r) => r.models && r.models.length >= 5);
 const maxAhead = Math.max(...fcRows.map((r) => r.ahead));
 const sNow = D.season.now, sOld = D.season.before;
+const summerRows = rows.filter((r) => r.id.startsWith('2022-07'));
+const summerHit = summerRows.filter((r) => r.level >= 1), summerMiss = summerRows.filter((r) => r.level < 1);
+const SW = storm.warm, ST = storm.test;
+const est = summerMiss[0];
 const R = D.overall, SP = D.split;
 
 const interp = (pts, x) => { const p = [...pts].sort((a, b) => a.x - b.x); for (let i = 1; i < p.length; i++) if (x <= p[i].x) { const t = (x - p[i - 1].x) / (p[i].x - p[i - 1].x); return p[i - 1].y + t * (p[i].y - p[i - 1].y); } return p.at(-1).y; };
@@ -91,7 +103,7 @@ const tableRows = rows.map((r) => {
     : !r.models ? '<td class="na">no archive</td>'
       : `<td>${r.ahead ? `<b>${r.ahead} day${r.ahead > 1 ? 's' : ''}</b> ahead` : '<b>not warned</b>'}<small>${r.models.length > 1 ? `${r.models.length} models` : `${r.models[0]} only`}, archive reaches ${r.archive} days</small></td>`;
   return `<tr${first ? ' class="first"' : ''}>${first ? `<th rowspan="${n}" scope="rowgroup"><span>${fmtRange(r.from, r.to)}</span>${esc(r.label)}</th>` : ''}
-    <td>${esc(r.name)}<small>${r.kind === 'river' ? 'river site' : 'rain point'}</small></td><td>${chip(r.level)}${r.levelBefore !== r.level ? '<small>new rule; Normal before</small>' : ''}</td>${fcCell}</tr>`;
+    <td>${esc(r.name)}<small>${r.kind === 'river' ? 'river site' : 'rain point'}</small></td><td>${chip(r.level)}${r.byStorm && r.levelRain < 1 ? '<small>summer storm check; Normal with rain alone</small>' : r.levelBefore !== r.level ? '<small>new rule; Normal before</small>' : ''}</td>${fcCell}</tr>`;
 }).join('\n');
 
 const html = `<!DOCTYPE html>
@@ -205,7 +217,7 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <div class="figs">
       <div><b>${hitsNow}<small> of ${nRecent}</small></b><span>sites hit by named floods since 2019 reached a warning level with the rain or river flow that actually came</span></div>
       <div><b>${maxAhead}<small> days</small></b><span>earliest warning in archived forecasts: Chabahar, Iranshahr and Zahedan before the February 2024 floods</span></div>
-      <div><b>0<small> of 3</small></b><span>summer storm floods in July 2022 were caught; they were too small and short for global weather models</span></div>
+      <div><b>${summerHit.length}<small> of ${summerRows.length}</small></b><span>summer storm floods of July 2022 reach Moderate with the new storm-risk check, none with rain alone${summerMiss.length ? `; ${summerMiss.map((r) => r.name).join(', ')} is still missed` : ''}</span></div>
     </div>
   </div>
 
@@ -232,7 +244,7 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <p>DesInventar, the UN disaster-loss database, lists ${D.overall.now.rain.all.floods} floods in the counties of the ${sites.rain.length} rain points and ${D.overall.now.river.all.floods} in those of the ${sites.river.length} river sites from ${D.period[0].slice(0, 4)} to ${D.period[1].slice(0, 4)}, most of them small and local. A flood counts as caught when the site reached Moderate within a day of it (three days for rivers).</p>
     <div class="cols">
       <div class="prose">
-        <p><b>Wet-season floods are caught far more often than summer ones.</b> From October to March, ${pct(sNow.cold[0] / sNow.cold[1])} of the floods near a rain point had a warning with the rain that fell (${pct(sOld.cold[0] / sOld.cold[1])} under the old rule). From April to September it is ${pct(sNow.warm[0] / sNow.warm[1])}: summer floods come from thunderstorms a few kilometres across, which a 25-km model grid smooths away.</p>
+        <p><b>Wet-season floods are caught far more often than summer ones.</b> From October to March, ${pct(sNow.cold[0] / sNow.cold[1])} of the floods near a rain point had a warning with the rain that fell (${pct(sOld.cold[0] / sOld.cold[1])} under the old rule). From April to September it is ${pct(sNow.warm[0] / sNow.warm[1])}: summer floods come from thunderstorms a few kilometres across, which a 25-km model grid smooths away. The <a href="#storm">storm-risk check</a> below gives them a second route.</p>
         <p><b>The link is real, not a seasonal accident.</b> Moving the same alerts to other years in the same season catches ${pct(R.now.rain.seasonalBaseline.pod)} of floods instead of ${pct(R.now.rain.all.pod)}.</p>
         <p><b>Most alerts have no flood report next to them</b> (${pct(R.now.rain.all.far)}). Part of this is real false alarms; part is how incomplete county records are, and how strict the match is: same county, within a day. Read it as an upper bound.</p>
         <p><b>Rivers</b> match less well (${pct(R.now.river.all.pod)} of county floods, ${pct(R.now.river.seasonalBaseline.pod)} by chance): most floods in a river town's county are flash floods from side valleys, not the main river the site watches. The big river floods of 2019 and 2020 were all reached (table above).</p>
@@ -252,6 +264,23 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <details><summary>Numbers behind the curve</summary><table id="sweeptab"></table></details>
   </section>
 
+  <section id="storm">
+    <h2>Summer storm risk: moist air and rain</h2>
+    <p>A summer storm can drop a month's rain on one valley in an hour while the city grid point gets a few millimetres, so the daily rain totals behind the other checks almost never reach a warning level in summer: they caught ${SW.live.hits} of the ${SW.live.floods} April–September county floods. Storms need water in the air. From April to September a rain point now also reaches Moderate when the air above the city holds more water than on 98% of days in that month (total column water vapour, the day's highest hour) and at least half of the members bring the city 1 mm of rain or more. It is a Moderate-only signal: it says storms are likely in very moist air, not where they will break. IRIMO's summer warnings rest on the same ingredients.</p>
+    <div class="cols">
+      <div class="prose">
+        <p><b>It catches summer floods the rain checks miss.</b> With the storm check added, ${SW.both.hits} of the ${SW.both.floods} April–September floods had a warning instead of ${SW.live.hits}. On ${ST.both.floods} floods in 2001–2009 it went from ${ST.live.hits} to ${ST.both.hits}.</p>
+        <p><b>The link is real.</b> On its own the check catches ${pct(SW.risk.pod)} of summer floods; moving the same flagged days to other years catches ${pct(storm.warm.chance)}.</p>
+        <p><b>The cost.</b> About ${(SW.both.alertsPerSiteYear - SW.live.alertsPerSiteYear).toFixed(1)} more Moderate alert a city a year (${SW.live.alertsPerSiteYear.toFixed(1)} → ${SW.both.alertsPerSiteYear.toFixed(1)}), and a slightly smaller share of alerts next to a flood report: ${(100 * (1 - SW.live.far)).toFixed(1)}% → ${(100 * (1 - SW.both.far)).toFixed(1)}% (2001–2009: ${(100 * (1 - ST.live.far)).toFixed(1)}% → ${(100 * (1 - ST.both.far)).toFixed(1)}%).</p>
+        <p><b>July 2022.</b> ${summerHit.map((r) => r.name).join(' and ')} reach Moderate; the air there held ${summerHit.map((r) => `${r.vapour.max} mm`).join(' and ')} of water against July levels of ${summerHit.map((r) => `${r.vapour.thr}`).join(' and ')} mm.${est ? ` ${est.name} does not: ${est.vapour.max} mm against ${est.vapour.thr} mm at its grid point.` : ''}</p>
+      </div>
+      <figure style="margin-top:0"><div class="legend"><span><i style="background:#9085e9"></i>Rain checks only</span><span><i style="background:#19a89a"></i>With the storm check</span></div>
+        <svg id="stormbars" role="img" aria-label="Share of April to September county floods with a warning, with and without the storm check"></svg>
+        <figcaption>April–September floods within reach of the ${sites.rain.length} rain points, with the rain and water vapour that came (ERA5).</figcaption></figure>
+    </div>
+    <p style="margin-top:18px">The fit years 1992–2000 favoured the ${storm.fitPick.p * 100}th percentile with ${storm.fitPick.r} mm of rain; the live check uses the ${storm.rule.p * 100}th with ${storm.rule.r} mm, which did as well on 2001–2009 (${ST.both.hits} against ${storm.fitPick.test.hits} of ${ST.both.floods} floods) and asks the models only whether it rains, not how much: storm rain amounts are what global models get most wrong. Live, the water vapour comes from the ECMWF ensemble mean, which smooths a surge seen far ahead; how many days ahead the forecasts see these surges is not tested yet.</p>
+  </section>
+
   <section id="others">
     <h2>Against other warning systems</h2>
     <p>Two head-to-head tests on the same Iranian floods. Numbers published by other systems use other flood records, regions and time windows, so they cannot be compared with ours directly.</p>
@@ -263,7 +292,7 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
         <td><b>${r.daysBefore} day${r.daysBefore > 1 ? 's' : ''}</b><small>${esc(r.level)}</small><small>${r.sources.map((u, i) => `<a href="${esc(u)}" rel="noopener">source ${i + 1}</a>`).join(' · ')}</small></td>
         <td>${r.best != null ? `<b>${r.best} day${r.best > 1 ? 's' : ''}</b>` : '<b>not warned</b>'}<small>${r.models > 1 ? `${r.models} models` : 'JMA only'}${r.ours.length > 1 ? ': ' + r.ours.map((x) => `${esc(x.name)} ${x.days != null ? x.days : '–'}`).join(', ') : ''}</small></td></tr>`).join('')}</tbody>
     </table>
-    <p style="margin-top:14px">In the winter and spring storms our forecasts warned a site as early as IRIMO or earlier every time, mostly by one to four days; Pol-e Dokhtar in November 2026 was missed while IRIMO's red warning covered south Lorestan. In the July 2022 summer storms IRIMO did better: its forecasters warned whole regions for the monsoon storms that our city points barely saw. The comparison is not even on both sides: IRIMO warns provinces, which are easier to hit, and its false alarms cannot be counted because its warnings are not archived. Rows marked JMA only rest on the one model archived before 2024.</p>
+    <p style="margin-top:14px">In the winter and spring storms our forecasts warned a site as early as IRIMO or earlier every time, mostly by one to four days; Pol-e Dokhtar in November 2026 was missed while IRIMO's red warning covered south Lorestan. In the July 2022 summer storms IRIMO did better: its forecasters warned whole regions for the monsoon storms that our city points barely saw. The storm-risk check above is aimed at that gap; its lead time is not tested yet. The comparison is not even on both sides: IRIMO warns provinces, which are easier to hit, and its false alarms cannot be counted because its warnings are not archived. Rows marked JMA only rest on the one model archived before 2024.</p>
     <h3 class="h3">An EFAS-style index</h3>
     <p>EFAS, Europe's flood warning system, flags flash floods with ERIC: rain weighted by soil wetness over small catchments up to 1000 km², against each catchment's own climate, over up to 24 hours. Rebuilt on the same ERA5 data, each 0.25° cell around a city counts as one catchment and the city is warned when any of its nine cells passes. Both methods are scored the same way.</p>
     <figure><div class="legend"><span><i style="background:#19a89a"></i>Iran Flood Watch (city point, 1- and 3-day rain, wet ground)</span><span><i style="background:#9085e9"></i>EFAS-style (nine cells, 24-hour rain on wet ground)</span></div>
@@ -275,7 +304,7 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
   <section id="limits">
     <h2>What it cannot do yet</h2>
     <div class="limits">
-      <div><h3>Summer thunderstorms</h3><p>Estahban, Imamzadeh Davud and Firuzkuh in July 2022 had almost no rain at the city grid point in ERA5 (0 to 11 mm a day), and the one archived model warned only Firuzkuh, in a single run three days ahead. Global ensembles at about 25 km cannot place a storm a few kilometres wide. Catching these needs radar or satellite rain in near real time.</p></div>
+      <div><h3>Summer thunderstorms</h3><p>Estahban, Imamzadeh Davud and Firuzkuh in July 2022 had almost no rain at the city grid point in ERA5 (0 to 11 mm a day). The storm-risk check now flags the very moist air that came with two of them, but it cannot say which valley will flood, and Estahban stays missed. Global ensembles at about 25 km cannot place a storm a few kilometres wide. Near-real-time satellite rain (PERSIANN PDIR-Now) was tested and missed these storms too; placing them needs radar.</p></div>
       <div><h3>A point, not a county</h3><p>Rain points watch the grid cell over the city. A flood elsewhere in the county, from a storm the city did not get, is a miss here even when the warning was right about the city.</p></div>
       <div><h3>River forecasts are not archived</h3><p>Past GloFAS forecasts are not openly stored, so river sites are scored with the reconstructed flow only: the thresholds are tested, the lead time is not.</p></div>
       <div><h3>Dams</h3><p>Below large dams the real flow follows release decisions the model does not know. Those sites are marked on the map.</p></div>
@@ -287,11 +316,13 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <p><b>Hindcast.</b> For every day from ${D.period[0]} to ${D.period[1]} each site gets the level the live rules would give a perfect forecast: ERA5 daily rain, snow, temperature and soil moisture through the four rain checks (1-day, 3-day, and both on wet ground or snowmelt), and the GloFAS v4 reconstructed river flow against its own 2-, 5- and 20-year floods. Alert days up to two days apart form one alert.</p>
     <p><b>Truth.</b> Flood and flash-flood records from DesInventar Iran (UNDRR), matched to each site by county; records up to two days apart form one flood. Recent floods come from IFRC GO field reports and DREF reports, OCHA via ReliefWeb, the Iranian Red Crescent, and news reports (Anadolu Agency, Al Jazeera), listed per event in <code>verify/events-recent.json</code>.</p>
     <p><b>Forecasts.</b> Open-Meteo Previous Runs API: for each hour, the value forecast by the run one to seven days earlier, for ECMWF IFS, NOAA GFS, DWD ICON, the Met Office, ECCC GEM and JMA, summed into Iran local days.</p>
+    <p><b>Storm risk.</b> ERA5 hourly total column water vapour at each rain point, the highest hour of each Iran local day; its 98th percentile per calendar month over water years 1992–2024 (January–June 2024 is missing from the archive) is stored per site. A day is flagged when it reaches that level and ERA5 has 1 mm of rain or more at the city; scored the same way as the other checks, April–September floods only.</p>
     <p><b>Official warnings.</b> IRIMO's warnings are not archived openly; the first warning for each flood comes from Iranian news reports, linked per row and listed in <code>verify/official-warnings.json</code>.</p>
     <p class="note">Reproduce: the <code>Verify</code> workflow downloads the reports, records, forecasts and the cells around each city to the <code>verify-data</code> branch; then</p>
     <pre>node tools/verify/score.mjs series --forecasts forecasts --moderate 0.8 --out verify/scores.json
 node tools/verify/score.mjs series --forecasts forecasts --out verify/scores-before.json
 node tools/verify/eric.mjs series grid
+node tools/verify/storm-risk.mjs series grid tcwv --centre --rule 0.98,1 --write-sites
 node tools/verify/build-page.mjs</pre>
   </section>
 </main>
@@ -349,6 +380,27 @@ const pct = (v) => Math.round(v * 100) + '%';
       .attr('fill', k === 'now' ? '#19a89a' : '#9085e9')
       .on('mousemove', (ev) => show(\`<b>\${cats.find((c) => c[0] === s)[1]}</b><br>\${k === 'now' ? 'Moderate at 80% of the 2-year rain' : 'Moderate at the 2-year rain'}<br>\${D.season[k][s][0]} of \${D.season[k][s][1]} floods had a warning\`, ev)).on('mouseleave', hide);
     svg.append('text').attr('class', 'val').attr('x', cx).attr('y', y(val) - 7).attr('text-anchor', 'middle').text(pct(val));
+  }));
+})();
+
+// storm check: April–September floods caught, with and without it
+(function () {
+  const cats = [['all', 'All years, 1992–2009'], ['test', 'Test years, 2001–2009']];
+  const W = 480, H = 290, m = { l: 44, r: 10, t: 22, b: 34 };
+  const svg = d3.select('#stormbars').attr('viewBox', \`0 0 \${W} \${H}\`);
+  const x0 = d3.scaleBand().domain(cats.map((c) => c[0])).range([m.l, W - m.r]).padding(0.28);
+  const x1 = d3.scaleBand().domain(['rain', 'both']).range([0, x0.bandwidth()]).padding(0.18);
+  const v = (c, k) => D.storm[c][k].hits / D.storm[c][k].floods;
+  const y = d3.scaleLinear().domain([0, 0.2]).range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'gridl').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'ax').attr('transform', \`translate(\${m.l},0)\`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.0%')).tickSize(0).tickPadding(8)).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'ax').attr('transform', \`translate(0,\${H - m.b})\`).call(d3.axisBottom(x0).tickFormat((k) => cats.find((c) => c[0] === k)[1]).tickSize(0).tickPadding(10)).call((g) => g.select('.domain').attr('stroke', '#24485a'));
+  cats.forEach(([c]) => ['rain', 'both'].forEach((k) => {
+    const val = v(c, k), bw = Math.min(48, x1.bandwidth()), cx = x0(c) + x1(k) + x1.bandwidth() / 2, h = y(0) - y(val), r = Math.min(4, h);
+    svg.append('path').attr('d', \`M\${cx - bw / 2},\${y(0)}V\${y(val) + r}Q\${cx - bw / 2},\${y(val)} \${cx - bw / 2 + r},\${y(val)}H\${cx + bw / 2 - r}Q\${cx + bw / 2},\${y(val)} \${cx + bw / 2},\${y(val) + r}V\${y(0)}Z\`)
+      .attr('fill', k === 'both' ? '#19a89a' : '#9085e9')
+      .on('mousemove', (ev) => show(\`<b>\${cats.find((x) => x[0] === c)[1]}</b><br>\${k === 'both' ? 'With the storm check' : 'Rain checks only'}<br>\${D.storm[c][k].hits} of \${D.storm[c][k].floods} floods had a warning<br>\${D.storm[c][k].alertsPerSiteYear.toFixed(1)} alerts per city per year\`, ev)).on('mouseleave', hide);
+    svg.append('text').attr('class', 'val').attr('x', cx).attr('y', y(val) - 7).attr('text-anchor', 'middle').text(D.storm[c][k].hits + ' of ' + D.storm[c][k].floods);
   }));
 })();
 

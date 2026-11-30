@@ -13,6 +13,8 @@ import { landState, effective, RAIN_MODERATE } from '../../src/climate.mjs';
 const args = process.argv.slice(2);
 const [sdir, gdir, tdir] = args;
 const outFile = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'verify/storm-risk.json';
+const CENTRE = args.includes('--centre');
+const FIX = args.includes('--rule') ? args[args.indexOf('--rule') + 1].split(',').map(Number) : null; // e.g. --rule 0.98,1
 const sites = JSON.parse(await readFile('src/sites.json', 'utf8')).rain;
 const truth = JSON.parse(await readFile('verify/truth-desinventar.json', 'utf8'));
 const recent = JSON.parse(await readFile('verify/events-recent.json', 'utf8')).events;
@@ -41,7 +43,8 @@ for (const s of sites) {
   for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (a || b) {
     try { const g = JSON.parse(await readFile(`${gdir}/cell-${key(s.glat + a * 0.25, s.glon + b * 0.25)}.json`, 'utf8')); cells.push({ d0: day(g.time0), p: g.p }); } catch { /* missing */ }
   }
-  const blockRain = (n) => Math.max(0, ...cells.map((c) => c.p[n - c.d0] ?? 0));
+  // --centre: rain at the city cell only (what the live system forecasts), else the 3 × 3 block
+  const blockRain = (n) => Math.max(0, ...(CENTRE ? cells.slice(0, 1) : cells).map((c) => c.p[n - c.d0] ?? 0));
   // water vapour and its monthly percentiles over the climate period
   const t0 = day(tv.time0);
   const vap = (n) => tv.max[n - t0];
@@ -94,13 +97,15 @@ for (const g of grid) console.log(`  p${(g.p * 100).toFixed(1)} rain>=${g.r}: fi
 // pick on the fit years: best share of warm floods caught per alert above chance, among settings with ≤ 1 alert a site a year
 const ok = grid.filter((g) => g.fit.alertsPerSiteYear <= 1 && g.fit.alerts > 0);
 const pick = ok.sort((a, b) => (b.fit.hits / Math.max(1, b.fit.alerts)) * Math.sqrt(b.fit.pod) - (a.fit.hits / Math.max(1, a.fit.alerts)) * Math.sqrt(a.fit.pod))[0];
-const opt = { p: pick.p, r: pick.r };
-console.log(`\npicked on 1992-2000: p${opt.p * 100} rain>=${opt.r}`);
+const opt = FIX ? { p: FIX[0], r: FIX[1] } : { p: pick.p, r: pick.r };
+console.log(`\n${FIX ? 'fixed' : 'picked on 1992-2000'}: p${opt.p * 100} rain>=${opt.r}${CENTRE ? ' at the city' : ' in the block'}`);
 const res = {
-  rule: opt, grid,
+  rule: { ...opt, rainAt: CENTRE ? 'city cell' : '3 × 3 block', chosen: FIX ? 'fixed' : 'fit years' }, grid,
   warm: { live: score('live', opt, ...ALL, true), risk: score('risk', opt, ...ALL, true), both: score('both', opt, ...ALL, true), chance: chance(opt, ...ALL) },
   test: { live: score('live', opt, ...TEST, true), both: score('both', opt, ...TEST, true), risk: score('risk', opt, ...TEST, true) },
   allFloods: { live: score('live', opt, ...ALL), both: score('both', opt, ...ALL) },
+  // what the fit years alone would have picked, scored on the test years
+  fitPick: { p: pick.p, r: pick.r, test: score('both', { p: pick.p, r: pick.r }, ...TEST, true) },
 };
 for (const [k, v] of Object.entries(res.warm)) console.log(`warm ${k}:`, JSON.stringify(v));
 for (const [k, v] of Object.entries(res.test)) console.log(`test warm ${k}:`, JSON.stringify(v));
@@ -116,3 +121,24 @@ res.recent = recent.map((ev) => ({ id: ev.id, sites: ev.sites.filter((k) => k.st
 }) }));
 for (const e of res.recent) console.log('recent', e.id, e.sites.map((x) => `${x.key.slice(5)}=${x.flagged ? 'FLAG' : '-'}(${x.vapourMax}/${x.threshold})`).join(' '));
 await writeFile(outFile, JSON.stringify(res, null, 1));
+
+// --write-sites: store the rule's monthly vapour levels for the live check in src/sites.json, with
+// the days a year that reach Moderate once the storm check is added (perfect forecast, climate period)
+if (args.includes('--write-sites')) {
+  const all = JSON.parse(await readFile('src/sites.json', 'utf8'));
+  let years = 0;
+  for (let y = +CLIMATE[0].slice(0, 4); y < +CLIMATE[1].slice(0, 4); y++) years++;
+  for (const s of all.rain) {
+    if (!S[s.id]) continue;
+    let n = 0;
+    for (let d = day(CLIMATE[0]); d <= day(CLIMATE[1]); d++) n += S[s.id].live(d) || risk(s.id, d, opt);
+    s.storm = {
+      vapour: Object.fromEntries(WARM.map((m) => [m, +thrFor(s.id, m, opt.p).toFixed(1)])),
+      alertDaysPerYear: +(n / years).toFixed(2),
+    };
+  }
+  all.info.stormRule = 'rain points, April–September: Moderate' + ` when the day's highest total column water vapour reaches ` +
+    `the ${opt.p * 100}th percentile of that month (ERA5, water years ${+CLIMATE[0].slice(0, 4) + 1}–${CLIMATE[1].slice(0, 4)}) and the models bring at least ${opt.r} mm of rain to the city`;
+  await writeFile('src/sites.json', JSON.stringify(all, null, 1));
+  console.log(`wrote storm levels for ${all.rain.filter((s) => s.storm).length} rain points to src/sites.json`);
+}

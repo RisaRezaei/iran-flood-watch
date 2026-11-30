@@ -9,7 +9,8 @@
   "method": "Gumbel (L-moments) on water-year (Oct–Sep) maxima of daily values (rain: 1-day and 3-day totals)",
   "popSource": "JRC GHSL GHS-POP R2023A, epoch 2025, 30 arc-seconds",
   "groundMethod": "E = soil-wetness share × (liquid rain + degree-day snowmelt); Gumbel return levels of 1-day and 3-day E from ERA5",
-  "moderateRule": "rain points: Moderate from 0.8 × the 2-year level (scored on 1992–2009 reported floods)"
+  "moderateRule": "rain points: Moderate from 0.8 × the 2-year level (scored on 1992–2009 reported floods)",
+  "stormRule": "rain points, April–September: Moderate when the day's highest total column water vapour reaches the 98th percentile of that month (ERA5, water years 1992–2024) and the models bring at least 1 mm of rain to the city"
  },
  "river": [
   {
@@ -1244,6 +1245,17 @@
     "rainOnly": 1.61,
     "withGround": 2.67,
     "live": 4.7
+   },
+   "storm": {
+    "vapour": {
+     "4": 18.4,
+     "5": 20.4,
+     "6": 21.7,
+     "7": 25.7,
+     "8": 24.2,
+     "9": 19.5
+    },
+    "alertDaysPerYear": 6.58
    }
   },
   {
@@ -1345,6 +1357,17 @@
     "rainOnly": 2,
     "withGround": 3.09,
     "live": 5.06
+   },
+   "storm": {
+    "vapour": {
+     "4": 21.2,
+     "5": 21.2,
+     "6": 19,
+     "7": 27.2,
+     "8": 27.3,
+     "9": 19.2
+    },
+    "alertDaysPerYear": 6.64
    }
   },
   {
@@ -1446,6 +1469,17 @@
     "rainOnly": 2.06,
     "withGround": 2.3,
     "live": 3.67
+   },
+   "storm": {
+    "vapour": {
+     "4": 21.3,
+     "5": 21.9,
+     "6": 22.3,
+     "7": 30.8,
+     "8": 29.7,
+     "9": 19.4
+    },
+    "alertDaysPerYear": 5.15
    }
   },
   {
@@ -1547,6 +1581,17 @@
     "rainOnly": 1.82,
     "withGround": 2.97,
     "live": 5.58
+   },
+   "storm": {
+    "vapour": {
+     "4": 23.6,
+     "5": 25.3,
+     "6": 26.2,
+     "7": 29.9,
+     "8": 28.2,
+     "9": 22.2
+    },
+    "alertDaysPerYear": 6.85
    }
   },
   {
@@ -1648,6 +1693,17 @@
     "rainOnly": 1.55,
     "withGround": 1.97,
     "live": 5.58
+   },
+   "storm": {
+    "vapour": {
+     "4": 34.4,
+     "5": 40.3,
+     "6": 46.7,
+     "7": 53.5,
+     "8": 52.1,
+     "9": 46.9
+    },
+    "alertDaysPerYear": 8.12
    }
   },
   {
@@ -1749,6 +1805,17 @@
     "rainOnly": 1.58,
     "withGround": 1.97,
     "live": 5.94
+   },
+   "storm": {
+    "vapour": {
+     "4": 35.1,
+     "5": 41.1,
+     "6": 48.1,
+     "7": 54.9,
+     "8": 53.5,
+     "9": 48.5
+    },
+    "alertDaysPerYear": 8.36
    }
   },
   {
@@ -1850,6 +1917,17 @@
     "rainOnly": 1.48,
     "withGround": 2.12,
     "live": 5.79
+   },
+   "storm": {
+    "vapour": {
+     "4": 34.5,
+     "5": 41.4,
+     "6": 49.3,
+     "7": 55.8,
+     "8": 56.2,
+     "9": 51
+    },
+    "alertDaysPerYear": 8.21
    }
   },
   {
@@ -1951,6 +2029,17 @@
     "rainOnly": 1.61,
     "withGround": 2.24,
     "live": 5.24
+   },
+   "storm": {
+    "vapour": {
+     "4": 36,
+     "5": 41.3,
+     "6": 49.3,
+     "7": 55.9,
+     "8": 55.7,
+     "9": 48.9
+    },
+    "alertDaysPerYear": 7.42
    }
   },
   {
@@ -2052,6 +2141,17 @@
     "rainOnly": 1.61,
     "withGround": 2.76,
     "live": 6.15
+   },
+   "storm": {
+    "vapour": {
+     "4": 14.9,
+     "5": 16.6,
+     "6": 19.6,
+     "7": 23.6,
+     "8": 22.6,
+     "9": 17.7
+    },
+    "alertDaysPerYear": 9.24
    }
   },
   {
@@ -2153,6 +2253,17 @@
     "rainOnly": 1.76,
     "withGround": 2.39,
     "live": 4.61
+   },
+   "storm": {
+    "vapour": {
+     "4": 21.3,
+     "5": 23.8,
+     "6": 19.7,
+     "7": 22.9,
+     "8": 21.8,
+     "9": 19.1
+    },
+    "alertDaysPerYear": 6.15
    }
   },
   {
@@ -2254,6 +2365,17 @@
     "rainOnly": 1.91,
     "withGround": 2.52,
     "live": 4.97
+   },
+   "storm": {
+    "vapour": {
+     "4": 25.6,
+     "5": 27.4,
+     "6": 22.1,
+     "7": 25,
+     "8": 25.1,
+     "9": 22.4
+    },
+    "alertDaysPerYear": 6.33
    }
   },
   {
@@ -2355,6 +2477,17 @@
     "rainOnly": 1.64,
     "withGround": 2.21,
     "live": 4.58
+   },
+   "storm": {
+    "vapour": {
+     "4": 22.8,
+     "5": 23.9,
+     "6": 19.6,
+     "7": 22.8,
+     "8": 22.5,
+     "9": 20.2
+    },
+    "alertDaysPerYear": 5.97
    }
   },
   {
@@ -2456,6 +2589,17 @@
     "rainOnly": 1.79,
     "withGround": 2.36,
     "live": 4.27
+   },
+   "storm": {
+    "vapour": {
+     "4": 22.1,
+     "5": 23.8,
+     "6": 20,
+     "7": 22.9,
+     "8": 21.9,
+     "9": 19.3
+    },
+    "alertDaysPerYear": 5.7
    }
   },
   {
@@ -2557,6 +2701,17 @@
     "rainOnly": 1.64,
     "withGround": 2.15,
     "live": 4.03
+   },
+   "storm": {
+    "vapour": {
+     "4": 38,
+     "5": 36.4,
+     "6": 29.4,
+     "7": 39.5,
+     "8": 43.2,
+     "9": 36.9
+    },
+    "alertDaysPerYear": 5.3
    }
   },
   {
@@ -2658,6 +2813,17 @@
     "rainOnly": 2.24,
     "withGround": 2.67,
     "live": 4.03
+   },
+   "storm": {
+    "vapour": {
+     "4": 37.4,
+     "5": 37.6,
+     "6": 50.2,
+     "7": 61.8,
+     "8": 59.1,
+     "9": 45.9
+    },
+    "alertDaysPerYear": 4.7
    }
   },
   {
@@ -2759,6 +2925,17 @@
     "rainOnly": 2.45,
     "withGround": 2.76,
     "live": 3.58
+   },
+   "storm": {
+    "vapour": {
+     "4": 38.6,
+     "5": 39.3,
+     "6": 57.7,
+     "7": 69.8,
+     "8": 66.6,
+     "9": 47.2
+    },
+    "alertDaysPerYear": 4.21
    }
   },
   {
@@ -2860,6 +3037,17 @@
     "rainOnly": 1.85,
     "withGround": 2.27,
     "live": 3.55
+   },
+   "storm": {
+    "vapour": {
+     "4": 29.5,
+     "5": 28.8,
+     "6": 40.7,
+     "7": 54.4,
+     "8": 49.5,
+     "9": 31.2
+    },
+    "alertDaysPerYear": 4.55
    }
   },
   {
@@ -2961,6 +3149,17 @@
     "rainOnly": 2.3,
     "withGround": 2.58,
     "live": 3.67
+   },
+   "storm": {
+    "vapour": {
+     "4": 21.4,
+     "5": 22.1,
+     "6": 24.2,
+     "7": 32.4,
+     "8": 26.3,
+     "9": 19
+    },
+    "alertDaysPerYear": 4.61
    }
   },
   {
@@ -3062,6 +3261,17 @@
     "rainOnly": 1.79,
     "withGround": 2.09,
     "live": 4.09
+   },
+   "storm": {
+    "vapour": {
+     "4": 19.6,
+     "5": 20.6,
+     "6": 21.1,
+     "7": 26.4,
+     "8": 23.9,
+     "9": 17.4
+    },
+    "alertDaysPerYear": 5.21
    }
   },
   {
@@ -3163,6 +3373,17 @@
     "rainOnly": 2.06,
     "withGround": 2.39,
     "live": 3.55
+   },
+   "storm": {
+    "vapour": {
+     "4": 23.9,
+     "5": 23.8,
+     "6": 31.4,
+     "7": 40.6,
+     "8": 37.4,
+     "9": 25.4
+    },
+    "alertDaysPerYear": 4.73
    }
   },
   {
@@ -3264,6 +3485,17 @@
     "rainOnly": 1.82,
     "withGround": 2.82,
     "live": 6.21
+   },
+   "storm": {
+    "vapour": {
+     "4": 19.4,
+     "5": 22.1,
+     "6": 24,
+     "7": 27.7,
+     "8": 26.1,
+     "9": 21.3
+    },
+    "alertDaysPerYear": 8.76
    }
   },
   {
@@ -3365,6 +3597,17 @@
     "rainOnly": 1.55,
     "withGround": 3.06,
     "live": 7.18
+   },
+   "storm": {
+    "vapour": {
+     "4": 19.3,
+     "5": 22.9,
+     "6": 25.4,
+     "7": 30.5,
+     "8": 28.9,
+     "9": 24.1
+    },
+    "alertDaysPerYear": 8.88
    }
   },
   {
@@ -3466,6 +3709,17 @@
     "rainOnly": 1.85,
     "withGround": 2.39,
     "live": 4.33
+   },
+   "storm": {
+    "vapour": {
+     "4": 38.5,
+     "5": 36.1,
+     "6": 29.8,
+     "7": 47.4,
+     "8": 49.6,
+     "9": 39.3
+    },
+    "alertDaysPerYear": 4.91
    }
   },
   {
@@ -3567,6 +3821,17 @@
     "rainOnly": 2,
     "withGround": 2.42,
     "live": 4.58
+   },
+   "storm": {
+    "vapour": {
+     "4": 22.1,
+     "5": 22.5,
+     "6": 23.4,
+     "7": 26.5,
+     "8": 26.3,
+     "9": 18.6
+    },
+    "alertDaysPerYear": 5.33
    }
   },
   {
@@ -3668,6 +3933,17 @@
     "rainOnly": 1.97,
     "withGround": 2.42,
     "live": 3.64
+   },
+   "storm": {
+    "vapour": {
+     "4": 20.8,
+     "5": 22.7,
+     "6": 23.5,
+     "7": 26,
+     "8": 25.3,
+     "9": 19.2
+    },
+    "alertDaysPerYear": 4.58
    }
   },
   {
@@ -3769,6 +4045,17 @@
     "rainOnly": 1.42,
     "withGround": 2.15,
     "live": 4.45
+   },
+   "storm": {
+    "vapour": {
+     "4": 19.5,
+     "5": 21.3,
+     "6": 19.1,
+     "7": 22.5,
+     "8": 22,
+     "9": 18.5
+    },
+    "alertDaysPerYear": 6
    }
   },
   {
@@ -3870,6 +4157,17 @@
     "rainOnly": 2.27,
     "withGround": 3.09,
     "live": 5.85
+   },
+   "storm": {
+    "vapour": {
+     "4": 18.8,
+     "5": 22.2,
+     "6": 24,
+     "7": 28.4,
+     "8": 27.2,
+     "9": 22.9
+    },
+    "alertDaysPerYear": 8
    }
   }
  ]

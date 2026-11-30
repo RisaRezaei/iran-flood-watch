@@ -1,6 +1,6 @@
 {
   "name": "iran-flood-watch",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Daily river-flood and flash-flood rainfall early warning for Iran from GloFAS and ECMWF ensembles",
   "type": "module",
   "license": "UNLICENSED",

@@ -6,7 +6,7 @@
 //   - an RSS 2.0 feed of the current alerts for news readers and apps
 
 import { LEVEL_NAMES, addDays } from './engine.mjs';
-import { levelChance } from './impact.mjs';
+import { levelChance, isStorm } from './impact.mjs';
 
 export const SITE_URL = 'https://risarezaei.github.io/iran-flood-watch/';
 const SENDER = 'https://risarezaei.github.io/iran-flood-watch/';
@@ -25,7 +25,7 @@ const titleOf = (kind, s) => (kind === 'river' ? `${s.river} at ${s.place}` : s.
 const titleFa = (kind, s) => (kind === 'river' ? s.fa : s.fa);
 
 function lastAlertDay(s, horizon) {
-  const parts = [s.fc, s.fc3, s.fcw, s.fcw3].filter(Boolean);
+  const parts = [s.fc, s.fc3, s.fcw, s.fcw3, s.fcs].filter(Boolean);
   let last = s.levelDay;
   for (let d = 0; d < Math.min(horizon, parts[0].lvl.length); d++) if (parts.some((p) => (p.lvl[d] ?? 0) > 0)) last = d;
   return last;
@@ -53,6 +53,8 @@ function capInfo(lang, kind, s, snap, msgType) {
     : [imp.headline && imp.headline[fa ? 'fa' : 'en'], imp.exposure && imp.exposure[fa ? 'fa' : 'en'],
       s.agree ? (fa ? `${s.agree.alerting} از ${s.agree.total} مدل هم‌نظرند.` : `${s.agree.alerting} of ${s.agree.total} weather models agree.`) : null,
       s.boosted ? (fa ? 'خاک مرطوب یا ذوب برف سطح هشدار را بالا برده است.' : 'Wet ground or snowmelt raised the level.') : null,
+      s.stormRaised ? (fa ? 'سطح هشدار را بررسی خطر طوفان تابستانی بالا برده است: بارش در هوای بسیار مرطوب، که رگبارهای کوتاه و محلی در آن می‌توانند مسیل‌های خشک و خیابان‌ها را پر از سیلاب کنند.'
+        : 'Raised by the summer storm-risk check: rain in unusually moist air, where short local storms can flood dry riverbeds and streets.') : null,
       fa ? 'هشدار خودکار و غیررسمی بر پایه پیش‌بینی‌های گروهی؛ از اطلاعیه‌های سازمان هواشناسی و مدیریت بحران پیروی کنید.'
         : 'Automated, unofficial alert based on ensemble forecasts. Follow the Iran Meteorological Organization and crisis-management authorities.',
     ].filter(Boolean).join(' ');
@@ -65,7 +67,7 @@ function capInfo(lang, kind, s, snap, msgType) {
     `    <responseType>${cancel ? 'AllClear' : s.level >= 2 ? 'Prepare' : 'Monitor'}</responseType>`,
     `    <urgency>${cancel ? 'Past' : days <= 1 ? 'Expected' : 'Future'}</urgency>`,
     `    <severity>${cancel ? 'Minor' : ['Minor', 'Minor', 'Moderate', 'Severe'][s.level]}</severity>`,
-    `    <certainty>${cancel ? 'Unlikely' : p >= 0.5 ? 'Likely' : 'Possible'}</certainty>`,
+    `    <certainty>${cancel ? 'Unlikely' : p >= 0.5 && !isStorm(s) ? 'Likely' : 'Possible'}</certainty>`,
     `    <effective>${capTime(snap.generated)}</effective>`,
     onset ? `    <onset>${onset}</onset>` : null,
     `    <expires>${expires}</expires>`,

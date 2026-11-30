@@ -52,11 +52,15 @@ function faPeople(n) {
 const faDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fa-IR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const enDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+export const isStorm = (s) => /storm risk/.test(s.trigger || '');
+
 // The probability behind the level on its strongest day
 export function levelChance(s, levels) {
   if (!s.level) return null;
   const L = levels.find((x) => x.level === s.level);
   const k = { rp2: 'pr2', rp5: 'pr5', rp20: 'pr20' }[L.rp];
+  // the storm check's chance is the chance of rain on a moist-air day, not of passing a rain level
+  if (isStorm(s) && s.fcs) return s.fcs.pr2[s.levelDay] ?? 0;
   const parts = [s.fc, s.fc3, s.fcw, s.fcw3].filter(Boolean);
   return Math.max(...parts.map((p) => p[k][s.levelDay] ?? 0));
 }
@@ -84,6 +88,20 @@ export function impactOf(s, kind, levels) {
       ? { en: `${share.en}the ${rp}-year level for rain on wet ground or snowmelt`, fa: `${share.fa}سطح ${faNum(rp)} ساله باران روی خاک مرطوب یا ذوب برف` }
       : { en: `${share.en}the ${rp}-year rainfall`, fa: `${share.fa}بارش ${faNum(rp)} ساله` };
   out.chance = p;
+  if (kind === 'rain' && isStorm(s)) {
+    const pc = Math.round(p * 100);
+    out.headline = {
+      en: `${LEVEL_NAMES[s.level]} flash-flood warning, summer storm risk: unusually moist air over the city (among the 2% most humid days for the month) ` +
+        `and a ${pc}% chance of rain on ${enDate(day)}` + (from !== day ? ` (alert conditions from ${enDate(from)})` : '') +
+        '. Storms in air like this can bring sudden local floods.',
+      fa: `هشدار سیلاب ناگهانی — سطح ${LEVEL_FA[s.level]}، خطر طوفان تابستانی: هوای بسیار مرطوب بر فراز شهر (در میان ۲٪ مرطوب‌ترین روزهای این ماه) ` +
+        `و احتمال ${faNum(pc)}٪ بارش در ${faDate(day)}` + (from !== day ? ` (شرایط هشدار از ${faDate(from)})` : '') +
+        '. رگبار در چنین هوایی می‌تواند سیلاب ناگهانی محلی بسازد.',
+    };
+    out.advice = ADVICE[kind][s.level];
+    out.emergency = EMERGENCY;
+    return out;
+  }
   out.headline = {
     en: `${LEVEL_NAMES[s.level]} ${kind === 'river' ? 'river-flood' : 'flash-flood'} warning: ${Math.round(p * 100)}% chance of passing ${what.en} on ${enDate(day)}` +
       (from !== day ? ` (alert conditions from ${enDate(from)})` : '') + '.',

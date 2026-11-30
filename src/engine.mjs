@@ -14,7 +14,7 @@
 // soil wetness and snowmelt (see climate.mjs): rain on soaked ground or melting snow can raise
 // the warning, never lower it.
 
-import { landState, effective, RAIN_MODERATE } from './climate.mjs';
+import { landState, effective, RAIN_MODERATE, STORM } from './climate.mjs';
 
 export const CONFIG = {
   floodApi: 'https://flood-api.open-meteo.com/v1/flood',
@@ -34,7 +34,7 @@ export const CONFIG = {
     { key: 'gem', id: 'cmc_gem_geps', meta: 'cmc_gem_geps', name: 'ECCC GEPS', org: 'Environment Canada', ai: false, members: 21, refreshHours: 12, staleHours: 42 },
     { key: 'ukmo', id: 'ukmo_global_ensemble_20km', meta: 'ukmo_global_ensemble_20km', name: 'Met Office MOGREPS-G', org: 'UK Met Office', ai: false, members: 18, refreshHours: 12, staleHours: 42 },
   ],
-  landModel: 'ecmwf_ifs025_ensemble_mean', // soil moisture, snowfall, temperature, snowpack
+  landModel: 'ecmwf_ifs025_ensemble_mean', // soil moisture, snowfall, temperature, snowpack, water vapour
   timezone: 'Asia/Tehran',
   riverPastDays: 14,
   riverForecastDays: 30,
@@ -50,6 +50,7 @@ export const CONFIG = {
     { level: 1, key: 'moderate', label: 'Moderate', rp: 'rp2', minProb: 0.50 },
   ],
   rainModerate: RAIN_MODERATE, // rain: Moderate from 0.8 × the 2-year level (src/climate.mjs)
+  storm: STORM,                // rain, April–September: Moderate on moist-air days with rain (src/climate.mjs)
   staleHours: { glofas: 48 }, // rain models carry their own limit
   riverBatch: 10,       // sites per request
   rainBatch: 9,
@@ -66,6 +67,7 @@ export const RAIN_CHECKS = [
   { key: 'fc3', label: '3-day rain' },
   { key: 'fcw', label: '1-day rain on wet ground or snowmelt' },
   { key: 'fcw3', label: '3-day rain on wet ground or snowmelt' },
+  { key: 'fcs', label: 'summer storm risk' }, // last: on a tie, a rain check names the trigger
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -86,8 +88,11 @@ export async function fetchJson(url, { log = () => {}, cfg = CONFIG } = {}) {
       body = await res.json();
       if (res.ok && !(body && body.error)) return body;
       if (res.status === 404) throw new Error('not found');
+      // a malformed request (e.g. a variable the model lacks) fails the same way every time
+      if (res.status === 400) throw new Error(`bad request: ${(body && body.reason) || 'unknown'}`);
     } catch (err) {
       if (err.message === 'not found') throw new Error(`Not found — ${url}`);
+      if (err.message.startsWith('bad request')) throw new Error(`Request refused (${err.message}) — ${url}`);
       // a dropped keep-alive connection fails at once; trying again straight away fixes it
       if (err instanceof TypeError && quick < 2) { quick++; attempt--; await sleep(1500); continue; }
       body = { reason: String(err) };
@@ -312,16 +317,35 @@ export async function fetchRainModel(model, points, { log = () => {}, cfg = CONF
   return sites;
 }
 
-// Soil moisture, snowfall, temperature and snowpack (ECMWF ensemble mean) at every rain point
+// Highest hourly value of each local day, aligned to the daily dates (null when fewer than 12 hours)
+export function dailyMax(days, hourTimes, values) {
+  const by = new Map();
+  (hourTimes || []).forEach((t, i) => {
+    const v = values[i];
+    if (v == null || !isFinite(v)) return;
+    const d = t.slice(0, 10), o = by.get(d) || { n: 0, max: -Infinity };
+    o.n++; o.max = Math.max(o.max, v); by.set(d, o);
+  });
+  return days.map((d) => { const o = by.get(d); return o && o.n >= 12 ? +o.max.toFixed(1) : null; });
+}
+
+// Soil moisture, snowfall, temperature, snowpack and water vapour (ECMWF ensemble mean) at every rain point
 export async function fetchLand(points, { log = () => {}, cfg = CONFIG } = {}) {
   const sites = {};
+  let vapour = true; // dropped for the rest of the run if the model refuses it, so the ground state still comes
   for (const batch of chunks(points, cfg.rainBatch)) {
-    const url = `${cfg.ensembleApi}?latitude=${batch.map((p) => p.lat)}&longitude=${batch.map((p) => p.lon)}` +
+    const url = (withVap) => `${cfg.ensembleApi}?latitude=${batch.map((p) => p.lat)}&longitude=${batch.map((p) => p.lon)}` +
       `&daily=precipitation_sum,temperature_2m_mean,snowfall_water_equivalent_sum,soil_moisture_0_to_7cm_mean,soil_moisture_7_to_28cm_mean` +
-      `&hourly=snow_depth_water_equivalent&models=${cfg.landModel}&forecast_days=${cfg.rainForecastDays}` +
+      `&hourly=snow_depth_water_equivalent${withVap ? ',total_column_integrated_water_vapour' : ''}&models=${cfg.landModel}&forecast_days=${cfg.rainForecastDays}` +
       `&past_days=${cfg.rainPastDays}&timezone=${encodeURIComponent(cfg.timezone)}`;
     log(`land   ${batch.map((p) => p.id).join(', ')}`);
-    const list = asList(await fetchJson(url, { log, cfg }));
+    let list;
+    try { list = asList(await fetchJson(url(vapour), { log, cfg })); } catch (err) {
+      if (!vapour || !/Request refused/.test(err.message)) throw err;
+      log(`  water vapour refused (${err.message.slice(0, 120)}); land state without it — no summer storm check this run`);
+      vapour = false;
+      list = asList(await fetchJson(url(false), { log, cfg }));
+    }
     batch.forEach((p, k) => {
       const d = list[k].daily, h = list[k].hourly || {};
       sites[p.id] = {
@@ -329,6 +353,7 @@ export async function fetchLand(points, { log = () => {}, cfg = CONFIG } = {}) {
         temp: r1(d.temperature_2m_mean), snowfall: r1(d.snowfall_water_equivalent_sum), precip: r1(d.precipitation_sum),
         sm1: d.soil_moisture_0_to_7cm_mean.map(sig), sm2: d.soil_moisture_7_to_28cm_mean.map(sig),
         swe0: (h.snow_depth_water_equivalent || [0])[0] ?? 0,
+        vap: h.total_column_integrated_water_vapour ? dailyMax(d.time, h.time, h.total_column_integrated_water_vapour) : null,
       };
     });
     await sleep(cfg.requestGapMs);
@@ -379,6 +404,18 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
     return { key: m.key, init: m.init, byDate };
   });
 
+  // summer storm risk: on days when the air above the city holds unusually much water (ECMWF
+  // ensemble-mean water vapour at or above the site's level for that month), the chance that the
+  // models bring at least cfg.storm.rainMm of rain to the city
+  const st = cfg.storm, vapBy = new Map();
+  if (st && p.storm && p.storm.vapour && landSite && landSite.vap) landSite.time.forEach((t, i) => vapBy.set(t, landSite.vap[i]));
+  const stormDay = (date) => {
+    if (!vapBy.size || !st.months.includes(+date.slice(5, 7))) return null;
+    const thr = p.storm.vapour[+date.slice(5, 7)], v = vapBy.get(date);
+    return thr == null || v == null ? null : { v, thr, surge: v >= thr };
+  };
+  const wetShare = (vals) => vals.filter((v) => v >= st.rainMm).length / vals.length;
+
   const out = {};
   for (const c of checks) {
     const fc = { p10: [], p25: [], p50: [], p75: [], p90: [], pr2: [], pr5: [], pr20: [], lvl: [], n: [], m: [] };
@@ -407,11 +444,30 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
     });
     out[c.key] = fc;
   }
-  // keep the four parts the same length: cut days that no rain member reaches
+  if (dates.some((t) => stormDay(t))) {
+    const fc = { pr2: [], pr5: [], pr20: [], lvl: [], n: [], m: [], vap: [], vapThr: [] };
+    dates.forEach((date, d) => {
+      const sd = stormDay(date);
+      let acc = 0, nm = 0, members = 0;
+      for (const pm of perModel) {
+        const vals = pm.byDate[d] && pm.byDate[d].map((v) => v.p1).filter((v) => v != null && isFinite(v));
+        if (!vals || !vals.length) continue;
+        nm++; members += vals.length; acc += wetShare(vals);
+      }
+      const pr = sd && sd.surge && nm ? acc / nm : 0;
+      fc.pr2.push(round(pr)); fc.pr5.push(0); fc.pr20.push(0);
+      fc.lvl.push(pr >= st.minProb ? 1 : 0);
+      fc.n.push(members); fc.m.push(nm);
+      fc.vap.push(sd ? sd.v : null); fc.vapThr.push(sd ? sd.thr : null);
+    });
+    out.fcs = fc;
+  }
+  // keep the parts the same length: cut days that no rain member reaches
   const parts = RAIN_CHECKS.map((c) => out[c.key] || null);
   trimEmptyTail(...parts);
   const a = assess(parts, cfg.rainAlertHorizon);
   const rainOnly = assess([out.fc, out.fc3], cfg.rainAlertHorizon);
+  const withGround = assess(parts.slice(0, 4), cfg.rainAlertHorizon);
   const nDays = out.fc.lvl.length;
 
   // each model's own level per day (the same rules on its own members), for the agreement view
@@ -426,6 +482,13 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
         const pr = Object.fromEntries(PROB_KEYS.map(([rp]) => [rp, vals.filter((v) => v > T[rp]).length / vals.length]));
         l = Math.max(l ?? 0, dayLevel(pr, cfg));
         if (d < cfg.rainAlertHorizon) for (const [rp] of PROB_KEYS) maxP[rp] = Math.max(maxP[rp], pr[rp]);
+      }
+      const sd = out.fcs && stormDay(dates[d]);
+      const vals = sd && sd.surge && pm.byDate[d] && pm.byDate[d].map((v) => v.p1).filter((v) => v != null && isFinite(v));
+      if (vals && vals.length) {
+        const pr = wetShare(vals);
+        if (pr >= st.minProb) l = Math.max(l ?? 0, 1);
+        if (d < cfg.rainAlertHorizon) maxP.rp2 = Math.max(maxP.rp2, pr);
       }
       lvl.push(l);
     }
@@ -450,11 +513,12 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
     ...p,
     fcStart: dates[0],
     modF: dates.slice(0, nDays).map((t) => moderateFactor(t, cfg)),
-    fc: out.fc, fc3: out.fc3 || null, fcw: out.fcw || null, fcw3: out.fcw3 || null,
+    fc: out.fc, fc3: out.fc3 || null, fcw: out.fcw || null, fcw3: out.fcw3 || null, fcs: out.fcs || null,
     ...a,
     trigger: a.trigger == null ? null : RAIN_CHECKS[a.trigger].label,
     levelRainOnly: rainOnly.level,
-    boosted: a.level > rainOnly.level,
+    boosted: withGround.level > rainOnly.level,
+    stormRaised: a.level > withGround.level,
     models: modelView,
     agree,
     ground,
@@ -558,6 +622,7 @@ export async function runAll(sites, { log = () => {}, cfg = CONFIG, now = new Da
       timezone: cfg.timezone,
       staleHours: cfg.staleHours,
       rainModerate: cfg.rainModerate || null,
+      storm: cfg.storm || null,
     },
     thresholdsInfo: sites.info,
     needRebuild,
@@ -613,6 +678,7 @@ export function bulletin(snap, { minLevel = 1 } = {}) {
     const extra = [];
     if (x.agree) extra.push(`${x.agree.alerting} of ${x.agree.total} models agree`);
     if (x.boosted) extra.push('raised by wet ground or snowmelt');
+    if (x.stormRaised) extra.push('raised by the summer storm-risk check (rain in unusually moist air)');
     if (x.pop && x.pop.n) extra.push(`about ${fmtPeople(x.pop.n)} people within ${x.pop.r} km`);
     lines.push(`- [${LEVEL_NAMES[x.level].toUpperCase()}] ${kind}: ${name} (${x.prov}) — from ${addDays(x.fcStart, x.firstAlertDay)}, ` +
       `strongest on ${addDays(x.fcStart, x.levelDay)}${x.trigger ? ` (${x.trigger})` : ''}; ${peak} on ${addDays(x.fcStart, x.peakDay)}; ` +

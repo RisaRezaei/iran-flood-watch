@@ -332,7 +332,8 @@ const NDAYS = 11;
 const DAYS = [{ key: 'all' }, ...Array.from({ length: NDAYS }, (_, i) => ({ key: iso(dayDate(today, i)), i }))];
 const state = { day: 'all', layers: { river: true, rain: true }, sel: null, t: d3.zoomIdentity, playing: null };
 
-const parts = (s) => (s.kind === 'rain' ? [s.fc, s.fc3, s.fcw, s.fcw3] : [s.fc]).filter(Boolean);
+const parts = (s) => (s.kind === 'rain' ? [s.fc, s.fc3, s.fcw, s.fcw3, s.fcs] : [s.fc]).filter(Boolean);
+const isStorm = (s) => s.kind === 'rain' && /storm risk/.test(s.trigger || '');
 const dayIndex = (s) => state.day === 'all' ? null : daysBetween(s.fcStart, state.day);
 function levelOn(s, day = state.day) {
   if (day === 'all') return s.level || 0;
@@ -370,7 +371,8 @@ document.getElementById('mtab').innerHTML = MODELS.map((m) => {
 document.getElementById('levelrules').innerHTML = S.config.levels.map((L) =>
   `${icon(L.level)} <b>${L.label}</b>: on any day, at least ${Math.round(L.minProb * 100)}% of ensemble members (model-weighted for rain) above the ${RP_LABEL[L.rp]} level.`).join('<br>') +
   `<br>${icon(0)} <b>Normal</b>: none of these.` +
-  (S.config.rainModerate ? `<br>For rain, Moderate starts at ${Math.round(S.config.rainModerate.factor * 100)}% of the 2-year level: <a href="verify.html">scored on past floods</a>, this caught about 60% more of them.` : '');
+  (S.config.rainModerate ? `<br>For rain, Moderate starts at ${Math.round(S.config.rainModerate.factor * 100)}% of the 2-year level: <a href="verify.html">scored on past floods</a>, this caught about 60% more of them.` : '') +
+  (S.config.storm ? `<br>April to September, rain points also reach Moderate on summer storm risk: the air over the city among the most humid 2% of days for the month, and at least half of the members bringing 1 mm of rain. <a href="verify.html#storm">Scored on 1992–2009 floods</a>, this raised the April–September floods caught from 14 to 38 of 222.` : '');
 
 // ---------- tooltip ----------
 const tip = document.getElementById('tip');
@@ -567,7 +569,7 @@ function rowHtml(s) {
   const from = s.firstAlertDay != null && s.level ? `from ${fmtShort(dayDate(s.fcStart, s.firstAlertDay))}` : `max ${pct(s.maxProb.rp2)} chance of Moderate`;
   return `<button class="wrow" data-key="${s.kind}:${s.id}" style="border-left-color:${LV[l].color}">
     <span class="n">${esc(s.title)}<span class="fa" lang="fa">${esc(s.faName)}</span></span>
-    <span class="m">${s.kind === 'river' ? 'River flood' : 'Flash flood'} · ${esc(s.prov)} · ${from}${s.boosted ? ' · wet ground' : ''}</span>
+    <span class="m">${s.kind === 'river' ? 'River flood' : 'Flash flood'} · ${esc(s.prov)} · ${from}${s.boosted ? ' · wet ground' : ''}${s.stormRaised ? ' · storm risk' : ''}</span>
     <span class="p">${fmtPeople(s.pop && s.pop.n)}<small>people</small></span></button>`;
 }
 
@@ -579,6 +581,15 @@ const TRIG = {
 };
 function headline(s) {
   const fcDay = (i) => fmtDay(dayDate(s.fcStart, i));
+  if (s.level > 0 && isStorm(s)) {
+    const d = s.levelDay, v = s.fcs.vap[d], thr = s.fcs.vapThr[d];
+    let t = `<b>${LV[s.level].name} signal: summer storm risk.</b> On ${fcDay(d)} the air over the city holds <span class="m">${fmtNum(v)} mm</span> of water, ` +
+      `above this month's 98th percentile (<span class="m">${fmtNum(thr)} mm</span>), and <span class="m">${pct(s.fcs.pr2[d])}</span> of members across the models bring rain (1 mm or more). ` +
+      `Daily totals at one point miss short local storms; in air this moist they can bring sudden floods.`;
+    if (s.firstAlertDay != null && s.firstAlertDay < d) t += ` Alert conditions start ${fcDay(s.firstAlertDay)}.`;
+    if (s.agree) t += ` ${s.agree.alerting} of ${s.agree.total} models show an alert that day.`;
+    return t;
+  }
   if (s.level > 0) {
     const L = S.config.levels.find((x) => x.level === s.level);
     const [key, what] = s.kind === 'rain' ? (TRIG[s.trigger] || TRIG['1-day rain']) : ['fc', null];
@@ -593,7 +604,7 @@ function headline(s) {
     if (s.boosted) t += ` Wet ground or snowmelt raised the level above what the rain alone gives (${LV[s.levelRainOnly].name}).`;
     return t;
   }
-  let t = `<b>No ${s.kind === 'river' ? 'flood' : 'heavy-rain'} signal</b> in the next ${HZ[s.kind]} days. Highest chance of ${s.kind === 'river' ? 'passing the 2-year flow' : 'reaching Moderate (rain alone or on wet ground)'}: <span class="m">${pct(s.maxProb.rp2)}</span>.`;
+  let t = `<b>No ${s.kind === 'river' ? 'flood' : 'heavy-rain'} signal</b> in the next ${HZ[s.kind]} days. Highest chance of ${s.kind === 'river' ? 'passing the 2-year flow' : `reaching Moderate (rain alone, on wet ground${s.fcs ? ' or storm risk' : ''})`}: <span class="m">${pct(s.maxProb.rp2)}</span>.`;
   if (s.kind === 'river' && s.qNow != null) t += ` Flow today: <span class="m">${fmtX(s.nowRatio)}</span> the 2-year flood.`;
   return t;
 }
@@ -620,7 +631,7 @@ function renderDetail(s) {
   const facts = s.kind === 'river'
     ? fact('2-year flood (model)', s.thr.rp2, 'm³/s') + fact('5-year flood', fmtX(s.thr.rp5 / s.thr.rp2), 'of 2-yr') + fact('20-year flood', fmtX(s.thr.rp20 / s.thr.rp2), 'of 2-yr') + recFact
     : fact('2-year day', s.thr.rp2, 'mm') + (s.thr3 ? fact('2-year 3 days', s.thr3.rp2, 'mm') : fact('20-year day', s.thr.rp20, 'mm')) + groundFact + recFact;
-  const rows = s.kind === 'rain' ? 3 + (s.fc3 ? 3 : 0) + (s.fcw ? 3 : 0) : 3;
+  const rows = s.kind === 'rain' ? 3 + (s.fc3 ? 3 : 0) + (s.fcw ? 3 : 0) + (s.fcs ? 1 : 0) : 3;
   const dl = levelOn(s);
   const dayNote = state.day !== 'all' ? `<div class="sub">On ${fmtDay(new Date(state.day + 'T00:00:00Z'))}: <b style="color:${LV[dl].color}">${LV[dl].name}</b></div>` : '';
   panel.innerHTML = `<div class="ph"><button class="back" id="back">← All warnings</button>
@@ -637,7 +648,7 @@ function renderDetail(s) {
       : `<span><i class="sw bar"></i>median daily rain, all models</span><span><i class="sw wh"></i>middle 80%</span>`}
       <span><i class="sw ln" style="background:${LV[1].color}"></i><i class="sw ln" style="background:${LV[2].color};margin-left:-3px"></i><i class="sw ln" style="background:${LV[3].color};margin-left:-3px"></i>2-, 5-, 20-year</span></div>
     <svg id="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Forecast chart"></svg>
-    <svg id="probs" viewBox="0 0 ${CW} ${22 + rows * 23 + (s.kind === 'rain' ? 14 : 0)}" role="img" aria-label="Daily exceedance probabilities"></svg>
+    <svg id="probs" viewBox="0 0 ${CW} ${22 + rows * 23 + (s.kind === 'rain' ? 14 : 0) + (s.fcs ? 7 : 0)}" role="img" aria-label="Daily exceedance probabilities"></svg>
     ${s.kind === 'rain' && s.models && s.models.length ? `<svg id="models" viewBox="0 0 ${CW} ${30 + s.models.length * 17}" role="img" aria-label="Alert level of each model by day"></svg>` : ''}
     <div class="facts">${facts}</div></div>`;
   document.getElementById('back').addEventListener('click', () => { state.sel = null; setHash(); drawSites(); renderPanel(); });
@@ -780,8 +791,10 @@ function hoverLayer(svg, s, x, y, pts, band = false) {
           (s.fc3 ? row('3-day total, median', `${fmtNum(s.fc3.p50[p.i])} mm`) + row(`P(3-day > ${lab2(s, p.i)})`, pct(s.fc3.pr2[p.i])) : '') +
           (s.fcw ? row(`P(wet ground > ${lab2(s, p.i)})`, pct(Math.max(s.fcw.pr2[p.i] ?? 0, s.fcw3 ? (s.fcw3.pr2[p.i] ?? 0) : 0))) : '') +
           (s.ground && s.ground.w[p.i] != null ? row('Ground wetness', `${Math.round(s.ground.w[p.i] * 100)}%`) : '') +
+          (s.fcs && s.fcs.vap[p.i] != null ? row('Water in the air', `${fmtNum(s.fcs.vap[p.i])} mm (storm level ${fmtNum(s.fcs.vapThr[p.i])})`) +
+            (s.fcs.vap[p.i] >= s.fcs.vapThr[p.i] ? row('P(rain ≥ 1 mm), moist day', pct(s.fcs.pr2[p.i])) : '') : '') +
           (s.fc.m ? row('Models with data', s.fc.m[p.i]) : '') +
-          row('Day level', `${LV[Math.max(...[s.fc, s.fc3, s.fcw, s.fcw3].filter(Boolean).map((f) => f.lvl[p.i] ?? 0))].name}`);
+          row('Day level', `${LV[Math.max(...parts(s).map((f) => f.lvl[p.i] ?? 0))].name}`);
       }
       showTip(html, ev);
     })
@@ -795,6 +808,8 @@ function probStrip(s) {
   const groups = [{ label: s.kind === 'rain' ? '1 day' : null, get: (k) => s.fc[k], tag: '' }];
   if (s.kind === 'rain' && s.fc3) groups.push({ label: '3 days', get: (k) => s.fc3[k], tag: '3-day ' });
   if (s.kind === 'rain' && s.fcw) groups.push({ label: 'wet ground', get: (k) => s.fc[k].map((_, i) => Math.max(s.fcw[k][i] ?? 0, s.fcw3 ? (s.fcw3[k][i] ?? 0) : 0)), tag: 'wet-ground ' });
+  // summer storm risk: one row, the chance of rain on a moist-air day (Moderate at 50%)
+  if (s.kind === 'rain' && s.fcs) groups.push({ label: 'storm risk', get: (k) => s.fcs[k], rows: [['pr2', 'rp2', 'Mod.']], tip: () => 'P(rain ≥ 1 mm on a moist-air day)' });
   const rh = 20;
   const lowered = s.kind === 'rain' && s.modF && s.modF.some((f) => f < 1);
   svg.append('text').attr('class', 'cap').attr('x', CM.l).attr('y', 9).text(s.kind === 'rain'
@@ -804,7 +819,7 @@ function probStrip(s) {
   groups.forEach((gr, gi) => {
     if (gi) yy += 7;
     if (gr.label) svg.append('text').attr('class', 'cap').attr('x', CW - CM.r + 8).attr('y', yy + 14).text(gr.label);
-    [['pr2', 'rp2', lowered ? 'Mod.' : '> 2-yr'], ['pr5', 'rp5', '> 5-yr'], ['pr20', 'rp20', '> 20-yr']].forEach(([k, rp, lab]) => {
+    (gr.rows || [['pr2', 'rp2', lowered ? 'Mod.' : '> 2-yr'], ['pr5', 'rp5', '> 5-yr'], ['pr20', 'rp20', '> 20-yr']]).forEach(([k, rp, lab]) => {
       const c = LV[RP_LVL[rp]].color, arr = gr.get(k), y0 = yy;
       svg.append('text').attr('class', 'thr-l').attr('x', CM.l - 8).attr('y', y0 + 14).attr('text-anchor', 'end').text(lab);
       svg.append('g').selectAll('rect').data(arr).join('rect')
@@ -812,7 +827,7 @@ function probStrip(s) {
         .attr('fill', (p) => p > 0 ? c : '#0f2a38').attr('fill-opacity', (p, i) => (p > 0 ? 0.15 + 0.85 * p : 1) * (i < hz ? 1 : 0.35))
         .each(function (p, i) {
           const tl = k === 'pr2' ? `> ${lab2(s, i)}` : lab;
-          d3.select(this).on('mousemove', (ev) => showTip(`<div class="t">${fmtDay(dayDate(s.fcStart, i))}</div>` + row(`P(${gr.tag}${tl})`, pct(p)), ev)).on('mouseleave', hideTip);
+          d3.select(this).on('mousemove', (ev) => showTip(`<div class="t">${fmtDay(dayDate(s.fcStart, i))}</div>` + row(gr.tip ? gr.tip() : `P(${gr.tag}${tl})`, pct(p)), ev)).on('mouseleave', hideTip);
         });
       yy += rh + 3;
     });

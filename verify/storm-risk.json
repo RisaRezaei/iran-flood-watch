@@ -1,0 +1,706 @@
+{
+ "rule": {
+  "p": 0.98,
+  "r": 1,
+  "rainAt": "city cell",
+  "chosen": "fixed"
+ },
+ "grid": [
+  {
+   "p": 0.95,
+   "r": 0,
+   "fit": {
+    "floods": 145,
+    "hits": 42,
+    "alerts": 1074,
+    "falseAlarms": 1034,
+    "pod": 0.29,
+    "far": 0.963,
+    "alertsPerSiteYear": 4.42
+   },
+   "test": {
+    "floods": 77,
+    "hits": 27,
+    "alerts": 957,
+    "falseAlarms": 931,
+    "pod": 0.351,
+    "far": 0.973,
+    "alertsPerSiteYear": 3.94
+   }
+  },
+  {
+   "p": 0.95,
+   "r": 1,
+   "fit": {
+    "floods": 145,
+    "hits": 32,
+    "alerts": 534,
+    "falseAlarms": 503,
+    "pod": 0.221,
+    "far": 0.942,
+    "alertsPerSiteYear": 2.2
+   },
+   "test": {
+    "floods": 77,
+    "hits": 17,
+    "alerts": 485,
+    "falseAlarms": 468,
+    "pod": 0.221,
+    "far": 0.965,
+    "alertsPerSiteYear": 2
+   }
+  },
+  {
+   "p": 0.95,
+   "r": 3,
+   "fit": {
+    "floods": 145,
+    "hits": 21,
+    "alerts": 344,
+    "falseAlarms": 324,
+    "pod": 0.145,
+    "far": 0.942,
+    "alertsPerSiteYear": 1.42
+   },
+   "test": {
+    "floods": 77,
+    "hits": 9,
+    "alerts": 304,
+    "falseAlarms": 295,
+    "pod": 0.117,
+    "far": 0.97,
+    "alertsPerSiteYear": 1.25
+   }
+  },
+  {
+   "p": 0.95,
+   "r": 5,
+   "fit": {
+    "floods": 145,
+    "hits": 17,
+    "alerts": 273,
+    "falseAlarms": 256,
+    "pod": 0.117,
+    "far": 0.938,
+    "alertsPerSiteYear": 1.12
+   },
+   "test": {
+    "floods": 77,
+    "hits": 7,
+    "alerts": 222,
+    "falseAlarms": 215,
+    "pod": 0.091,
+    "far": 0.968,
+    "alertsPerSiteYear": 0.91
+   }
+  },
+  {
+   "p": 0.97,
+   "r": 0,
+   "fit": {
+    "floods": 145,
+    "hits": 31,
+    "alerts": 689,
+    "falseAlarms": 659,
+    "pod": 0.214,
+    "far": 0.956,
+    "alertsPerSiteYear": 2.83
+   },
+   "test": {
+    "floods": 77,
+    "hits": 21,
+    "alerts": 614,
+    "falseAlarms": 593,
+    "pod": 0.273,
+    "far": 0.966,
+    "alertsPerSiteYear": 2.53
+   }
+  },
+  {
+   "p": 0.97,
+   "r": 1,
+   "fit": {
+    "floods": 145,
+    "hits": 26,
+    "alerts": 368,
+    "falseAlarms": 343,
+    "pod": 0.179,
+    "far": 0.932,
+    "alertsPerSiteYear": 1.51
+   },
+   "test": {
+    "floods": 77,
+    "hits": 13,
+    "alerts": 329,
+    "falseAlarms": 316,
+    "pod": 0.169,
+    "far": 0.96,
+    "alertsPerSiteYear": 1.35
+   }
+  },
+  {
+   "p": 0.97,
+   "r": 3,
+   "fit": {
+    "floods": 145,
+    "hits": 18,
+    "alerts": 232,
+    "falseAlarms": 215,
+    "pod": 0.124,
+    "far": 0.927,
+    "alertsPerSiteYear": 0.95
+   },
+   "test": {
+    "floods": 77,
+    "hits": 7,
+    "alerts": 204,
+    "falseAlarms": 197,
+    "pod": 0.091,
+    "far": 0.966,
+    "alertsPerSiteYear": 0.84
+   }
+  },
+  {
+   "p": 0.97,
+   "r": 5,
+   "fit": {
+    "floods": 145,
+    "hits": 14,
+    "alerts": 185,
+    "falseAlarms": 171,
+    "pod": 0.097,
+    "far": 0.924,
+    "alertsPerSiteYear": 0.76
+   },
+   "test": {
+    "floods": 77,
+    "hits": 6,
+    "alerts": 154,
+    "falseAlarms": 148,
+    "pod": 0.078,
+    "far": 0.961,
+    "alertsPerSiteYear": 0.63
+   }
+  },
+  {
+   "p": 0.98,
+   "r": 0,
+   "fit": {
+    "floods": 145,
+    "hits": 23,
+    "alerts": 527,
+    "falseAlarms": 505,
+    "pod": 0.159,
+    "far": 0.958,
+    "alertsPerSiteYear": 2.17
+   },
+   "test": {
+    "floods": 77,
+    "hits": 12,
+    "alerts": 427,
+    "falseAlarms": 415,
+    "pod": 0.156,
+    "far": 0.972,
+    "alertsPerSiteYear": 1.76
+   }
+  },
+  {
+   "p": 0.98,
+   "r": 1,
+   "fit": {
+    "floods": 145,
+    "hits": 20,
+    "alerts": 287,
+    "falseAlarms": 268,
+    "pod": 0.138,
+    "far": 0.934,
+    "alertsPerSiteYear": 1.18
+   },
+   "test": {
+    "floods": 77,
+    "hits": 7,
+    "alerts": 235,
+    "falseAlarms": 228,
+    "pod": 0.091,
+    "far": 0.97,
+    "alertsPerSiteYear": 0.97
+   }
+  },
+  {
+   "p": 0.98,
+   "r": 3,
+   "fit": {
+    "floods": 145,
+    "hits": 13,
+    "alerts": 183,
+    "falseAlarms": 171,
+    "pod": 0.09,
+    "far": 0.934,
+    "alertsPerSiteYear": 0.75
+   },
+   "test": {
+    "floods": 77,
+    "hits": 4,
+    "alerts": 146,
+    "falseAlarms": 142,
+    "pod": 0.052,
+    "far": 0.973,
+    "alertsPerSiteYear": 0.6
+   }
+  },
+  {
+   "p": 0.98,
+   "r": 5,
+   "fit": {
+    "floods": 145,
+    "hits": 10,
+    "alerts": 145,
+    "falseAlarms": 135,
+    "pod": 0.069,
+    "far": 0.931,
+    "alertsPerSiteYear": 0.6
+   },
+   "test": {
+    "floods": 77,
+    "hits": 3,
+    "alerts": 110,
+    "falseAlarms": 107,
+    "pod": 0.039,
+    "far": 0.973,
+    "alertsPerSiteYear": 0.45
+   }
+  },
+  {
+   "p": 0.99,
+   "r": 0,
+   "fit": {
+    "floods": 145,
+    "hits": 15,
+    "alerts": 289,
+    "falseAlarms": 274,
+    "pod": 0.103,
+    "far": 0.948,
+    "alertsPerSiteYear": 1.19
+   },
+   "test": {
+    "floods": 77,
+    "hits": 7,
+    "alerts": 223,
+    "falseAlarms": 216,
+    "pod": 0.091,
+    "far": 0.969,
+    "alertsPerSiteYear": 0.92
+   }
+  },
+  {
+   "p": 0.99,
+   "r": 1,
+   "fit": {
+    "floods": 145,
+    "hits": 14,
+    "alerts": 166,
+    "falseAlarms": 152,
+    "pod": 0.097,
+    "far": 0.916,
+    "alertsPerSiteYear": 0.68
+   },
+   "test": {
+    "floods": 77,
+    "hits": 5,
+    "alerts": 137,
+    "falseAlarms": 132,
+    "pod": 0.065,
+    "far": 0.964,
+    "alertsPerSiteYear": 0.56
+   }
+  },
+  {
+   "p": 0.99,
+   "r": 3,
+   "fit": {
+    "floods": 145,
+    "hits": 9,
+    "alerts": 107,
+    "falseAlarms": 98,
+    "pod": 0.062,
+    "far": 0.916,
+    "alertsPerSiteYear": 0.44
+   },
+   "test": {
+    "floods": 77,
+    "hits": 4,
+    "alerts": 91,
+    "falseAlarms": 87,
+    "pod": 0.052,
+    "far": 0.956,
+    "alertsPerSiteYear": 0.37
+   }
+  },
+  {
+   "p": 0.99,
+   "r": 5,
+   "fit": {
+    "floods": 145,
+    "hits": 7,
+    "alerts": 86,
+    "falseAlarms": 79,
+    "pod": 0.048,
+    "far": 0.919,
+    "alertsPerSiteYear": 0.35
+   },
+   "test": {
+    "floods": 77,
+    "hits": 3,
+    "alerts": 68,
+    "falseAlarms": 65,
+    "pod": 0.039,
+    "far": 0.956,
+    "alertsPerSiteYear": 0.28
+   }
+  },
+  {
+   "p": 0.995,
+   "r": 0,
+   "fit": {
+    "floods": 145,
+    "hits": 7,
+    "alerts": 149,
+    "falseAlarms": 142,
+    "pod": 0.048,
+    "far": 0.953,
+    "alertsPerSiteYear": 0.61
+   },
+   "test": {
+    "floods": 77,
+    "hits": 3,
+    "alerts": 125,
+    "falseAlarms": 122,
+    "pod": 0.039,
+    "far": 0.976,
+    "alertsPerSiteYear": 0.51
+   }
+  },
+  {
+   "p": 0.995,
+   "r": 1,
+   "fit": {
+    "floods": 145,
+    "hits": 7,
+    "alerts": 94,
+    "falseAlarms": 87,
+    "pod": 0.048,
+    "far": 0.926,
+    "alertsPerSiteYear": 0.39
+   },
+   "test": {
+    "floods": 77,
+    "hits": 2,
+    "alerts": 84,
+    "falseAlarms": 82,
+    "pod": 0.026,
+    "far": 0.976,
+    "alertsPerSiteYear": 0.35
+   }
+  },
+  {
+   "p": 0.995,
+   "r": 3,
+   "fit": {
+    "floods": 145,
+    "hits": 5,
+    "alerts": 63,
+    "falseAlarms": 58,
+    "pod": 0.034,
+    "far": 0.921,
+    "alertsPerSiteYear": 0.26
+   },
+   "test": {
+    "floods": 77,
+    "hits": 2,
+    "alerts": 56,
+    "falseAlarms": 54,
+    "pod": 0.026,
+    "far": 0.964,
+    "alertsPerSiteYear": 0.23
+   }
+  },
+  {
+   "p": 0.995,
+   "r": 5,
+   "fit": {
+    "floods": 145,
+    "hits": 3,
+    "alerts": 50,
+    "falseAlarms": 47,
+    "pod": 0.021,
+    "far": 0.94,
+    "alertsPerSiteYear": 0.21
+   },
+   "test": {
+    "floods": 77,
+    "hits": 2,
+    "alerts": 42,
+    "falseAlarms": 40,
+    "pod": 0.026,
+    "far": 0.952,
+    "alertsPerSiteYear": 0.17
+   }
+  }
+ ],
+ "warm": {
+  "live": {
+   "floods": 222,
+   "hits": 14,
+   "alerts": 1018,
+   "falseAlarms": 956,
+   "pod": 0.063,
+   "far": 0.939,
+   "alertsPerSiteYear": 2.09
+  },
+  "risk": {
+   "floods": 222,
+   "hits": 27,
+   "alerts": 522,
+   "falseAlarms": 496,
+   "pod": 0.122,
+   "far": 0.95,
+   "alertsPerSiteYear": 1.07
+  },
+  "both": {
+   "floods": 222,
+   "hits": 38,
+   "alerts": 1496,
+   "falseAlarms": 1411,
+   "pod": 0.171,
+   "far": 0.943,
+   "alertsPerSiteYear": 3.08
+  },
+  "chance": 0.031
+ },
+ "test": {
+  "live": {
+   "floods": 77,
+   "hits": 6,
+   "alerts": 432,
+   "falseAlarms": 411,
+   "pod": 0.078,
+   "far": 0.951,
+   "alertsPerSiteYear": 1.78
+  },
+  "both": {
+   "floods": 77,
+   "hits": 11,
+   "alerts": 645,
+   "falseAlarms": 619,
+   "pod": 0.143,
+   "far": 0.96,
+   "alertsPerSiteYear": 2.65
+  },
+  "risk": {
+   "floods": 77,
+   "hits": 7,
+   "alerts": 235,
+   "falseAlarms": 228,
+   "pod": 0.091,
+   "far": 0.97,
+   "alertsPerSiteYear": 0.97
+  }
+ },
+ "allFloods": {
+  "live": {
+   "floods": 395,
+   "hits": 63,
+   "alerts": 1018,
+   "falseAlarms": 956,
+   "pod": 0.159,
+   "far": 0.939,
+   "alertsPerSiteYear": 2.09
+  },
+  "both": {
+   "floods": 395,
+   "hits": 87,
+   "alerts": 1496,
+   "falseAlarms": 1411,
+   "pod": 0.22,
+   "far": 0.943,
+   "alertsPerSiteYear": 3.08
+  }
+ },
+ "fitPick": {
+  "p": 0.97,
+  "r": 3,
+  "test": {
+   "floods": 77,
+   "hits": 10,
+   "alerts": 607,
+   "falseAlarms": 582,
+   "pod": 0.13,
+   "far": 0.959,
+   "alertsPerSiteYear": 2.5
+  }
+ },
+ "recent": [
+  {
+   "id": "2019-03-golestan",
+   "sites": [
+    {
+     "key": "rain:gorgan",
+     "flagged": false,
+     "vapourMax": 24.6,
+     "threshold": 28
+    }
+   ]
+  },
+  {
+   "id": "2019-03-shiraz",
+   "sites": [
+    {
+     "key": "rain:shiraz",
+     "flagged": false,
+     "vapourMax": 23.1,
+     "threshold": 20.3
+    }
+   ]
+  },
+  {
+   "id": "2019-04-lorestan",
+   "sites": [
+    {
+     "key": "rain:poledokhtar",
+     "flagged": true,
+     "vapourMax": 25.9,
+     "threshold": 25.6
+    },
+    {
+     "key": "rain:khorramabad",
+     "flagged": false,
+     "vapourMax": 21,
+     "threshold": 21.3
+    }
+   ]
+  },
+  {
+   "id": "2019-04-khuzestan",
+   "sites": []
+  },
+  {
+   "id": "2020-01-sistan",
+   "sites": [
+    {
+     "key": "rain:iranshahr",
+     "flagged": false,
+     "vapourMax": 29.2,
+     "threshold": 27.7
+    },
+    {
+     "key": "rain:chabahar",
+     "flagged": false,
+     "vapourMax": 43.2,
+     "threshold": 36.6
+    },
+    {
+     "key": "rain:zahedan",
+     "flagged": false,
+     "vapourMax": 19.6,
+     "threshold": 19.1
+    }
+   ]
+  },
+  {
+   "id": "2022-01-south",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "flagged": false,
+     "vapourMax": 44,
+     "threshold": 36.6
+    }
+   ]
+  },
+  {
+   "id": "2022-07-estahban",
+   "sites": [
+    {
+     "key": "rain:estahban",
+     "flagged": false,
+     "vapourMax": 24.6,
+     "threshold": 30.8
+    }
+   ]
+  },
+  {
+   "id": "2022-07-tehran",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "flagged": true,
+     "vapourMax": 31.3,
+     "threshold": 25.7
+    }
+   ]
+  },
+  {
+   "id": "2022-07-firuzkuh",
+   "sites": [
+    {
+     "key": "rain:firuzkuh",
+     "flagged": true,
+     "vapourMax": 27.6,
+     "threshold": 23.6
+    }
+   ]
+  },
+  {
+   "id": "2024-02-sistan",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "flagged": false,
+     "vapourMax": 0,
+     "threshold": null
+    },
+    {
+     "key": "rain:iranshahr",
+     "flagged": false,
+     "vapourMax": 0,
+     "threshold": null
+    },
+    {
+     "key": "rain:zahedan",
+     "flagged": false,
+     "vapourMax": 0,
+     "threshold": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-west",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "flagged": false,
+     "vapourMax": 18.2,
+     "threshold": 16.7
+    },
+    {
+     "key": "rain:khorramabad",
+     "flagged": false,
+     "vapourMax": 21.6,
+     "threshold": 20.1
+    },
+    {
+     "key": "rain:poledokhtar",
+     "flagged": false,
+     "vapourMax": 26.5,
+     "threshold": 24.5
+    },
+    {
+     "key": "rain:gorgan",
+     "flagged": false,
+     "vapourMax": 36.3,
+     "threshold": 32.9
+    }
+   ]
+  }
+ ]
+}

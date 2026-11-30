@@ -57,6 +57,15 @@ export const LAND = {
 // recent named floods. See verify/ in the repository.
 export const RAIN_MODERATE = { factor: 0.8, months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
 
+// Summer storm risk at rain points (April–September). Summer flash floods come from short local
+// storms that daily rain totals at one point miss. A day is Moderate when the air above the city
+// holds unusually much water (the day's highest total column water vapour at or above the month's
+// 98th percentile; levels per site in sites.json → storm.vapour, from ERA5) and at least half of
+// the members (models weighted equally) bring 1 mm or more of rain. Scored on 1992–2009 reported
+// floods: warm-season floods caught went from 14 to 38 of 222 (test years 6 → 11 of 77), with the
+// share of alerts left unmatched about the same. See verify/storm-risk.json.
+export const STORM = { months: [4, 5, 6, 7, 8, 9], rainMm: 1, minProb: 0.5 };
+
 export const topSoil = (sm1, sm2) =>
   sm1 == null || sm2 == null ? null : (LAND.layers[0] * sm1 + LAND.layers[1] * sm2) / (LAND.layers[0] + LAND.layers[1]);
 

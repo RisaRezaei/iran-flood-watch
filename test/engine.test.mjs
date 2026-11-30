@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   quantile, membersByDay, memberSeries, rollingSums, dayLevel, ensembleStats, assess, summarizeEnsemble,
-  bulletin, summarize, escalations, runAll, CONFIG, weightedQuantile, combineRain, pickGlofas, nothingNew, tehranDate,
+  bulletin, summarize, escalations, runAll, CONFIG, weightedQuantile, combineRain, pickGlofas, nothingNew, tehranDate, dailyMax, fetchLand,
 } from '../src/engine.mjs';
 import { gumbelLmoments, waterYearMaxima, snowMelt, landState, shedShare, wetness } from '../src/climate.mjs';
 import { rainThresholds } from '../src/thresholds.mjs';
@@ -243,4 +243,63 @@ test('bulletin and rendered page', async () => {
   assert.equal(snap.river[0].impact.advice.fa.length > 10, true);
   const html = await renderHtml(snap);
   assert.ok(!html.includes('__SNAPSHOT__') && !html.includes('__TOPO__'));
+});
+
+test('summer storm risk: rain on a moist-air day reaches Moderate, and only then', () => {
+  const TS = ['2026-06-26', '2026-06-27', '2026-06-28', '2026-06-29', '2026-06-30', '2026-07-01'];
+  const model = (key, n, f) => ({ key, init: 'i', data: { time: TS, p: Array.from({ length: n }, (_, k) => TS.map((_, i) => f(k, i))), s: [] } });
+  const P = { ...point, thrE: null, thrE3: null, storm: { vapour: { 4: 30, 5: 30, 6: 30, 7: 30, 8: 30, 9: 30 } } };
+  const land = (vap) => ({ time: TS, temp: TS.map(() => 25), snowfall: TS.map(() => 0), precip: TS.map(() => 0), sm1: TS.map(() => 0.1), sm2: TS.map(() => 0.1), swe0: 0, vap });
+  const moist = land([20, 20, 20, 34, 20, 20]); // 29 June: above the June level of 30
+  const showers = model('a', 51, (k, i) => (i === 3 ? 2 : 0));
+  const r = combineRain(P, [showers], moist, { today: '2026-06-28' });
+  assert.equal(r.levelRainOnly, 0);
+  assert.equal(r.level, 1);
+  assert.equal(r.trigger, 'summer storm risk');
+  assert.ok(r.stormRaised && !r.boosted);
+  assert.equal(r.fcs.pr2[1], 1);
+  assert.equal(r.fcs.vap[1], 34);
+  assert.equal(r.fcs.vapThr[1], 30);
+  assert.equal(r.maxProb.rp5, 0);              // never more than Moderate
+  // drizzle, or rain on an ordinary day, or no vapour data: no storm signal
+  assert.equal(combineRain(P, [model('a', 51, (k, i) => (i === 3 ? 0.5 : 0))], moist, { today: '2026-06-28' }).level, 0);
+  assert.equal(combineRain(P, [model('a', 51, (k, i) => (i === 4 ? 2 : 0))], moist, { today: '2026-06-28' }).level, 0);
+  assert.equal(combineRain(P, [showers], land(null), { today: '2026-06-28' }).fcs, null);
+  // models count equally: one wet, one dry is half the members → Moderate (≥ 50%); the agreement view says 1 of 2
+  const two = combineRain(P, [model('a', 64, (k, i) => (i === 3 ? 2 : 0)), model('b', 18, () => 0)], moist, { today: '2026-06-28' });
+  assert.equal(two.fcs.pr2[1], 0.5);
+  assert.equal(two.level, 1);
+  assert.deepEqual(two.agree, { alerting: 1, total: 2 });
+  // outside April–September the check is off
+  const nov = combineRain(P, [model('a', 51, (k, i) => (i === 3 ? 2 : 0))].map((m) => ({ ...m, data: { ...m.data, time: T } })),
+    { ...land([40, 40, 40, 40, 40, 40]), time: T }, { today: '2026-11-28' });
+  assert.equal(nov.fcs, null);
+  assert.equal(nov.level, 0);
+  // impact text and CAP certainty name the storm risk, not a rain level
+  const snap = addImpacts({ config: { levels: CONFIG.levels }, river: [], rain: [{ ...r }] });
+  assert.match(snap.rain[0].impact.headline.en, /summer storm risk.*100% chance of rain/);
+  assert.match(snap.rain[0].impact.headline.fa, /طوفان تابستانی/);
+});
+
+test('daily maximum of hourly values per local day', () => {
+  const hours = (d, n) => Array.from({ length: n }, (_, h) => `${d}T${String(h).padStart(2, '0')}:00`);
+  const t = [...hours('2026-07-01', 24), ...hours('2026-07-02', 6)];
+  const v = t.map((_, i) => (i === 15 ? 41.26 : 20));
+  assert.deepEqual(dailyMax(['2026-07-01', '2026-07-02', '2026-07-03'], t, v), [41.3, null, null]); // fewer than 12 hours → null
+});
+
+test('the land fetch keeps the ground state when the model refuses water vapour', async () => {
+  const real = globalThis.fetch, urls = [];
+  const day = { time: ['2026-07-01'], precipitation_sum: [0], temperature_2m_mean: [30], snowfall_water_equivalent_sum: [0], soil_moisture_0_to_7cm_mean: [0.1], soil_moisture_7_to_28cm_mean: [0.1] };
+  globalThis.fetch = async (u) => {
+    urls.push(u);
+    if (u.includes('water_vapour')) return { ok: false, status: 400, json: async () => ({ error: true, reason: 'Cannot initialize from invalid String value' }) };
+    return { ok: true, status: 200, json: async () => ({ daily: day, hourly: { time: ['2026-07-01T00:00'], snow_depth_water_equivalent: [0] } }) };
+  };
+  try {
+    const out = await fetchLand([{ id: 'a', lat: 35, lon: 51 }], { cfg: { ...CONFIG, requestGapMs: 0 } });
+    assert.equal(urls.length, 2);            // refused once, no slow retries, then fetched without it
+    assert.equal(out.a.vap, null);
+    assert.equal(out.a.temp[0], 30);
+  } finally { globalThis.fetch = real; }
 });
