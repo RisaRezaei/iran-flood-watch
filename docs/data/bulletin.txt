@@ -1,8 +1,8 @@
-Iran Flood Watch — updated 30 Nov 2026, 14:31 (Tehran time)
+Iran Flood Watch — updated 30 Nov 2026, 15:20 (Tehran time)
 River model: GloFAS v4, run 2026-11-28 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-11-30 00 UTC; ECMWF AIFS ENS 2026-11-30 00 UTC; Google WeatherNext 2 2026-11-30 00 UTC; NOAA GEFS 2026-11-29 18 UTC; DWD ICON-EPS 2026-11-30 00 UTC; ECCC GEPS 2026-11-30 00 UTC; Met Office MOGREPS-G 2026-11-29 18 UTC
+Rain models (7): ECMWF IFS ENS 2026-11-30 00 UTC; ECMWF AIFS ENS 2026-11-30 00 UTC; Google WeatherNext 2 2026-11-30 00 UTC; NOAA GEFS 2026-11-30 06 UTC; DWD ICON-EPS 2026-11-30 00 UTC; ECCC GEPS 2026-11-30 00 UTC; Met Office MOGREPS-G 2026-11-29 18 UTC
 Rivers: 0 severe, 0 high, 0 moderate, 29 normal
 Rainfall: 0 severe, 0 high, 2 moderate, 25 normal
-- [MODERATE] Rain: Pol-e Dokhtar (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 31.7 mm on 2026-12-02; P(Moderate) 53%, P(>5y) 8%, P(>20y) 1%; 4 of 7 models agree; about 42,000 people within 10 km
-- [MODERATE] Rain: Khorramabad (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain on wet ground or snowmelt); wettest day median 24.6 mm on 2026-12-02; P(Moderate) 54%, P(>5y) 5%, P(>20y) 0%; 4 of 7 models agree; raised by wet ground or snowmelt; about 342,000 people within 10 km
+- [MODERATE] Rain: Pol-e Dokhtar (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 31.6 mm on 2026-12-02; P(Moderate) 53%, P(>5y) 9%, P(>20y) 1%; 4 of 7 models agree; about 42,000 people within 10 km
+- [MODERATE] Rain: Khorramabad (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain on wet ground or snowmelt); wettest day median 24.6 mm on 2026-12-02; P(Moderate) 56%, P(>5y) 5%, P(>20y) 0%; 4 of 7 models agree; raised by wet ground or snowmelt; about 342,000 people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
