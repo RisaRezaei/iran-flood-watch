@@ -7,7 +7,7 @@ on:
       step:
         description: 'Which step to run'
         type: choice
-        options: [reports, series]
+        options: [reports, series, forecasts]
         default: reports
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
           case "${{ inputs.step }}" in
             reports) node tools/verify/fetch-reports.mjs out/reports ;;
             series)  node tools/verify/fetch-series.mjs out/series --shard ${{ matrix.shard }}/3 ;;
+            forecasts) node tools/verify/fetch-forecasts.mjs out/forecasts ;;
           esac
       - name: Save to verify-data branch
         env:

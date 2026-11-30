@@ -1,0 +1,16 @@
+{
+ "about": "Recent floods named at a site's city or county in relief and news reports. Used to check the warning thresholds on events after the DesInventar record ends, and to replay archived forecasts.",
+ "events": [
+  {"id": "2019-03-golestan", "from": "2019-03-17", "to": "2019-03-21", "label": "Golestan floods (Aq Qala, Gonbad, Gorgan)", "sites": ["rain:gorgan", "river:gorganrud-aqqala", "river:gorganrud-gonbad"], "source": "OCHA and Iranian Red Crescent reports; IFRC GO field report 2019-03-25"},
+  {"id": "2019-03-shiraz", "from": "2019-03-25", "to": "2019-03-25", "label": "Shiraz flash flood (Darvazeh Quran)", "sites": ["rain:shiraz"], "source": "OCHA and Iranian Red Crescent reports"},
+  {"id": "2019-04-lorestan", "from": "2019-03-31", "to": "2019-04-02", "label": "Lorestan floods (Pol-e Dokhtar, Khorramabad)", "sites": ["rain:poledokhtar", "rain:khorramabad", "river:seymareh-poledokhtar"], "source": "OCHA and Iranian Red Crescent reports"},
+  {"id": "2019-04-khuzestan", "from": "2019-04-01", "to": "2019-04-15", "label": "Khuzestan river floods (Karkheh, Dez, Karun)", "sites": ["river:karkheh-hamidiyeh", "river:karkheh-payepol", "river:dez-dezful", "river:karun-ahvaz"], "source": "OCHA situation reports, April 2019"},
+  {"id": "2020-01-sistan", "from": "2020-01-10", "to": "2020-01-12", "label": "Sistan & Baluchestan floods (Iranshahr, Chabahar, Zahedan, Sarbaz)", "sites": ["rain:iranshahr", "rain:chabahar", "rain:zahedan", "river:sarbaz-rask"], "source": "IFRC GO field report 12084; IFRC DREF MDRIR003"},
+  {"id": "2022-01-south", "from": "2022-01-01", "to": "2022-01-04", "label": "Southern floods (Chabahar)", "sites": ["rain:chabahar"], "source": "IFRC GO field report 15142"},
+  {"id": "2022-07-estahban", "from": "2022-07-22", "to": "2022-07-23", "label": "Estahban flash flood, 21 dead", "sites": ["rain:estahban"], "source": "IFRC GO field report 15968; Iranian Red Crescent via ReliefWeb"},
+  {"id": "2022-07-tehran", "from": "2022-07-27", "to": "2022-07-28", "label": "Imamzadeh Davud mudflow, north-west Tehran", "sites": ["rain:tehran"], "source": "OCHA via ReliefWeb (29 Jul 2022); Anadolu Agency"},
+  {"id": "2022-07-firuzkuh", "from": "2022-07-29", "to": "2022-07-30", "label": "Firuzkuh flood", "sites": ["rain:firuzkuh"], "source": "Al Jazeera / Reuters (31 Jul 2022)"},
+  {"id": "2024-02-sistan", "from": "2024-02-26", "to": "2024-03-03", "label": "Sistan & Baluchestan floods (Chabahar, Iranshahr, Zahedan, Sarbaz)", "sites": ["rain:chabahar", "rain:iranshahr", "rain:zahedan", "river:sarbaz-rask"], "source": "IFRC DREF MDRIR014"},
+  {"id": "2026-11-west", "from": "2026-11-05", "to": "2026-11-09", "label": "November 2026 floods (Tehran, Khorramabad, Pol-e Dokhtar, Gorgan)", "sites": ["rain:tehran", "rain:khorramabad", "rain:poledokhtar", "rain:gorgan"], "source": "Iranian Red Crescent; Iran International (see the November 2026 replay)"}
+ ]
+}
