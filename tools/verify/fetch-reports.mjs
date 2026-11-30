@@ -38,8 +38,8 @@ async function pages(url, max = 40) {
 
 // IFRC GO (Red Cross / Red Crescent emergencies and field reports)
 const GO = 'https://goadmin.ifrc.org/api/v2';
-const c = await get(`${GO}/country/?iso3=IRN`);
-const cid = c?.results?.[0]?.id;
+const countries = await pages(`${GO}/country/?limit=300`);
+const cid = countries?.find((x) => x.iso3 === 'IRN')?.id;
 log(`GO country id: ${cid}`);
 if (cid) {
   await save('go-events.json', await pages(`${GO}/event/?countries__in=${cid}&limit=200`));
@@ -47,12 +47,23 @@ if (cid) {
   await save('go-appeals.json', await pages(`${GO}/appeal/?country=${cid}&limit=200`));
   await save('go-districts.json', await pages(`${GO}/district/?country=${cid}&limit=200`));
 }
+if (process.env.ALL_SOURCES) {
 // GDACS flood events
 await save('gdacs-floods.json', await get('https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL&country=Iran&fromdate=2000-01-01&todate=2026-11-30'));
 // ReliefWeb disasters
 const rw = 'https://api.reliefweb.int/v2/disasters?appname=iran-flood-watch&limit=500&profile=full&filter[operator]=AND' +
   '&filter[conditions][0][field]=country.iso3&filter[conditions][0][value]=IRN&filter[conditions][1][field]=type.name&filter[conditions][1][value]=Flood';
 await save('reliefweb-disasters.json', await get(rw) ?? await get(rw.replace('/v2/', '/v1/')));
+}
 // Dartmouth Flood Observatory archive (1985 onwards)
-await save('dfo-archive.xlsx', await get('https://floodobservatory.colorado.edu/temp/FloodArchive.xlsx', { asText: true }) ??
-  await get('http://floodobservatory.colorado.edu/temp/FloodArchive.xlsx', { asText: true }));
+for (const u of ['https://floodobservatory.colorado.edu/Archives/FloodArchive.xlsx', 'https://floodobservatory.colorado.edu/FloodArchive.xlsx',
+  'https://floodobservatory.colorado.edu/temp/FloodArchive.txt', 'https://floodobservatory.colorado.edu/Archives/MasterListrev.htm']) {
+  const b = await get(u, { asText: true, tries: 1 });
+  if (b) { await save(`dfo-${u.split('/').pop()}`, b); break; }
+}
+// DesInventar (UNDRR national disaster loss databases), Iran
+for (const u of ['https://www.desinventar.net/DesInventar/download/DI_export_irn.zip', 'https://www.desinventar.net/DesInventar/download/DI_export_IRN.zip']) {
+  const b = await get(u, { asText: true, tries: 1 });
+  if (b) { await save('desinventar-irn.zip', b); break; }
+}
+// skip GDACS/ReliefWeb on reruns: GDACS has only three Iran floods, ReliefWeb needs an approved app name
