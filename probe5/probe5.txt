@@ -1,0 +1,8 @@
+ecmwf_ifs025_ensemble_mean: 1 series, non-null per series 240-240 of 240; first [8.3,8.3,8.4,8.5]
+ecmwf_ifs025_ensemble: 51 series, non-null per series 240-240 of 240; first [8.3,8.4,8.4,8.5]
+ncep_gefs025: 31 series, non-null per series 0-0 of 240; first [null,null,null,null]
+dwd_icon_global_eps: 40 series, non-null per series 0-0 of 240; first [null,null,null,null]
+ecmwf_aifs025_ensemble: 51 series, non-null per series 0-0 of 240; first [null,null,null,null]
+google_weathernext2_ensemble: 64 series, non-null per series 0-0 of 240; first [null,null,null,null]
+cmc_gem_geps: 21 series, non-null per series 0-0 of 240; first [null,null,null,null]
+ukmo_global_ensemble_20km: 18 series, non-null per series 0-0 of 240; first [null,null,null,null]
