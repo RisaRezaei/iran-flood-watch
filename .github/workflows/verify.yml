@@ -7,7 +7,7 @@ on:
       step:
         description: 'Which step to run'
         type: choice
-        options: [reports, series, forecasts, grid, probe]
+        options: [reports, series, forecasts, grid, probe, probe2]
         default: reports
 
 permissions:
@@ -39,6 +39,7 @@ jobs:
             forecasts) node tools/verify/fetch-forecasts.mjs out/forecasts ;;
             grid)    node tools/verify/fetch-grid.mjs out/grid --shard ${{ matrix.shard }}/14 ;;
             probe)   node tools/verify/probe-pdir.mjs out/probe ;;
+            probe2)  node tools/verify/probe-pdir2.mjs out/probe2 ;;
           esac
       - name: Save to verify-data branch
         env:
