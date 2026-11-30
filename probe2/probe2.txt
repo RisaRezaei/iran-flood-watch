@@ -1,0 +1,42 @@
+2022-07-21 estahban: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 27
+2022-07-21 shiraz: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 43.5
+2022-07-22 estahban: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 27
+2022-07-22 shiraz: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 43.5
+2022-07-23 estahban: {"point":0,"box":0,"boxMax":0.4,"pix25km":0.1}  ERA5 2-yr day 27
+2022-07-27 tehran: {"point":0,"box":0.2,"boxMax":1.4,"pix25km":3.9}  ERA5 2-yr day 25.1
+2022-07-27 firuzkuh: {"point":0,"box":0.1,"boxMax":2.3,"pix25km":0.9}  ERA5 2-yr day 22.2
+2022-07-28 tehran: {"point":15.320000648498535,"box":15.9,"boxMax":22.7,"pix25km":27.7}  ERA5 2-yr day 25.1
+2022-07-28 firuzkuh: {"point":2.549999952316284,"box":3.7,"boxMax":13.8,"pix25km":13.2}  ERA5 2-yr day 22.2
+2022-07-29 firuzkuh: {"point":1.7899999618530273,"box":2,"boxMax":3.8,"pix25km":10.9}  ERA5 2-yr day 22.2
+2022-07-29 tehran: {"point":0.6200000047683716,"box":1.7,"boxMax":2.4,"pix25km":4.8}  ERA5 2-yr day 25.1
+2022-07-30 firuzkuh: {"point":2.680000066757202,"box":2.9,"boxMax":3.9,"pix25km":6}  ERA5 2-yr day 22.2
+2026-11-07 khorramabad: {"point":20.719999313354492,"box":17.8,"boxMax":54.9,"pix25km":55.3}  ERA5 2-yr day 43.5
+2026-11-07 poledokhtar: {"point":10.730000495910645,"box":7.7,"boxMax":17.7,"pix25km":21.1}  ERA5 2-yr day 48.4
+2026-11-07 tehran: {"point":12.65999984741211,"box":12.5,"boxMax":14.3,"pix25km":16.4}  ERA5 2-yr day 25.1
+2026-11-08 khorramabad: {"point":3.0999999046325684,"box":3.3,"boxMax":8.1,"pix25km":7.6}  ERA5 2-yr day 43.5
+2026-11-08 poledokhtar: {"point":1.1799999475479126,"box":1.8,"boxMax":3.4,"pix25km":2.8}  ERA5 2-yr day 48.4
+2026-11-08 tehran: {"point":3.8299999237060547,"box":4.1,"boxMax":6.6,"pix25km":8.1}  ERA5 2-yr day 25.1
+2026-11-08 gorgan: {"point":5.2699995040893555,"box":8.4,"boxMax":12.8,"pix25km":14.7}  ERA5 2-yr day 35.7
+2024-02-27 chabahar: {"point":0,"box":0,"boxMax":0.3,"pix25km":5}  ERA5 2-yr day 26.9
+2024-02-27 iranshahr: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 17.4
+2024-02-27 zahedan: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 14.6
+2020-01-11 chabahar: {"point":1.4299999475479126,"box":1.8,"boxMax":3.8,"pix25km":5.6}  ERA5 2-yr day 26.9
+2020-01-11 iranshahr: {"point":2.4700000286102295,"box":2.4,"boxMax":3.6,"pix25km":5}  ERA5 2-yr day 17.4
+2020-01-11 zahedan: {"point":11.449999809265137,"box":13.4,"boxMax":17.2,"pix25km":17.1}  ERA5 2-yr day 14.6
+2022-07-10 tehran: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 25.1
+2022-07-10 estahban: {"point":0,"box":0.1,"boxMax":2.4,"pix25km":3.9}  ERA5 2-yr day 27
+2022-07-10 firuzkuh: {"point":0,"box":0,"boxMax":0,"pix25km":0}  ERA5 2-yr day 22.2
+2022-07-27 14Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 15Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 16Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 17Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 18Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 19Z tehran hourly: {"point":0,"box":0,"boxMax":1,"pix25km":3.9}
+2022-07-27 20Z tehran hourly: {"point":0,"box":0.2,"boxMax":0.9,"pix25km":3.1}
+2022-07-27 21Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-27 22Z tehran hourly: {"point":0,"box":0,"boxMax":0.5,"pix25km":0}
+2022-07-27 23Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-28 00Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-28 01Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-28 02Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
+2022-07-28 03Z tehran hourly: {"point":0,"box":0,"boxMax":0,"pix25km":0}
