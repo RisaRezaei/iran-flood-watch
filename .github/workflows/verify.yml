@@ -7,7 +7,7 @@ on:
       step:
         description: 'Which step to run'
         type: choice
-        options: [reports, series, forecasts, grid, probe, probe2, probe3]
+        options: [reports, series, forecasts, grid, probe, probe2, probe3, probe4]
         default: reports
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
             probe)   node tools/verify/probe-pdir.mjs out/probe ;;
             probe2)  node tools/verify/probe-pdir2.mjs out/probe2 ;;
             probe3)  node tools/verify/probe-cape.mjs out/probe3 ;;
+            probe4)  node tools/verify/probe-tcwv.mjs out/probe4 ;;
           esac
       - name: Save to verify-data branch
         env:
