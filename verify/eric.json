@@ -1,0 +1,410 @@
+{
+ "method": "EFAS-style (ERIC) area index on ERA5: soil-wetness share × daily rain in each 0.25° cell of the 3 × 3 block around a rain point; a site is warned when any cell passes its own return level",
+ "missingCells": 0,
+ "area": {
+  "rp2": {
+   "floods": 395,
+   "hits": 53,
+   "alerts": 954,
+   "falseAlarms": 901,
+   "pod": 0.134,
+   "far": 0.944,
+   "csi": 0.041,
+   "alertsPerSiteYear": 1.96
+  },
+  "rp5": {
+   "floods": 395,
+   "hits": 29,
+   "alerts": 330,
+   "falseAlarms": 301,
+   "pod": 0.073,
+   "far": 0.912,
+   "csi": 0.042,
+   "alertsPerSiteYear": 0.68
+  },
+  "sweep": [
+   {
+    "scale": 0.6,
+    "floods": 395,
+    "hits": 89,
+    "alerts": 2674,
+    "falseAlarms": 2586,
+    "pod": 0.225,
+    "far": 0.967,
+    "csi": 0.03,
+    "alertsPerSiteYear": 5.5
+   },
+   {
+    "scale": 0.7,
+    "floods": 395,
+    "hits": 81,
+    "alerts": 2063,
+    "falseAlarms": 1983,
+    "pod": 0.205,
+    "far": 0.961,
+    "csi": 0.034,
+    "alertsPerSiteYear": 4.24
+   },
+   {
+    "scale": 0.8,
+    "floods": 395,
+    "hits": 69,
+    "alerts": 1549,
+    "falseAlarms": 1480,
+    "pod": 0.175,
+    "far": 0.955,
+    "csi": 0.037,
+    "alertsPerSiteYear": 3.19
+   },
+   {
+    "scale": 0.9,
+    "floods": 395,
+    "hits": 61,
+    "alerts": 1221,
+    "falseAlarms": 1160,
+    "pod": 0.154,
+    "far": 0.95,
+    "csi": 0.039,
+    "alertsPerSiteYear": 2.51
+   },
+   {
+    "scale": 1,
+    "floods": 395,
+    "hits": 53,
+    "alerts": 954,
+    "falseAlarms": 901,
+    "pod": 0.134,
+    "far": 0.944,
+    "csi": 0.041,
+    "alertsPerSiteYear": 1.96
+   },
+   {
+    "scale": 1.25,
+    "floods": 395,
+    "hits": 40,
+    "alerts": 550,
+    "falseAlarms": 510,
+    "pod": 0.101,
+    "far": 0.927,
+    "csi": 0.044,
+    "alertsPerSiteYear": 1.13
+   },
+   {
+    "scale": 1.5,
+    "floods": 395,
+    "hits": 31,
+    "alerts": 331,
+    "falseAlarms": 300,
+    "pod": 0.078,
+    "far": 0.906,
+    "csi": 0.045,
+    "alertsPerSiteYear": 0.68
+   },
+   {
+    "scale": 2,
+    "floods": 395,
+    "hits": 15,
+    "alerts": 135,
+    "falseAlarms": 120,
+    "pod": 0.038,
+    "far": 0.889,
+    "csi": 0.029,
+    "alertsPerSiteYear": 0.28
+   },
+   {
+    "scale": 2.5,
+    "floods": 395,
+    "hits": 11,
+    "alerts": 71,
+    "falseAlarms": 60,
+    "pod": 0.028,
+    "far": 0.845,
+    "csi": 0.024,
+    "alertsPerSiteYear": 0.15
+   }
+  ]
+ },
+ "centre": {
+  "rp2": {
+   "floods": 395,
+   "hits": 28,
+   "alerts": 456,
+   "falseAlarms": 428,
+   "pod": 0.071,
+   "far": 0.939,
+   "csi": 0.034,
+   "alertsPerSiteYear": 0.94
+  },
+  "sweep": [
+   {
+    "scale": 0.6,
+    "floods": 395,
+    "hits": 53,
+    "alerts": 1378,
+    "falseAlarms": 1325,
+    "pod": 0.134,
+    "far": 0.962,
+    "csi": 0.031,
+    "alertsPerSiteYear": 2.84
+   },
+   {
+    "scale": 0.7,
+    "floods": 395,
+    "hits": 50,
+    "alerts": 1022,
+    "falseAlarms": 972,
+    "pod": 0.127,
+    "far": 0.951,
+    "csi": 0.037,
+    "alertsPerSiteYear": 2.1
+   },
+   {
+    "scale": 0.8,
+    "floods": 395,
+    "hits": 38,
+    "alerts": 757,
+    "falseAlarms": 719,
+    "pod": 0.096,
+    "far": 0.95,
+    "csi": 0.034,
+    "alertsPerSiteYear": 1.56
+   },
+   {
+    "scale": 0.9,
+    "floods": 395,
+    "hits": 34,
+    "alerts": 585,
+    "falseAlarms": 551,
+    "pod": 0.086,
+    "far": 0.942,
+    "csi": 0.036,
+    "alertsPerSiteYear": 1.2
+   },
+   {
+    "scale": 1,
+    "floods": 395,
+    "hits": 28,
+    "alerts": 456,
+    "falseAlarms": 428,
+    "pod": 0.071,
+    "far": 0.939,
+    "csi": 0.034,
+    "alertsPerSiteYear": 0.94
+   },
+   {
+    "scale": 1.25,
+    "floods": 395,
+    "hits": 19,
+    "alerts": 257,
+    "falseAlarms": 238,
+    "pod": 0.048,
+    "far": 0.926,
+    "csi": 0.03,
+    "alertsPerSiteYear": 0.53
+   },
+   {
+    "scale": 1.5,
+    "floods": 395,
+    "hits": 14,
+    "alerts": 148,
+    "falseAlarms": 134,
+    "pod": 0.035,
+    "far": 0.905,
+    "csi": 0.026,
+    "alertsPerSiteYear": 0.3
+   },
+   {
+    "scale": 2,
+    "floods": 395,
+    "hits": 7,
+    "alerts": 62,
+    "falseAlarms": 55,
+    "pod": 0.018,
+    "far": 0.887,
+    "csi": 0.016,
+    "alertsPerSiteYear": 0.13
+   },
+   {
+    "scale": 2.5,
+    "floods": 395,
+    "hits": 7,
+    "alerts": 33,
+    "falseAlarms": 26,
+    "pod": 0.018,
+    "far": 0.788,
+    "csi": 0.017,
+    "alertsPerSiteYear": 0.07
+   }
+  ]
+ },
+ "split": {
+  "fit": {
+   "floods": 259,
+   "hits": 39,
+   "alerts": 597,
+   "falseAlarms": 558,
+   "pod": 0.151,
+   "far": 0.935,
+   "csi": 0.048,
+   "alertsPerSiteYear": 2.46
+  },
+  "test": {
+   "floods": 136,
+   "hits": 14,
+   "alerts": 357,
+   "falseAlarms": 343,
+   "pod": 0.103,
+   "far": 0.961,
+   "csi": 0.029,
+   "alertsPerSiteYear": 1.47
+  },
+  "fit5": {
+   "floods": 259,
+   "hits": 20,
+   "alerts": 201,
+   "falseAlarms": 181,
+   "pod": 0.077,
+   "far": 0.9,
+   "csi": 0.045,
+   "alertsPerSiteYear": 0.83
+  },
+  "test5": {
+   "floods": 136,
+   "hits": 9,
+   "alerts": 129,
+   "falseAlarms": 120,
+   "pod": 0.066,
+   "far": 0.93,
+   "csi": 0.035,
+   "alertsPerSiteYear": 0.53
+  }
+ },
+ "recent": [
+  {
+   "id": "2019-03-golestan",
+   "sites": [
+    {
+     "key": "rain:gorgan",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "2019-03-shiraz",
+   "sites": [
+    {
+     "key": "rain:shiraz",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "id": "2019-04-lorestan",
+   "sites": [
+    {
+     "key": "rain:poledokhtar",
+     "level": 3
+    },
+    {
+     "key": "rain:khorramabad",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "2019-04-khuzestan",
+   "sites": []
+  },
+  {
+   "id": "2020-01-sistan",
+   "sites": [
+    {
+     "key": "rain:iranshahr",
+     "level": 3
+    },
+    {
+     "key": "rain:chabahar",
+     "level": 1
+    },
+    {
+     "key": "rain:zahedan",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "2022-01-south",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "id": "2022-07-estahban",
+   "sites": [
+    {
+     "key": "rain:estahban",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "id": "2022-07-tehran",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "id": "2022-07-firuzkuh",
+   "sites": [
+    {
+     "key": "rain:firuzkuh",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "id": "2024-02-sistan",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "level": 3
+    },
+    {
+     "key": "rain:iranshahr",
+     "level": 1
+    },
+    {
+     "key": "rain:zahedan",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "2026-11-west",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "level": 0
+    },
+    {
+     "key": "rain:khorramabad",
+     "level": 0
+    },
+    {
+     "key": "rain:poledokhtar",
+     "level": 0
+    },
+    {
+     "key": "rain:gorgan",
+     "level": 0
+    }
+   ]
+  }
+ ]
+}

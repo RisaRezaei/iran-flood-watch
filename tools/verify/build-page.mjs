@@ -10,6 +10,8 @@ const now = await j('verify/scores.json');
 const old = await j('verify/scores-before.json');
 const events = (await j('verify/events-recent.json')).events;
 const sites = await j('src/sites.json');
+const eric = await j('verify/eric.json');
+const official = (await j('verify/official-warnings.json')).events;
 
 const siteName = (key) => {
   const [kind, id] = key.split(':');
@@ -52,6 +54,19 @@ const D = {
   period: now.period, years: now.years, factor: now.moderateFactor,
   ground: now.ground,
 };
+// head-to-head 1: Iran Meteorological Organization warnings vs our archived forecasts
+const dayN = (s) => Math.round(Date.parse(`${s}T00:00:00Z`) / 864e5);
+const h2h = official.map((o) => {
+  const ev = events.find((e) => e.id === o.id), fc = (now.forecasts || []).find((f) => f.id === o.id);
+  const ours = fc ? fc.sites.map((x) => ({ name: siteName(x.key), days: x.firstIssued ? dayN(o.flood) - dayN(x.firstIssued) : null })) : [];
+  const warned = ours.filter((x) => x.days != null), best = warned.length ? Math.max(...warned.map((x) => x.days)) : null;
+  return { ...o, label: ev.label, models: fc ? fc.models.length : 0, ours, best, missed: ours.filter((x) => x.days == null).map((x) => x.name) };
+});
+// head-to-head 2: EFAS-style area index on the same data
+const ericRecent = eric.recent.flatMap((e) => e.sites);
+D.eric = { sweep: eric.area.sweep.map((s) => ({ scale: s.scale, x: s.alertsPerSiteYear, y: s.pod, far: s.far })), rp5: eric.area.rp5, rp2: eric.area.rp2 };
+D.oursNow = { x: R0().now.rain.all.alertsPerSiteYear, y: R0().now.rain.all.pod };
+function R0() { return D.overall; }
 const pct = (v) => `${Math.round(v * 100)}%`;
 const nRecent = rows.length, hitsNow = hitN(rows, 'level'), hitsBefore = hitN(rows, 'levelBefore');
 const fcRows = rows.filter((r) => r.models && r.models.length >= 5);
@@ -59,6 +74,7 @@ const maxAhead = Math.max(...fcRows.map((r) => r.ahead));
 const sNow = D.season.now, sOld = D.season.before;
 const R = D.overall, SP = D.split;
 
+const interp = (pts, x) => { const p = [...pts].sort((a, b) => a.x - b.x); for (let i = 1; i < p.length; i++) if (x <= p[i].x) { const t = (x - p[i - 1].x) / (p[i].x - p[i - 1].x); return p[i - 1].y + t * (p[i].y - p[i - 1].y); } return p.at(-1).y; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fmtRange = (a, b) => {
   const f = (d, y) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
@@ -149,6 +165,9 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;max-width:740px}
 .lab{font:12px var(--sans);fill:var(--ink-2)}
 .lab-b{font:600 12.5px var(--sans);fill:var(--ink)}
 .val{font:500 12px var(--mono);fill:var(--ink)}
+.h3{font:600 18px/1.3 var(--sans);margin:34px 0 8px}
+table.h2h tbody th{width:38%}
+table.h2h td small a{color:var(--ink-3)}
 .limits{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 44px;margin-top:20px}
 .limits div{border-top:1px solid var(--line-2);padding-top:14px}
 .limits h3{font:600 16px/1.3 var(--sans);margin:0 0 6px}
@@ -218,7 +237,7 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
         <p><b>Most alerts have no flood report next to them</b> (${pct(R.now.rain.all.far)}). Part of this is real false alarms; part is how incomplete county records are, and how strict the match is: same county, within a day. Read it as an upper bound.</p>
         <p><b>Rivers</b> match less well (${pct(R.now.river.all.pod)} of county floods, ${pct(R.now.river.seasonalBaseline.pod)} by chance): most floods in a river town's county are flash floods from side valleys, not the main river the site watches. The big river floods of 2019 and 2020 were all reached (table above).</p>
       </div>
-      <figure style="margin-top:0"><div class="legend"><span><i style="background:#4b6877"></i>Moderate at the 2-year rain (before)</span><span><i style="background:var(--teal)"></i>Moderate at 80% of it (now)</span></div>
+      <figure style="margin-top:0"><div class="legend"><span><i style="background:#9085e9"></i>Moderate at the 2-year rain (before)</span><span><i style="background:#19a89a"></i>Moderate at 80% of it (now)</span></div>
         <svg id="season" role="img" aria-label="Share of county floods with a warning, by season"></svg>
         <figcaption>Floods within reach of the ${sites.rain.length} rain points, ${D.period[0].slice(0, 4)}–${D.period[1].slice(0, 4)}, with the rain that fell.</figcaption></figure>
     </div>
@@ -231,6 +250,26 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <figure><svg id="sweep" role="img" aria-label="Share of floods caught against Moderate alerts per city per year, for different Moderate levels"></svg>
       <figcaption>Each point puts Moderate at a different share of the 2-year rain, from 150% (fewest alerts, left) to 50% (most, right). All ${sites.rain.length} rain points, ${D.period[0].slice(0, 4)}–${D.period[1].slice(0, 4)}, with the rain that fell.</figcaption></figure>
     <details><summary>Numbers behind the curve</summary><table id="sweeptab"></table></details>
+  </section>
+
+  <section id="others">
+    <h2>Against other warning systems</h2>
+    <p>Two head-to-head tests on the same Iranian floods. Numbers published by other systems use other flood records, regions and time windows, so they cannot be compared with ours directly.</p>
+    <h3 class="h3">Iran Meteorological Organization</h3>
+    <p>The first warning IRIMO issued for each flood, as reported in Iranian news, next to the earliest archived forecast that put one of our sites at Moderate or above. Counted in days before the first flood day.</p>
+    <table class="ev h2h">
+      <thead><tr><th>Flood</th><th>IRIMO</th><th>Iran Flood Watch</th></tr></thead>
+      <tbody>${h2h.map((r) => `<tr><th scope="row"><span>${fmtRange(r.flood, r.flood)}</span>${esc(r.label)}</th>
+        <td><b>${r.daysBefore} day${r.daysBefore > 1 ? 's' : ''}</b><small>${esc(r.level)}</small><small>${r.sources.map((u, i) => `<a href="${esc(u)}" rel="noopener">source ${i + 1}</a>`).join(' · ')}</small></td>
+        <td>${r.best != null ? `<b>${r.best} day${r.best > 1 ? 's' : ''}</b>` : '<b>not warned</b>'}<small>${r.models > 1 ? `${r.models} models` : 'JMA only'}${r.ours.length > 1 ? ': ' + r.ours.map((x) => `${esc(x.name)} ${x.days != null ? x.days : '–'}`).join(', ') : ''}</small></td></tr>`).join('')}</tbody>
+    </table>
+    <p style="margin-top:14px">In the winter and spring storms our forecasts warned a site as early as IRIMO or earlier every time, mostly by one to four days; Pol-e Dokhtar in November 2026 was missed while IRIMO's red warning covered south Lorestan. In the July 2022 summer storms IRIMO did better: its forecasters warned whole regions for the monsoon storms that our city points barely saw. The comparison is not even on both sides: IRIMO warns provinces, which are easier to hit, and its false alarms cannot be counted because its warnings are not archived. Rows marked JMA only rest on the one model archived before 2024.</p>
+    <h3 class="h3">An EFAS-style index</h3>
+    <p>EFAS, Europe's flood warning system, flags flash floods with ERIC: rain weighted by soil wetness over small catchments up to 1000 km², against each catchment's own climate, over up to 24 hours. Rebuilt on the same ERA5 data, each 0.25° cell around a city counts as one catchment and the city is warned when any of its nine cells passes. Both methods are scored the same way.</p>
+    <figure><div class="legend"><span><i style="background:#19a89a"></i>Iran Flood Watch (city point, 1- and 3-day rain, wet ground)</span><span><i style="background:#9085e9"></i>EFAS-style (nine cells, 24-hour rain on wet ground)</span></div>
+      <svg id="vs" role="img" aria-label="Floods caught against alerts per city per year, Iran Flood Watch and an EFAS-style index"></svg>
+      <figcaption>Each point moves the warning level up or down. All ${sites.rain.length} rain points, county flood records ${D.period[0].slice(0, 4)}–${D.period[1].slice(0, 4)}, with the rain that fell.</figcaption></figure>
+    <p style="margin-top:18px">For the same number of alerts, our method catches as many county floods as the EFAS-style index or more: at today's rate of about ${D.oursNow.x.toFixed(1)} alerts a city a year, ${pct(D.oursNow.y)} against ${pct(interp(D.eric.sweep, D.oursNow.x))}. Of the ${nRecent - D.rows.filter((r) => r.kind === 'river').length} named floods at rain points it reaches ${hitN(rows.filter((r) => r.kind === 'rain'), 'level')}; the EFAS-style index reaches ${ericRecent.filter((x) => x.level >= 1).length} at its 2-year level and ${ericRecent.filter((x) => x.level >= 2).length} at the 5-year level EFAS notifies on. It misses all of November 2026: that storm built up over three days, and a 24-hour index does not see it. Looking at nine cells instead of one roughly doubles what a 24-hour index catches, but it doubles the alerts too.</p>
   </section>
 
   <section id="limits">
@@ -248,9 +287,11 @@ footer{max-width:1060px;margin:70px auto 0;padding:16px 28px 40px;border-top:1px
     <p><b>Hindcast.</b> For every day from ${D.period[0]} to ${D.period[1]} each site gets the level the live rules would give a perfect forecast: ERA5 daily rain, snow, temperature and soil moisture through the four rain checks (1-day, 3-day, and both on wet ground or snowmelt), and the GloFAS v4 reconstructed river flow against its own 2-, 5- and 20-year floods. Alert days up to two days apart form one alert.</p>
     <p><b>Truth.</b> Flood and flash-flood records from DesInventar Iran (UNDRR), matched to each site by county; records up to two days apart form one flood. Recent floods come from IFRC GO field reports and DREF reports, OCHA via ReliefWeb, the Iranian Red Crescent, and news reports (Anadolu Agency, Al Jazeera), listed per event in <code>verify/events-recent.json</code>.</p>
     <p><b>Forecasts.</b> Open-Meteo Previous Runs API: for each hour, the value forecast by the run one to seven days earlier, for ECMWF IFS, NOAA GFS, DWD ICON, the Met Office, ECCC GEM and JMA, summed into Iran local days.</p>
-    <p class="note">Reproduce: the <code>Verify</code> workflow downloads the reports, records and forecasts to the <code>verify-data</code> branch; then</p>
+    <p><b>Official warnings.</b> IRIMO's warnings are not archived openly; the first warning for each flood comes from Iranian news reports, linked per row and listed in <code>verify/official-warnings.json</code>.</p>
+    <p class="note">Reproduce: the <code>Verify</code> workflow downloads the reports, records, forecasts and the cells around each city to the <code>verify-data</code> branch; then</p>
     <pre>node tools/verify/score.mjs series --forecasts forecasts --moderate 0.8 --out verify/scores.json
 node tools/verify/score.mjs series --forecasts forecasts --out verify/scores-before.json
+node tools/verify/eric.mjs series grid
 node tools/verify/build-page.mjs</pre>
   </section>
 </main>
@@ -305,10 +346,38 @@ const pct = (v) => Math.round(v * 100) + '%';
   cats.forEach(([s]) => ['before', 'now'].forEach((k) => {
     const val = v(k, s), bw = Math.min(24 * 2, x1.bandwidth()), cx = x0(s) + x1(k) + x1.bandwidth() / 2, h = y(0) - y(val), r = Math.min(4, h);
     svg.append('path').attr('d', \`M\${cx - bw / 2},\${y(0)}V\${y(val) + r}Q\${cx - bw / 2},\${y(val)} \${cx - bw / 2 + r},\${y(val)}H\${cx + bw / 2 - r}Q\${cx + bw / 2},\${y(val)} \${cx + bw / 2},\${y(val) + r}V\${y(0)}Z\`)
-      .attr('fill', k === 'now' ? '#2dd4bf' : '#4b6877')
+      .attr('fill', k === 'now' ? '#19a89a' : '#9085e9')
       .on('mousemove', (ev) => show(\`<b>\${cats.find((c) => c[0] === s)[1]}</b><br>\${k === 'now' ? 'Moderate at 80% of the 2-year rain' : 'Moderate at the 2-year rain'}<br>\${D.season[k][s][0]} of \${D.season[k][s][1]} floods had a warning\`, ev)).on('mouseleave', hide);
     svg.append('text').attr('class', 'val').attr('x', cx).attr('y', y(val) - 7).attr('text-anchor', 'middle').text(pct(val));
   }));
+})();
+
+// head-to-head with the EFAS-style index
+(function () {
+  const A = D.sweep.slice().sort((a, b) => a.x - b.x), B = D.eric.sweep.slice().sort((a, b) => a.x - b.x);
+  const W = 960, H = 360, m = { l: 56, r: 24, t: 20, b: 44 };
+  const svg = d3.select('#vs').attr('viewBox', \`0 0 \${W} \${H}\`);
+  const xmax = 5.6, ymax = 0.32;
+  const x = d3.scaleLinear().domain([0, xmax]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'gridl').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'ax').attr('transform', \`translate(0,\${H - m.b})\`).call(d3.axisBottom(x).ticks(6).tickSize(0).tickPadding(10)).call((g) => g.select('.domain').attr('stroke', '#24485a'));
+  svg.append('g').attr('class', 'ax').attr('transform', \`translate(\${m.l},0)\`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')).tickSize(0).tickPadding(8)).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('class', 'lab').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('Alerts per city per year →');
+  svg.append('text').attr('class', 'lab').attr('x', m.l).attr('y', 10).text('Share of county floods caught');
+  const draw = (pts, col, name, unit) => {
+    const P = pts.filter((p) => p.x <= xmax);
+    svg.append('path').datum(P).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y))).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    P.forEach((p) => svg.append('circle').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', 4.5).attr('fill', col).attr('stroke', '#040d14').attr('stroke-width', 2)
+      .on('mousemove', (ev) => show(\`<b>\${name}</b><br>\${unit(p)}<br>\${p.x.toFixed(1)} alerts per city per year<br>\${pct(p.y)} of floods caught\`, ev)).on('mouseleave', hide));
+  };
+  draw(B, '#9085e9', 'EFAS-style index', (p) => \`warning at \${Math.round(p.scale * 100)}% of each cell's 2-year level\`);
+  draw(A, '#19a89a', 'Iran Flood Watch', (p) => \`Moderate at \${Math.round(p.scale * 100)}% of the 2-year rain\`);
+  const now = A.find((p) => p.scale === D.factor), e5 = { x: D.eric.rp5.alertsPerSiteYear, y: D.eric.rp5.pod };
+  svg.append('circle').attr('cx', x(now.x)).attr('cy', y(now.y)).attr('r', 7).attr('fill', 'none').attr('stroke', '#e4f0f4').attr('stroke-width', 1.5);
+  svg.append('text').attr('class', 'lab-b').attr('x', x(now.x) - 12).attr('y', y(now.y) - 14).attr('text-anchor', 'end').text('live rule');
+  svg.append('circle').attr('cx', x(e5.x)).attr('cy', y(e5.y)).attr('r', 7).attr('fill', 'none').attr('stroke', '#e4f0f4').attr('stroke-width', 1.5);
+  svg.append('text').attr('class', 'lab-b').attr('x', x(e5.x) + 12).attr('y', y(e5.y) + 18).text("EFAS's 5-year notification level");
 })();
 
 // trade-off curve
