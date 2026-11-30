@@ -2,7 +2,7 @@
 // Return levels for a rain point from a daily ERA5 record (Iran local days). Pure functions:
 // used by tools/build-thresholds.mjs and runnable anywhere with the same result.
 
-import { waterYearMaxima, gumbelLmoments, landState, quantileOf, topSoil, effective, LAND } from './climate.mjs';
+import { waterYearMaxima, gumbelLmoments, landState, quantileOf, topSoil, effective, LAND, RAIN_MODERATE } from './climate.mjs';
 
 const floorAt = (fitE, thr) => Object.fromEntries(['rp2', 'rp5', 'rp20', 'rp50'].map((k) => [k, +Math.max(fitE[k], LAND.floor * thr[k]).toFixed(1)]));
 
@@ -30,12 +30,14 @@ export function rainThresholds(daily, { endDate = RAIN_PERIOD[1] } = {}) {
   const P3 = roll3(P), E3 = roll3(E);
   const thr = fit(time, P), thr3 = fit(time, P3), fitE = fit(time, E), fitE3 = fit(time, E3);
   const thrE = floorAt(fitE, thr), thrE3 = floorAt(fitE3, thr3);
-  // perfect-forecast check: days per year at or above the 2-year level, rain alone vs with ground
-  let rainOnly = 0, withGround = 0;
-  time.forEach((_, i) => {
+  // perfect-forecast check: days per year at or above Moderate: rain alone and with ground at the
+  // 2-year level, and the live rule (with ground, Moderate from RAIN_MODERATE.factor × the 2-year level)
+  let rainOnly = 0, withGround = 0, live = 0;
+  time.forEach((t, i) => {
+    const f = RAIN_MODERATE.months.includes(+t.slice(5, 7)) ? RAIN_MODERATE.factor : 1;
+    const over = (k) => P[i] > thr.rp2 * k || (P3[i] ?? 0) > thr3.rp2 * k || (E[i] ?? 0) > thrE.rp2 * k || (E3[i] ?? 0) > thrE3.rp2 * k;
     const a = P[i] > thr.rp2 || (P3[i] ?? 0) > thr3.rp2;
-    const b = a || (E[i] ?? 0) > thrE.rp2 || (E3[i] ?? 0) > thrE3.rp2;
-    rainOnly += a; withGround += b;
+    rainOnly += a; withGround += over(1); live += over(f);
   });
   const years = Object.keys(waterYearMaxima(time, P)).length;
   const meltYear = L.melt.reduce((t, m) => t + m, 0) / years;
@@ -45,6 +47,6 @@ export function rainThresholds(daily, { endDate = RAIN_PERIOD[1] } = {}) {
     thr, thr3, thrE, thrE3, thrEfit: { rp2: fitE.rp2, rp5: fitE.rp5, rp20: fitE.rp20 }, soilRange,
     snowmeltPerYear: Math.round(meltYear),
     top: topYears(time, P), top3: topYears(time, P3), topE: topYears(time, E),
-    alertDaysPerYear: { rainOnly: +(rainOnly / years).toFixed(2), withGround: +(withGround / years).toFixed(2) },
+    alertDaysPerYear: { rainOnly: +(rainOnly / years).toFixed(2), withGround: +(withGround / years).toFixed(2), live: +(live / years).toFixed(2) },
   };
 }

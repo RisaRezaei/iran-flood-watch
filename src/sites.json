@@ -1,6 +1,6 @@
 {
  "info": {
-  "built": "2026-11-28",
+  "built": "2026-11-30",
   "riverPeriod": "water years 1997–2024",
   "riverStartYear": 1997,
   "rainPeriod": "water years 1992–2024",
@@ -8,7 +8,8 @@
   "rainDays": "Iran local days (Asia/Tehran)",
   "method": "Gumbel (L-moments) on water-year (Oct–Sep) maxima of daily values (rain: 1-day and 3-day totals)",
   "popSource": "JRC GHSL GHS-POP R2023A, epoch 2025, 30 arc-seconds",
-  "groundMethod": "E = soil-wetness share × (liquid rain + degree-day snowmelt); Gumbel return levels of 1-day and 3-day E from ERA5"
+  "groundMethod": "E = soil-wetness share × (liquid rain + degree-day snowmelt); Gumbel return levels of 1-day and 3-day E from ERA5",
+  "moderateRule": "rain points: Moderate from 0.8 × the 2-year level (scored on 1992–2009 reported floods)"
  },
  "river": [
   {
@@ -1241,7 +1242,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.61,
-    "withGround": 2.67
+    "withGround": 2.67,
+    "live": 4.7
    }
   },
   {
@@ -1341,7 +1343,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2,
-    "withGround": 3.09
+    "withGround": 3.09,
+    "live": 5.06
    }
   },
   {
@@ -1441,7 +1444,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.06,
-    "withGround": 2.3
+    "withGround": 2.3,
+    "live": 3.67
    }
   },
   {
@@ -1541,7 +1545,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.82,
-    "withGround": 2.97
+    "withGround": 2.97,
+    "live": 5.58
    }
   },
   {
@@ -1641,7 +1646,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.55,
-    "withGround": 1.97
+    "withGround": 1.97,
+    "live": 5.58
    }
   },
   {
@@ -1741,7 +1747,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.58,
-    "withGround": 1.97
+    "withGround": 1.97,
+    "live": 5.94
    }
   },
   {
@@ -1841,7 +1848,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.48,
-    "withGround": 2.12
+    "withGround": 2.12,
+    "live": 5.79
    }
   },
   {
@@ -1941,7 +1949,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.61,
-    "withGround": 2.24
+    "withGround": 2.24,
+    "live": 5.24
    }
   },
   {
@@ -2041,7 +2050,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.61,
-    "withGround": 2.76
+    "withGround": 2.76,
+    "live": 6.15
    }
   },
   {
@@ -2141,7 +2151,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.76,
-    "withGround": 2.39
+    "withGround": 2.39,
+    "live": 4.61
    }
   },
   {
@@ -2241,7 +2252,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.91,
-    "withGround": 2.52
+    "withGround": 2.52,
+    "live": 4.97
    }
   },
   {
@@ -2341,7 +2353,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.64,
-    "withGround": 2.21
+    "withGround": 2.21,
+    "live": 4.58
    }
   },
   {
@@ -2441,7 +2454,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.79,
-    "withGround": 2.36
+    "withGround": 2.36,
+    "live": 4.27
    }
   },
   {
@@ -2541,7 +2555,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.64,
-    "withGround": 2.15
+    "withGround": 2.15,
+    "live": 4.03
    }
   },
   {
@@ -2641,7 +2656,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.24,
-    "withGround": 2.67
+    "withGround": 2.67,
+    "live": 4.03
    }
   },
   {
@@ -2741,7 +2757,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.45,
-    "withGround": 2.76
+    "withGround": 2.76,
+    "live": 3.58
    }
   },
   {
@@ -2841,7 +2858,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.85,
-    "withGround": 2.27
+    "withGround": 2.27,
+    "live": 3.55
    }
   },
   {
@@ -2941,7 +2959,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.3,
-    "withGround": 2.58
+    "withGround": 2.58,
+    "live": 3.67
    }
   },
   {
@@ -3041,7 +3060,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.79,
-    "withGround": 2.09
+    "withGround": 2.09,
+    "live": 4.09
    }
   },
   {
@@ -3141,7 +3161,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.06,
-    "withGround": 2.39
+    "withGround": 2.39,
+    "live": 3.55
    }
   },
   {
@@ -3241,7 +3262,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.82,
-    "withGround": 2.82
+    "withGround": 2.82,
+    "live": 6.21
    }
   },
   {
@@ -3341,7 +3363,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.55,
-    "withGround": 3.06
+    "withGround": 3.06,
+    "live": 7.18
    }
   },
   {
@@ -3441,7 +3464,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.85,
-    "withGround": 2.39
+    "withGround": 2.39,
+    "live": 4.33
    }
   },
   {
@@ -3541,7 +3565,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2,
-    "withGround": 2.42
+    "withGround": 2.42,
+    "live": 4.58
    }
   },
   {
@@ -3641,7 +3666,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.97,
-    "withGround": 2.42
+    "withGround": 2.42,
+    "live": 3.64
    }
   },
   {
@@ -3741,7 +3767,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 1.42,
-    "withGround": 2.15
+    "withGround": 2.15,
+    "live": 4.45
    }
   },
   {
@@ -3841,7 +3868,8 @@
    ],
    "alertDaysPerYear": {
     "rainOnly": 2.27,
-    "withGround": 3.09
+    "withGround": 3.09,
+    "live": 5.85
    }
   }
  ]

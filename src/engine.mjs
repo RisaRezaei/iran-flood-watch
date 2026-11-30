@@ -14,7 +14,7 @@
 // soil wetness and snowmelt (see climate.mjs): rain on soaked ground or melting snow can raise
 // the warning, never lower it.
 
-import { landState, effective } from './climate.mjs';
+import { landState, effective, RAIN_MODERATE } from './climate.mjs';
 
 export const CONFIG = {
   floodApi: 'https://flood-api.open-meteo.com/v1/flood',
@@ -49,6 +49,7 @@ export const CONFIG = {
     { level: 2, key: 'high', label: 'High', rp: 'rp5', minProb: 0.30 },
     { level: 1, key: 'moderate', label: 'Moderate', rp: 'rp2', minProb: 0.50 },
   ],
+  rainModerate: RAIN_MODERATE, // rain: Moderate from 0.8 × the 2-year level (src/climate.mjs)
   staleHours: { glofas: 48 }, // rain models carry their own limit
   riverBatch: 10,       // sites per request
   rainBatch: 9,
@@ -172,6 +173,11 @@ export function rollingSums(series, n) {
     return t;
   }));
 }
+
+// share of the 2-year level that starts Moderate for rain on this date (YYYY-MM-DD)
+export const moderateFactor = (date, cfg = CONFIG) =>
+  cfg.rainModerate && date && cfg.rainModerate.months.includes(+date.slice(5, 7)) ? cfg.rainModerate.factor : 1;
+const seasonThr = (thr, date, cfg) => { const f = moderateFactor(date, cfg); return f === 1 ? thr : { ...thr, rp2: thr.rp2 * f }; };
 
 export function dayLevel(probs, cfg = CONFIG) {
   for (const L of cfg.levels) if ((probs[L.rp] ?? 0) >= L.minProb) return L.level;
@@ -376,15 +382,16 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
   const out = {};
   for (const c of checks) {
     const fc = { p10: [], p25: [], p50: [], p75: [], p90: [], pr2: [], pr5: [], pr20: [], lvl: [], n: [], m: [] };
-    dates.forEach((_, d) => {
+    dates.forEach((date, d) => {
       const pairs = [];
       const acc = { rp2: 0, rp5: 0, rp20: 0 };
+      const T = seasonThr(c.thr, date, cfg);
       let wsum = 0, nm = 0, members = 0;
       for (const pm of perModel) {
         const vals = pm.byDate[d] && pm.byDate[d].map(c.pick).filter((v) => v != null && isFinite(v));
         if (!vals || !vals.length) continue;
         nm++; members += vals.length; wsum += 1;
-        for (const [rp] of PROB_KEYS) acc[rp] += vals.filter((v) => v > c.thr[rp]).length / vals.length;
+        for (const [rp] of PROB_KEYS) acc[rp] += vals.filter((v) => v > T[rp]).length / vals.length;
         vals.forEach((v) => pairs.push([v, 1 / vals.length]));
       }
       const pr = Object.fromEntries(PROB_KEYS.map(([rp]) => [rp, wsum ? acc[rp] / wsum : 0]));
@@ -415,7 +422,8 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
       for (const c of checks) {
         const vals = pm.byDate[d] && pm.byDate[d].map(c.pick).filter((v) => v != null && isFinite(v));
         if (!vals || !vals.length) continue;
-        const pr = Object.fromEntries(PROB_KEYS.map(([rp]) => [rp, vals.filter((v) => v > c.thr[rp]).length / vals.length]));
+        const T = seasonThr(c.thr, dates[d], cfg);
+        const pr = Object.fromEntries(PROB_KEYS.map(([rp]) => [rp, vals.filter((v) => v > T[rp]).length / vals.length]));
         l = Math.max(l ?? 0, dayLevel(pr, cfg));
         if (d < cfg.rainAlertHorizon) for (const [rp] of PROB_KEYS) maxP[rp] = Math.max(maxP[rp], pr[rp]);
       }
@@ -441,6 +449,7 @@ export function combineRain(p, models, landSite, { cfg = CONFIG, today } = {}) {
   return {
     ...p,
     fcStart: dates[0],
+    modF: dates.slice(0, nDays).map((t) => moderateFactor(t, cfg)),
     fc: out.fc, fc3: out.fc3 || null, fcw: out.fcw || null, fcw3: out.fcw3 || null,
     ...a,
     trigger: a.trigger == null ? null : RAIN_CHECKS[a.trigger].label,
@@ -548,6 +557,7 @@ export async function runAll(sites, { log = () => {}, cfg = CONFIG, now = new Da
       rainModels: cfg.rainModels.map(({ key, name, org, ai, members, refreshHours, staleHours }) => ({ key, name, org, ai, members, refreshHours, staleHours })),
       timezone: cfg.timezone,
       staleHours: cfg.staleHours,
+      rainModerate: cfg.rainModerate || null,
     },
     thresholdsInfo: sites.info,
     needRebuild,
@@ -606,7 +616,7 @@ export function bulletin(snap, { minLevel = 1 } = {}) {
     if (x.pop && x.pop.n) extra.push(`about ${fmtPeople(x.pop.n)} people within ${x.pop.r} km`);
     lines.push(`- [${LEVEL_NAMES[x.level].toUpperCase()}] ${kind}: ${name} (${x.prov}) — from ${addDays(x.fcStart, x.firstAlertDay)}, ` +
       `strongest on ${addDays(x.fcStart, x.levelDay)}${x.trigger ? ` (${x.trigger})` : ''}; ${peak} on ${addDays(x.fcStart, x.peakDay)}; ` +
-      `P(>2y) ${Math.round(x.maxProb.rp2 * 100)}%, P(>5y) ${Math.round(x.maxProb.rp5 * 100)}%, P(>20y) ${Math.round(x.maxProb.rp20 * 100)}%` +
+      `P(Moderate) ${Math.round(x.maxProb.rp2 * 100)}%, P(>5y) ${Math.round(x.maxProb.rp5 * 100)}%, P(>20y) ${Math.round(x.maxProb.rp20 * 100)}%` +
       (extra.length ? `; ${extra.join('; ')}` : ''));
   }
   if (s.failed.length) lines.push(`Data missing for: ${s.failed.join(', ')}`);

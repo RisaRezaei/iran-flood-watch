@@ -206,6 +206,7 @@ footer{color:var(--ink-3);font-size:12px;margin-top:26px;padding-top:14px;border
     </label>
     <div class="status" id="status"></div>
     <a class="navlink" href="#about">How it works</a>
+    <a class="navlink" href="verify.html">Accuracy</a>
   </header>
   <div class="stale" id="stale" role="alert"></div>
   <nav class="days" id="days" role="tablist" aria-label="Warning day"></nav>
@@ -283,6 +284,9 @@ const LV = [
 ];
 const RP_LABEL = { rp2: '2-year', rp5: '5-year', rp20: '20-year' };
 const RP_LVL = { rp2: 1, rp5: 2, rp20: 3 };
+// rain reaches Moderate below the 2-year level (S.config.rainModerate)
+const modF = (s, i) => (s.kind === 'rain' && s.modF && s.modF[i] != null ? s.modF[i] : 1);
+const lab2 = (s, i) => (modF(s, i) < 1 ? `${Math.round(modF(s, i) * 100)}% of 2-yr` : '2-yr');
 
 // level shapes: circle, triangle, diamond, octagon — level is never told by colour alone
 function shapePath(level, r) {
@@ -365,7 +369,8 @@ document.getElementById('mtab').innerHTML = MODELS.map((m) => {
 }).join('');
 document.getElementById('levelrules').innerHTML = S.config.levels.map((L) =>
   `${icon(L.level)} <b>${L.label}</b>: on any day, at least ${Math.round(L.minProb * 100)}% of ensemble members (model-weighted for rain) above the ${RP_LABEL[L.rp]} level.`).join('<br>') +
-  `<br>${icon(0)} <b>Normal</b>: none of these.`;
+  `<br>${icon(0)} <b>Normal</b>: none of these.` +
+  (S.config.rainModerate ? `<br>For rain, Moderate starts at ${Math.round(S.config.rainModerate.factor * 100)}% of the 2-year level: <a href="verify.html">scored on past floods</a>, this caught about 60% more of them.` : '');
 
 // ---------- tooltip ----------
 const tip = document.getElementById('tip');
@@ -471,7 +476,7 @@ function drawSites() {
     .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(d.s); } })
     .on('mousemove', (ev, d) => showTip(`<div class="t">${esc(d.s.title)}</div>` +
       row(d.s.kind === 'river' ? 'River flood' : 'Flash-flood rain', LV[d.l].name) +
-      row('Max P(> 2-year)', pct(d.s.maxProb.rp2)) + (d.s.pop ? row(`People within ${d.s.pop.r} km`, fmtNum(d.s.pop.n)) : '') + row('Province', esc(d.s.prov)), ev))
+      row('Max chance of Moderate', pct(d.s.maxProb.rp2)) + (d.s.pop ? row(`People within ${d.s.pop.r} km`, fmtNum(d.s.pop.n)) : '') + row('Province', esc(d.s.prov)), ev))
     .on('mouseleave', hideTip);
   // labels: warnings, the selected site, and everything once zoomed in — placed so none collide
   const labelled = vis.filter((d) => d.l > 0 || d.s === state.sel || state.t.k >= 2.2)
@@ -544,7 +549,7 @@ function renderList() {
     `<div class="sub">${sites.filter(shown).length} sites watched · rivers ${state.layers.river ? 'on' : 'off'}, flash-flood rain ${state.layers.rain ? 'on' : 'off'}</div></div>`;
   if (!list.length) {
     const near = sites.filter(shown).sort((a, b) => b.maxProb.rp2 - a.maxProb.rp2).slice(0, 3);
-    panel.innerHTML = head + `<div class="empty"><b>No warnings</b>No site is forecast to reach its 2-year level ${state.day === 'all' ? 'in this period' : 'on this day'}.` +
+    panel.innerHTML = head + `<div class="empty"><b>No warnings</b>No site is forecast to reach its Moderate level ${state.day === 'all' ? 'in this period' : 'on this day'}.` +
       `<div class="fa" lang="fa" style="margin-top:6px">هیچ هشداری برای این بازه نیست.</div></div>` +
       `<div class="grouph">Closest to a warning</div>` + near.map(rowHtml).join('') +
       `<div class="quiet">Select any site on the map, or search above, to see its forecast.</div>`;
@@ -559,7 +564,7 @@ function renderList() {
 }
 function rowHtml(s) {
   const l = levelOn(s);
-  const from = s.firstAlertDay != null && s.level ? `from ${fmtShort(dayDate(s.fcStart, s.firstAlertDay))}` : `max P(>2-yr) ${pct(s.maxProb.rp2)}`;
+  const from = s.firstAlertDay != null && s.level ? `from ${fmtShort(dayDate(s.fcStart, s.firstAlertDay))}` : `max ${pct(s.maxProb.rp2)} chance of Moderate`;
   return `<button class="wrow" data-key="${s.kind}:${s.id}" style="border-left-color:${LV[l].color}">
     <span class="n">${esc(s.title)}<span class="fa" lang="fa">${esc(s.faName)}</span></span>
     <span class="m">${s.kind === 'river' ? 'River flood' : 'Flash flood'} · ${esc(s.prov)} · ${from}${s.boosted ? ' · wet ground' : ''}</span>
@@ -567,10 +572,10 @@ function rowHtml(s) {
 }
 
 const TRIG = {
-  '1-day rain': ['fc', (rp) => `the ${rp} daily rainfall`],
-  '3-day rain': ['fc3', (rp) => `the ${rp} 3-day rainfall (3 days ending)`],
-  '1-day rain on wet ground or snowmelt': ['fcw', (rp) => `the ${rp} level for rain on wet ground or snowmelt`],
-  '3-day rain on wet ground or snowmelt': ['fcw3', (rp) => `the ${rp} 3-day level for rain on wet ground or snowmelt`],
+  '1-day rain': ['fc', (rp) => `${rp} daily rainfall`],
+  '3-day rain': ['fc3', (rp) => `${rp} 3-day rainfall (3 days ending)`],
+  '1-day rain on wet ground or snowmelt': ['fcw', (rp) => `${rp} level for rain on wet ground or snowmelt`],
+  '3-day rain on wet ground or snowmelt': ['fcw3', (rp) => `${rp} 3-day level for rain on wet ground or snowmelt`],
 };
 function headline(s) {
   const fcDay = (i) => fmtDay(dayDate(s.fcStart, i));
@@ -578,7 +583,8 @@ function headline(s) {
     const L = S.config.levels.find((x) => x.level === s.level);
     const [key, what] = s.kind === 'rain' ? (TRIG[s.trigger] || TRIG['1-day rain']) : ['fc', null];
     const p = s[key][{ rp2: 'pr2', rp5: 'pr5', rp20: 'pr20' }[L.rp]][s.levelDay];
-    const thing = s.kind === 'river' ? `the ${RP_LABEL[L.rp]} flood flow` : what(RP_LABEL[L.rp]);
+    const f = L.rp === 'rp2' ? modF(s, s.levelDay) : 1;
+    const thing = s.kind === 'river' ? `the ${RP_LABEL[L.rp]} flood flow` : what(f < 1 ? `${Math.round(f * 100)}% of the ${RP_LABEL[L.rp]}` : `the ${RP_LABEL[L.rp]}`);
     let t = `<b>${LV[s.level].name} signal.</b> <span class="m">${pct(p)}</span> of ${s.kind === 'rain' ? 'members across the models' : 'ensemble members'} exceed ${thing} on ${fcDay(s.levelDay)}`;
     if (s.firstAlertDay != null && s.firstAlertDay < s.levelDay) t += `; alert conditions start ${fcDay(s.firstAlertDay)}`;
     const pk = s.kind === 'river' ? `${fmtX(s.fc.p50[s.peakDay] / s.thr.rp2)} the 2-year flood` : `${fmtNum(s.fc.p50[s.peakDay])} mm`;
@@ -587,7 +593,7 @@ function headline(s) {
     if (s.boosted) t += ` Wet ground or snowmelt raised the level above what the rain alone gives (${LV[s.levelRainOnly].name}).`;
     return t;
   }
-  let t = `<b>No ${s.kind === 'river' ? 'flood' : 'heavy-rain'} signal</b> in the next ${HZ[s.kind]} days. Highest chance of passing the 2-year ${s.kind === 'river' ? 'flow' : 'level (rain alone or on wet ground)'}: <span class="m">${pct(s.maxProb.rp2)}</span>.`;
+  let t = `<b>No ${s.kind === 'river' ? 'flood' : 'heavy-rain'} signal</b> in the next ${HZ[s.kind]} days. Highest chance of ${s.kind === 'river' ? 'passing the 2-year flow' : 'reaching Moderate (rain alone or on wet ground)'}: <span class="m">${pct(s.maxProb.rp2)}</span>.`;
   if (s.kind === 'river' && s.qNow != null) t += ` Flow today: <span class="m">${fmtX(s.nowRatio)}</span> the 2-year flood.`;
   return t;
 }
@@ -725,6 +731,19 @@ function rainChart(s) {
   const selI = dayIndex(s);
   if (selI != null && selI < nF) svg.append('rect').attr('x', x(selI) - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', CM.t).attr('height', CH - CM.b - CM.t).attr('fill', '#e4f0f4').attr('fill-opacity', 0.06);
   thresholdLines(svg, s, y, CM.l, CW - CM.r, yTop);
+  // where Moderate starts (a share of the 2-year day), drawn per day so a change of rule shows as a step
+  if (s.modF && s.modF.some((f) => f < 1)) {
+    const mg = svg.append('g');
+    days.forEach((i) => {
+      const f = modF(s, i), v = s.thr.rp2 * f;
+      if (f >= 1 || v > yTop) return;
+      const x0 = x(i) - x.step() * x.padding() / 2;
+      mg.append('line').attr('x1', x0).attr('x2', x0 + x.step()).attr('y1', y(v)).attr('y2', y(v))
+        .attr('stroke', LV[1].color).attr('stroke-width', 1.25).attr('stroke-dasharray', '4 3').attr('opacity', i < hz ? 0.9 : 0.45);
+    });
+    const last = days.filter((i) => modF(s, i) < 1).pop(), v = s.thr.rp2 * modF(s, last);
+    if (v <= yTop) svg.append('text').attr('class', 'thr-l').attr('x', CW - CM.r + 16).attr('y', y(v) + (Math.abs(y(v) - y(s.thr.rp2)) < 12 ? 14 : 4)).text('Mod.');
+  }
   const bw = Math.min(24, x.bandwidth());
   const g = svg.append('g');
   days.forEach((i) => {
@@ -757,9 +776,9 @@ function hoverLayer(svg, s, x, y, pts, band = false) {
       if (p.past != null) html += row('Model flow', val(p.past));
       else {
         html += row('Median', val(s.fc.p50[p.i])) + row('80% range', rng(s.fc.p10[p.i], s.fc.p90[p.i])) +
-          row('P(> 2-yr)', pct(s.fc.pr2[p.i])) + row('P(> 5-yr)', pct(s.fc.pr5[p.i])) + row('P(> 20-yr)', pct(s.fc.pr20[p.i])) +
-          (s.fc3 ? row('3-day total, median', `${fmtNum(s.fc3.p50[p.i])} mm`) + row('P(3-day > 2-yr)', pct(s.fc3.pr2[p.i])) : '') +
-          (s.fcw ? row('P(wet ground > 2-yr)', pct(Math.max(s.fcw.pr2[p.i] ?? 0, s.fcw3 ? (s.fcw3.pr2[p.i] ?? 0) : 0))) : '') +
+          row(`P(> ${lab2(s, p.i)})`, pct(s.fc.pr2[p.i])) + row('P(> 5-yr)', pct(s.fc.pr5[p.i])) + row('P(> 20-yr)', pct(s.fc.pr20[p.i])) +
+          (s.fc3 ? row('3-day total, median', `${fmtNum(s.fc3.p50[p.i])} mm`) + row(`P(3-day > ${lab2(s, p.i)})`, pct(s.fc3.pr2[p.i])) : '') +
+          (s.fcw ? row(`P(wet ground > ${lab2(s, p.i)})`, pct(Math.max(s.fcw.pr2[p.i] ?? 0, s.fcw3 ? (s.fcw3.pr2[p.i] ?? 0) : 0))) : '') +
           (s.ground && s.ground.w[p.i] != null ? row('Ground wetness', `${Math.round(s.ground.w[p.i] * 100)}%`) : '') +
           (s.fc.m ? row('Models with data', s.fc.m[p.i]) : '') +
           row('Day level', `${LV[Math.max(...[s.fc, s.fc3, s.fcw, s.fcw3].filter(Boolean).map((f) => f.lvl[p.i] ?? 0))].name}`);
@@ -777,21 +796,23 @@ function probStrip(s) {
   if (s.kind === 'rain' && s.fc3) groups.push({ label: '3 days', get: (k) => s.fc3[k], tag: '3-day ' });
   if (s.kind === 'rain' && s.fcw) groups.push({ label: 'wet ground', get: (k) => s.fc[k].map((_, i) => Math.max(s.fcw[k][i] ?? 0, s.fcw3 ? (s.fcw3[k][i] ?? 0) : 0)), tag: 'wet-ground ' });
   const rh = 20;
+  const lowered = s.kind === 'rain' && s.modF && s.modF.some((f) => f < 1);
   svg.append('text').attr('class', 'cap').attr('x', CM.l).attr('y', 9).text(s.kind === 'rain'
-    ? 'Chance of passing each level, all models combined'
+    ? (lowered ? `Chance of passing each level, all models · Mod. = ${Math.round(Math.min(...s.modF) * 100)}% of 2-yr rain` : 'Chance of passing each level, all models combined')
     : 'Share of ensemble members above each level, per day');
   let yy = 16;
   groups.forEach((gr, gi) => {
     if (gi) yy += 7;
     if (gr.label) svg.append('text').attr('class', 'cap').attr('x', CW - CM.r + 8).attr('y', yy + 14).text(gr.label);
-    [['pr2', 'rp2', '> 2-yr'], ['pr5', 'rp5', '> 5-yr'], ['pr20', 'rp20', '> 20-yr']].forEach(([k, rp, lab]) => {
+    [['pr2', 'rp2', lowered ? 'Mod.' : '> 2-yr'], ['pr5', 'rp5', '> 5-yr'], ['pr20', 'rp20', '> 20-yr']].forEach(([k, rp, lab]) => {
       const c = LV[RP_LVL[rp]].color, arr = gr.get(k), y0 = yy;
       svg.append('text').attr('class', 'thr-l').attr('x', CM.l - 8).attr('y', y0 + 14).attr('text-anchor', 'end').text(lab);
       svg.append('g').selectAll('rect').data(arr).join('rect')
         .attr('x', (_, i) => x(i)).attr('y', y0).attr('width', x.bandwidth()).attr('height', rh).attr('rx', 2)
         .attr('fill', (p) => p > 0 ? c : '#0f2a38').attr('fill-opacity', (p, i) => (p > 0 ? 0.15 + 0.85 * p : 1) * (i < hz ? 1 : 0.35))
         .each(function (p, i) {
-          d3.select(this).on('mousemove', (ev) => showTip(`<div class="t">${fmtDay(dayDate(s.fcStart, i))}</div>` + row(`P(${gr.tag}${lab})`, pct(p)), ev)).on('mouseleave', hideTip);
+          const tl = k === 'pr2' ? `> ${lab2(s, i)}` : lab;
+          d3.select(this).on('mousemove', (ev) => showTip(`<div class="t">${fmtDay(dayDate(s.fcStart, i))}</div>` + row(`P(${gr.tag}${tl})`, pct(p)), ev)).on('mouseleave', hideTip);
         });
       yy += rh + 3;
     });
@@ -815,7 +836,7 @@ function modelsChart(s) {
       .attr('opacity', (i) => (i < hz ? 1 : 0.4))
       .on('mousemove', (ev, i) => showTip(`<div class="t">${esc(meta.name)} · ${fmtDay(dayDate(s.fcStart, i))}</div>` +
         row('Level', m.lvl[i] == null ? 'no data' : LV[m.lvl[i]].name) + row('Run', fmtRun(m.init)) +
-        row('Max P(> 2-yr), days 1–' + hz, pct(m.maxP.rp2)), ev))
+        row('Max chance of Moderate, days 1–' + hz, pct(m.maxP.rp2)), ev))
       .on('mouseleave', hideTip);
   });
   svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${18 + s.models.length * 17 + 2})`)
@@ -830,7 +851,7 @@ function renderTable() {
   const pb = (p, l) => `<span class="pbar"><i style="width:${Math.round(p * 100)}%;background:${LV[l].color}"></i></span>${pct(p)}`;
   const when = (s) => s.firstAlertDay == null ? '<span style="color:var(--ink-3)">–</span>' : fmtShort(dayDate(s.fcStart, s.firstAlertDay));
   const agree = (s) => s.agree ? `${s.agree.alerting}/${s.agree.total}` : '<span style="color:var(--ink-3)">–</span>';
-  table.innerHTML = `<thead><tr><th>Level</th><th>Site</th><th>Type</th><th>Province</th><th>Alert from</th><th class="num">People</th><th class="num">Models</th><th class="num">Peak median</th><th class="num">P(&gt;2-yr)</th><th class="num">P(&gt;5-yr)</th><th class="num">P(&gt;20-yr)</th></tr></thead><tbody>` +
+  table.innerHTML = `<thead><tr><th>Level</th><th>Site</th><th>Type</th><th>Province</th><th>Alert from</th><th class="num">People</th><th class="num">Models</th><th class="num">Peak median</th><th class="num" title="Chance of passing the Moderate level: the 2-year flow for rivers, 80% of the 2-year rain for rain points">P(Moderate)</th><th class="num">P(&gt;5-yr)</th><th class="num">P(&gt;20-yr)</th></tr></thead><tbody>` +
     rows.map((s) => `<tr data-key="${s.kind}:${s.id}" tabindex="0">
       <td><span class="lvl">${icon(s.level, 13, s.kind === 'rain')}${LV[s.level].name}</span></td>
       <td>${esc(s.title)}<span class="fa" lang="fa">${esc(s.faName)}</span></td>

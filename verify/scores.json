@@ -1,0 +1,2623 @@
+{
+ "moderateFactor": 0.8,
+ "moderateMonths": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "period": [
+  "1992-01-01",
+  "2009-12-31"
+ ],
+ "years": 18,
+ "window": {
+  "rain": 1,
+  "river": 3
+ },
+ "gap": 2,
+ "overall": {
+  "rain": {
+   "all": {
+    "floods": 395,
+    "hits": 63,
+    "alerts": 1018,
+    "falseAlarms": 956,
+    "alertDays": 2366,
+    "pod": 0.159,
+    "far": 0.939,
+    "csi": 0.047,
+    "alertsPerSiteYear": 2.09
+   },
+   "significant": {
+    "floods": 153,
+    "hits": 26,
+    "alerts": 1018,
+    "falseAlarms": 956,
+    "alertDays": 2366,
+    "pod": 0.17,
+    "far": 0.939,
+    "csi": 0.023,
+    "alertsPerSiteYear": 2.09
+   },
+   "seasonalBaseline": {
+    "pod": 0.029,
+    "far": 0.989
+   },
+   "seasonalBaselineSignificant": {
+    "pod": 0.029,
+    "far": 0.989
+   }
+  },
+  "river": {
+   "all": {
+    "floods": 347,
+    "hits": 25,
+    "alerts": 323,
+    "falseAlarms": 300,
+    "alertDays": 1221,
+    "pod": 0.072,
+    "far": 0.929,
+    "csi": 0.039,
+    "alertsPerSiteYear": 0.62
+   },
+   "significant": {
+    "floods": 126,
+    "hits": 10,
+    "alerts": 323,
+    "falseAlarms": 300,
+    "alertDays": 1221,
+    "pod": 0.079,
+    "far": 0.929,
+    "csi": 0.023,
+    "alertsPerSiteYear": 0.62
+   },
+   "seasonalBaseline": {
+    "pod": 0.016,
+    "far": 0.982
+   },
+   "seasonalBaselineSignificant": {
+    "pod": 0.015,
+    "far": 0.982
+   }
+  }
+ },
+ "levels": {
+  "rain": [
+   {
+    "level": 1,
+    "floods": 395,
+    "hits": 63,
+    "alerts": 1018,
+    "falseAlarms": 956,
+    "alertDays": 2366,
+    "pod": 0.159,
+    "far": 0.939,
+    "csi": 0.047,
+    "alertsPerSiteYear": 2.09
+   },
+   {
+    "level": 2,
+    "floods": 395,
+    "hits": 22,
+    "alerts": 225,
+    "falseAlarms": 204,
+    "alertDays": 423,
+    "pod": 0.056,
+    "far": 0.907,
+    "csi": 0.037,
+    "alertsPerSiteYear": 0.46
+   },
+   {
+    "level": 3,
+    "floods": 395,
+    "hits": 12,
+    "alerts": 56,
+    "falseAlarms": 45,
+    "alertDays": 103,
+    "pod": 0.03,
+    "far": 0.804,
+    "csi": 0.027,
+    "alertsPerSiteYear": 0.12
+   }
+  ],
+  "river": [
+   {
+    "level": 1,
+    "floods": 347,
+    "hits": 25,
+    "alerts": 323,
+    "falseAlarms": 300,
+    "alertDays": 1221,
+    "pod": 0.072,
+    "far": 0.929,
+    "csi": 0.039,
+    "alertsPerSiteYear": 0.62
+   },
+   {
+    "level": 2,
+    "floods": 347,
+    "hits": 14,
+    "alerts": 93,
+    "falseAlarms": 80,
+    "alertDays": 228,
+    "pod": 0.04,
+    "far": 0.86,
+    "csi": 0.033,
+    "alertsPerSiteYear": 0.18
+   },
+   {
+    "level": 3,
+    "floods": 347,
+    "hits": 1,
+    "alerts": 17,
+    "falseAlarms": 16,
+    "alertDays": 29,
+    "pod": 0.003,
+    "far": 0.941,
+    "csi": 0.003,
+    "alertsPerSiteYear": 0.03
+   }
+  ]
+ },
+ "sweep": {
+  "rain": [
+   {
+    "scale": 0.5,
+    "floods": 395,
+    "hits": 139,
+    "alerts": 3431,
+    "falseAlarms": 3293,
+    "alertDays": 10429,
+    "pod": 0.352,
+    "far": 0.96,
+    "csi": 0.038,
+    "alertsPerSiteYear": 7.06,
+    "sig": 0.307
+   },
+   {
+    "scale": 0.6,
+    "floods": 395,
+    "hits": 121,
+    "alerts": 2747,
+    "falseAlarms": 2627,
+    "alertDays": 7619,
+    "pod": 0.306,
+    "far": 0.956,
+    "csi": 0.04,
+    "alertsPerSiteYear": 5.65,
+    "sig": 0.275
+   },
+   {
+    "scale": 0.7,
+    "floods": 395,
+    "hits": 103,
+    "alerts": 2170,
+    "falseAlarms": 2068,
+    "alertDays": 5618,
+    "pod": 0.261,
+    "far": 0.953,
+    "csi": 0.042,
+    "alertsPerSiteYear": 4.46,
+    "sig": 0.242
+   },
+   {
+    "scale": 0.8,
+    "floods": 395,
+    "hits": 83,
+    "alerts": 1691,
+    "falseAlarms": 1609,
+    "alertDays": 4145,
+    "pod": 0.21,
+    "far": 0.952,
+    "csi": 0.041,
+    "alertsPerSiteYear": 3.48,
+    "sig": 0.216
+   },
+   {
+    "scale": 0.9,
+    "floods": 395,
+    "hits": 73,
+    "alerts": 1319,
+    "falseAlarms": 1247,
+    "alertDays": 3144,
+    "pod": 0.185,
+    "far": 0.945,
+    "csi": 0.044,
+    "alertsPerSiteYear": 2.71,
+    "sig": 0.19
+   },
+   {
+    "scale": 1,
+    "floods": 395,
+    "hits": 63,
+    "alerts": 1018,
+    "falseAlarms": 956,
+    "alertDays": 2366,
+    "pod": 0.159,
+    "far": 0.939,
+    "csi": 0.047,
+    "alertsPerSiteYear": 2.09,
+    "sig": 0.17
+   },
+   {
+    "scale": 1.1,
+    "floods": 395,
+    "hits": 48,
+    "alerts": 803,
+    "falseAlarms": 756,
+    "alertDays": 1816,
+    "pod": 0.122,
+    "far": 0.941,
+    "csi": 0.042,
+    "alertsPerSiteYear": 1.65,
+    "sig": 0.15
+   },
+   {
+    "scale": 1.25,
+    "floods": 395,
+    "hits": 39,
+    "alerts": 574,
+    "falseAlarms": 536,
+    "alertDays": 1248,
+    "pod": 0.099,
+    "far": 0.934,
+    "csi": 0.042,
+    "alertsPerSiteYear": 1.18,
+    "sig": 0.118
+   },
+   {
+    "scale": 1.5,
+    "floods": 395,
+    "hits": 31,
+    "alerts": 338,
+    "falseAlarms": 308,
+    "alertDays": 708,
+    "pod": 0.078,
+    "far": 0.911,
+    "csi": 0.044,
+    "alertsPerSiteYear": 0.7,
+    "sig": 0.098
+   }
+  ],
+  "river": [
+   {
+    "scale": 0.5,
+    "floods": 347,
+    "hits": 56,
+    "alerts": 979,
+    "falseAlarms": 928,
+    "alertDays": 5805,
+    "pod": 0.161,
+    "far": 0.948,
+    "csi": 0.044,
+    "alertsPerSiteYear": 1.88,
+    "sig": 0.175
+   },
+   {
+    "scale": 0.6,
+    "floods": 347,
+    "hits": 48,
+    "alerts": 776,
+    "falseAlarms": 732,
+    "alertDays": 4074,
+    "pod": 0.138,
+    "far": 0.943,
+    "csi": 0.044,
+    "alertsPerSiteYear": 1.49,
+    "sig": 0.135
+   },
+   {
+    "scale": 0.7,
+    "floods": 347,
+    "hits": 41,
+    "alerts": 588,
+    "falseAlarms": 551,
+    "alertDays": 2973,
+    "pod": 0.118,
+    "far": 0.937,
+    "csi": 0.046,
+    "alertsPerSiteYear": 1.13,
+    "sig": 0.119
+   },
+   {
+    "scale": 0.8,
+    "floods": 347,
+    "hits": 35,
+    "alerts": 466,
+    "falseAlarms": 434,
+    "alertDays": 2224,
+    "pod": 0.101,
+    "far": 0.931,
+    "csi": 0.045,
+    "alertsPerSiteYear": 0.89,
+    "sig": 0.095
+   },
+   {
+    "scale": 0.9,
+    "floods": 347,
+    "hits": 28,
+    "alerts": 378,
+    "falseAlarms": 352,
+    "alertDays": 1664,
+    "pod": 0.081,
+    "far": 0.931,
+    "csi": 0.04,
+    "alertsPerSiteYear": 0.72,
+    "sig": 0.079
+   },
+   {
+    "scale": 1,
+    "floods": 347,
+    "hits": 25,
+    "alerts": 323,
+    "falseAlarms": 300,
+    "alertDays": 1221,
+    "pod": 0.072,
+    "far": 0.929,
+    "csi": 0.039,
+    "alertsPerSiteYear": 0.62,
+    "sig": 0.079
+   },
+   {
+    "scale": 1.1,
+    "floods": 347,
+    "hits": 24,
+    "alerts": 260,
+    "falseAlarms": 237,
+    "alertDays": 892,
+    "pod": 0.069,
+    "far": 0.912,
+    "csi": 0.041,
+    "alertsPerSiteYear": 0.5,
+    "sig": 0.071
+   },
+   {
+    "scale": 1.25,
+    "floods": 347,
+    "hits": 20,
+    "alerts": 189,
+    "falseAlarms": 170,
+    "alertDays": 567,
+    "pod": 0.058,
+    "far": 0.899,
+    "csi": 0.039,
+    "alertsPerSiteYear": 0.36,
+    "sig": 0.063
+   },
+   {
+    "scale": 1.5,
+    "floods": 347,
+    "hits": 15,
+    "alerts": 116,
+    "falseAlarms": 102,
+    "alertDays": 311,
+    "pod": 0.043,
+    "far": 0.879,
+    "csi": 0.033,
+    "alertsPerSiteYear": 0.22,
+    "sig": 0.056
+   }
+  ]
+ },
+ "ground": {
+  "rainOnly": {
+   "floods": 395,
+   "hits": 55,
+   "alerts": 807,
+   "falseAlarms": 753,
+   "alertDays": 1767,
+   "pod": 0.139,
+   "far": 0.933,
+   "csi": 0.048,
+   "alertsPerSiteYear": 1.66
+  },
+  "withGround": {
+   "floods": 395,
+   "hits": 63,
+   "alerts": 1018,
+   "falseAlarms": 956,
+   "alertDays": 2366,
+   "pod": 0.159,
+   "far": 0.939,
+   "csi": 0.047,
+   "alertsPerSiteYear": 2.09
+  },
+  "rainOnlySig": 0.157,
+  "withGroundSig": 0.17,
+  "oneDayOnly": {
+   "floods": 395,
+   "hits": 35,
+   "alerts": 618,
+   "falseAlarms": 583,
+   "alertDays": 689,
+   "pod": 0.089,
+   "far": 0.943,
+   "csi": 0.036,
+   "alertsPerSiteYear": 1.27
+  }
+ },
+ "sites": {
+  "rain:tehran": {
+   "county": "Tehran",
+   "floods": 15,
+   "hits": 2,
+   "pod": 0.13,
+   "sigFloods": 5,
+   "sigHits": 0,
+   "alerts": 35,
+   "falseAlarms": 33,
+   "far": 0.94,
+   "hits_": [
+    "1993-11-02",
+    "2005-03-10"
+   ],
+   "misses_": [
+    "1992-05-08",
+    "1992-08-30",
+    "1993-01-05",
+    "1993-07-31",
+    "1995-04-23",
+    "1995-07-22",
+    "1995-11-12",
+    "1995-12-07",
+    "1996-05-09",
+    "1997-03-09",
+    "1998-12-04",
+    "2001-02-02",
+    "2009-11-03"
+   ]
+  },
+  "rain:shiraz": {
+   "county": "Shiraz",
+   "floods": 20,
+   "hits": 5,
+   "pod": 0.25,
+   "sigFloods": 6,
+   "sigHits": 2,
+   "alerts": 48,
+   "falseAlarms": 43,
+   "far": 0.9,
+   "hits_": [
+    "1993-01-11",
+    "1993-02-24",
+    "2002-01-11",
+    "2004-12-17",
+    "2004-12-25"
+   ],
+   "misses_": [
+    "1992-12-18",
+    "1993-03-01",
+    "1994-11-10",
+    "1994-11-20",
+    "1994-12-05",
+    "1996-04-03",
+    "1998-02-07",
+    "1998-05-18",
+    "1999-08-21",
+    "2000-08-17",
+    "2000-09-04",
+    "2002-02-03",
+    "2002-04-05",
+    "2004-12-06",
+    "2005-02-18"
+   ]
+  },
+  "rain:estahban": {
+   "county": "Estahban",
+   "floods": 4,
+   "hits": 1,
+   "pod": 0.25,
+   "sigFloods": 3,
+   "sigHits": 1,
+   "alerts": 30,
+   "falseAlarms": 29,
+   "far": 0.97,
+   "hits_": [
+    "1996-03-07"
+   ],
+   "misses_": [
+    "1996-02-26",
+    "1999-03-16",
+    "2009-08-21"
+   ]
+  },
+  "rain:mashhad": {
+   "county": "Mashhad",
+   "floods": 37,
+   "hits": 7,
+   "pod": 0.19,
+   "sigFloods": 19,
+   "sigHits": 3,
+   "alerts": 43,
+   "falseAlarms": 36,
+   "far": 0.84,
+   "hits_": [
+    "1993-05-09",
+    "1994-03-14",
+    "1997-05-08",
+    "1998-04-05",
+    "2003-05-23",
+    "2005-11-09",
+    "2009-04-17"
+   ],
+   "misses_": [
+    "1992-06-06",
+    "1993-05-01",
+    "1995-04-21",
+    "1995-05-31",
+    "1996-05-25",
+    "1996-05-30",
+    "1997-03-26",
+    "1997-05-01",
+    "1997-06-18",
+    "1998-02-21",
+    "1998-07-06",
+    "1998-07-22",
+    "1999-06-07",
+    "2000-08-12",
+    "2001-09-02",
+    "2001-11-07",
+    "2001-12-18",
+    "2002-03-15",
+    "2002-05-05",
+    "2002-07-11",
+    "2003-05-29",
+    "2003-06-02",
+    "2005-07-21",
+    "2008-04-14",
+    "2008-05-31",
+    "2008-08-29",
+    "2009-05-01",
+    "2009-07-28",
+    "2009-09-15",
+    "2009-09-20"
+   ]
+  },
+  "rain:rasht": {
+   "county": "Rasht",
+   "floods": 15,
+   "hits": 2,
+   "pod": 0.13,
+   "sigFloods": 4,
+   "sigHits": 1,
+   "alerts": 49,
+   "falseAlarms": 47,
+   "far": 0.96,
+   "hits_": [
+    "1993-09-09",
+    "2005-11-08"
+   ],
+   "misses_": [
+    "1992-11-15",
+    "1992-12-20",
+    "1993-08-30",
+    "1993-10-07",
+    "1994-07-02",
+    "1994-07-11",
+    "1994-11-11",
+    "1998-08-22",
+    "1998-09-08",
+    "2002-08-31",
+    "2005-06-03",
+    "2008-10-02",
+    "2008-10-27"
+   ]
+  },
+  "rain:langarud": {
+   "county": "Langerud",
+   "floods": 3,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 2,
+   "sigHits": 0,
+   "alerts": 60,
+   "falseAlarms": 60,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1993-10-05",
+    "1999-07-12",
+    "2003-10-19"
+   ]
+  },
+  "rain:sari": {
+   "county": "Sari",
+   "floods": 13,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 3,
+   "sigHits": 0,
+   "alerts": 47,
+   "falseAlarms": 47,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1993-11-13",
+    "1999-07-18",
+    "1999-09-22",
+    "2001-07-17",
+    "2001-09-18",
+    "2001-10-09",
+    "2002-07-24",
+    "2005-01-03",
+    "2008-07-23",
+    "2008-10-10",
+    "2008-10-19",
+    "2009-10-26",
+    "2009-11-05"
+   ]
+  },
+  "rain:gorgan": {
+   "county": "Gorgan",
+   "floods": 28,
+   "hits": 3,
+   "pod": 0.11,
+   "sigFloods": 9,
+   "sigHits": 1,
+   "alerts": 50,
+   "falseAlarms": 47,
+   "far": 0.94,
+   "hits_": [
+    "1993-03-23",
+    "2001-08-11",
+    "2009-09-24"
+   ],
+   "misses_": [
+    "1992-05-15",
+    "1992-05-18",
+    "1992-05-25",
+    "1992-08-18",
+    "1992-09-18",
+    "1992-09-28",
+    "1993-08-16",
+    "1993-08-23",
+    "1993-11-13",
+    "1994-09-04",
+    "1994-09-30",
+    "1996-05-24",
+    "1997-06-24",
+    "1998-07-24",
+    "1998-08-19",
+    "1999-07-27",
+    "1999-10-09",
+    "2000-10-01",
+    "2001-08-17",
+    "2001-09-01",
+    "2003-06-06",
+    "2004-08-27",
+    "2005-05-20",
+    "2006-07-06",
+    "2008-10-10"
+   ]
+  },
+  "rain:firuzkuh": {
+   "county": "Firuz kuh",
+   "floods": 17,
+   "hits": 2,
+   "pod": 0.12,
+   "sigFloods": 7,
+   "sigHits": 1,
+   "alerts": 48,
+   "falseAlarms": 46,
+   "far": 0.96,
+   "hits_": [
+    "2001-08-11",
+    "2007-06-28"
+   ],
+   "misses_": [
+    "1992-07-10",
+    "1998-07-16",
+    "1998-07-24",
+    "1998-08-02",
+    "1999-07-16",
+    "1999-08-16",
+    "1999-08-19",
+    "2000-09-20",
+    "2001-05-07",
+    "2002-07-09",
+    "2002-07-30",
+    "2003-08-21",
+    "2003-08-24",
+    "2004-08-27",
+    "2005-08-18"
+   ]
+  },
+  "rain:khorramabad": {
+   "county": "Khorram Abad",
+   "floods": 23,
+   "hits": 5,
+   "pod": 0.22,
+   "sigFloods": 9,
+   "sigHits": 3,
+   "alerts": 43,
+   "falseAlarms": 38,
+   "far": 0.88,
+   "hits_": [
+    "1992-02-25",
+    "1994-01-31",
+    "1994-11-27",
+    "1998-03-30",
+    "2000-12-03"
+   ],
+   "misses_": [
+    "1992-12-19",
+    "1993-01-02",
+    "1993-02-09",
+    "1993-05-02",
+    "1993-05-08",
+    "1994-02-05",
+    "1994-05-09",
+    "1994-12-07",
+    "1994-12-19",
+    "1995-04-25",
+    "1995-05-30",
+    "1998-01-17",
+    "1998-05-25",
+    "1998-08-29",
+    "1999-11-10",
+    "2001-06-04",
+    "2001-06-13",
+    "2008-10-26"
+   ]
+  },
+  "rain:poledokhtar": {
+   "county": "Poldokhtar",
+   "floods": 7,
+   "hits": 4,
+   "pod": 0.57,
+   "sigFloods": 5,
+   "sigHits": 3,
+   "alerts": 40,
+   "falseAlarms": 36,
+   "far": 0.9,
+   "hits_": [
+    "1997-03-29",
+    "1997-04-05",
+    "1998-03-31",
+    "2006-02-04"
+   ],
+   "misses_": [
+    "1993-01-02",
+    "1993-02-06",
+    "2008-10-28"
+   ]
+  },
+  "rain:ilam": {
+   "county": "Ilam",
+   "floods": 8,
+   "hits": 1,
+   "pod": 0.13,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 33,
+   "falseAlarms": 32,
+   "far": 0.97,
+   "hits_": [
+    "1994-11-26"
+   ],
+   "misses_": [
+    "1992-05-05",
+    "1992-05-09",
+    "1993-05-05",
+    "1994-05-16",
+    "1994-10-24",
+    "1996-04-07",
+    "1997-11-04"
+   ]
+  },
+  "rain:kermanshah": {
+   "county": "Kermanshah",
+   "floods": 4,
+   "hits": 1,
+   "pod": 0.25,
+   "sigFloods": 2,
+   "sigHits": 0,
+   "alerts": 28,
+   "falseAlarms": 27,
+   "far": 0.96,
+   "hits_": [
+    "2005-03-10"
+   ],
+   "misses_": [
+    "1993-10-31",
+    "1994-12-04",
+    "2001-08-11"
+   ]
+  },
+  "rain:ahvaz": {
+   "county": "Ahvaz",
+   "floods": 26,
+   "hits": 3,
+   "pod": 0.12,
+   "sigFloods": 9,
+   "sigHits": 0,
+   "alerts": 32,
+   "falseAlarms": 29,
+   "far": 0.91,
+   "hits_": [
+    "1992-12-15",
+    "1997-11-11",
+    "1998-01-06"
+   ],
+   "misses_": [
+    "1992-03-02",
+    "1993-01-16",
+    "1993-02-08",
+    "1993-03-13",
+    "1993-04-05",
+    "1993-05-08",
+    "1993-10-29",
+    "1994-02-05",
+    "1994-03-14",
+    "1994-11-20",
+    "1998-04-07",
+    "1998-04-11",
+    "1999-03-01",
+    "2001-11-24",
+    "2002-01-09",
+    "2003-04-27",
+    "2003-11-29",
+    "2004-12-17",
+    "2005-01-23",
+    "2006-02-15",
+    "2006-02-22",
+    "2006-03-12",
+    "2008-06-09"
+   ]
+  },
+  "rain:bandarabbas": {
+   "county": "Bandar Abbas",
+   "floods": 13,
+   "hits": 4,
+   "pod": 0.31,
+   "sigFloods": 5,
+   "sigHits": 1,
+   "alerts": 27,
+   "falseAlarms": 24,
+   "far": 0.89,
+   "hits_": [
+    "1993-02-03",
+    "1993-02-08",
+    "1996-03-13",
+    "1999-03-02"
+   ],
+   "misses_": [
+    "1993-06-25",
+    "1995-10-24",
+    "1996-03-08",
+    "1996-06-17",
+    "1996-08-07",
+    "1997-10-23",
+    "1997-10-27",
+    "1999-02-07",
+    "2001-01-26"
+   ]
+  },
+  "rain:chabahar": {
+   "county": "Chah bahar",
+   "floods": 11,
+   "hits": 4,
+   "pod": 0.36,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 19,
+   "falseAlarms": 15,
+   "far": 0.79,
+   "hits_": [
+    "1997-10-25",
+    "2004-12-27",
+    "2008-01-06",
+    "2009-01-14"
+   ],
+   "misses_": [
+    "1994-06-25",
+    "1994-07-10",
+    "1995-06-10",
+    "1998-03-02",
+    "2006-12-07",
+    "2008-01-13",
+    "2009-07-28"
+   ]
+  },
+  "rain:iranshahr": {
+   "county": "Iran Shahr",
+   "floods": 7,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 4,
+   "sigHits": 0,
+   "alerts": 25,
+   "falseAlarms": 25,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1993-01-02",
+    "1994-06-25",
+    "1994-07-11",
+    "1994-07-16",
+    "1994-07-24",
+    "1997-06-11",
+    "1999-07-17"
+   ]
+  },
+  "rain:zahedan": {
+   "county": "Zahedan",
+   "floods": 8,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 6,
+   "sigHits": 0,
+   "alerts": 21,
+   "falseAlarms": 21,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-08-08",
+    "1994-01-30",
+    "1994-06-25",
+    "1994-07-07",
+    "1994-07-10",
+    "1994-07-25",
+    "1997-04-24",
+    "2003-07-22"
+   ]
+  },
+  "rain:kerman": {
+   "county": "Kerman",
+   "floods": 33,
+   "hits": 7,
+   "pod": 0.21,
+   "sigFloods": 11,
+   "sigHits": 3,
+   "alerts": 33,
+   "falseAlarms": 26,
+   "far": 0.79,
+   "hits_": [
+    "1992-12-23",
+    "1993-01-06",
+    "1993-02-06",
+    "1996-03-14",
+    "2000-01-16",
+    "2001-12-15",
+    "2004-12-25"
+   ],
+   "misses_": [
+    "1993-02-15",
+    "1993-03-08",
+    "1993-05-29",
+    "1994-02-23",
+    "1994-10-26",
+    "1994-11-26",
+    "1995-05-31",
+    "1995-09-24",
+    "1997-10-31",
+    "1998-01-05",
+    "1998-03-19",
+    "1998-04-01",
+    "1998-04-23",
+    "2001-09-02",
+    "2002-02-26",
+    "2002-03-08",
+    "2002-03-22",
+    "2002-04-03",
+    "2002-04-09",
+    "2003-07-21",
+    "2003-08-02",
+    "2003-11-17",
+    "2006-03-26",
+    "2006-04-08",
+    "2006-05-16",
+    "2008-05-16"
+   ]
+  },
+  "rain:jiroft": {
+   "county": "Jiroft",
+   "floods": 13,
+   "hits": 4,
+   "pod": 0.31,
+   "sigFloods": 6,
+   "sigHits": 2,
+   "alerts": 20,
+   "falseAlarms": 16,
+   "far": 0.8,
+   "hits_": [
+    "1993-02-08",
+    "1996-03-12",
+    "1998-02-13",
+    "2004-12-25"
+   ],
+   "misses_": [
+    "1994-01-02",
+    "1994-07-10",
+    "1996-03-03",
+    "1997-09-12",
+    "1997-10-17",
+    "1998-10-17",
+    "2002-11-04",
+    "2004-07-14",
+    "2008-08-07"
+   ]
+  },
+  "rain:tabriz": {
+   "county": "Tabriz",
+   "floods": 24,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 12,
+   "sigHits": 0,
+   "alerts": 48,
+   "falseAlarms": 48,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-07-25",
+    "1993-07-21",
+    "1993-08-28",
+    "1994-05-01",
+    "1994-05-10",
+    "1994-06-23",
+    "1994-07-04",
+    "1996-01-25",
+    "1996-05-09",
+    "1996-06-28",
+    "1996-07-05",
+    "1996-07-08",
+    "1997-04-24",
+    "1997-04-27",
+    "1997-06-29",
+    "1998-05-09",
+    "1998-06-19",
+    "1998-12-22",
+    "1999-05-18",
+    "1999-08-09",
+    "1999-08-19",
+    "2000-07-12",
+    "2004-05-29",
+    "2008-07-08"
+   ]
+  },
+  "rain:ardabil": {
+   "county": "Ardebil",
+   "floods": 10,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 2,
+   "sigHits": 0,
+   "alerts": 50,
+   "falseAlarms": 50,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-06-21",
+    "1992-11-07",
+    "1995-06-22",
+    "2001-06-19",
+    "2001-07-30",
+    "2003-05-22",
+    "2005-03-10",
+    "2005-05-26",
+    "2007-05-29",
+    "2008-08-24"
+   ]
+  },
+  "rain:bushehr": {
+   "county": "Bushehr",
+   "floods": 6,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 34,
+   "falseAlarms": 34,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1993-01-02",
+    "1993-02-03",
+    "1998-03-09",
+    "1999-03-08",
+    "2002-06-18",
+    "2004-01-22"
+   ]
+  },
+  "rain:yazd": {
+   "county": "Yazd",
+   "floods": 7,
+   "hits": 2,
+   "pod": 0.29,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 42,
+   "falseAlarms": 40,
+   "far": 0.95,
+   "hits_": [
+    "1995-03-22",
+    "1999-03-04"
+   ],
+   "misses_": [
+    "1992-01-04",
+    "1992-02-06",
+    "1993-02-08",
+    "1995-05-31",
+    "1999-03-08"
+   ]
+  },
+  "rain:isfahan": {
+   "county": "Esfahan",
+   "floods": 11,
+   "hits": 3,
+   "pod": 0.27,
+   "sigFloods": 6,
+   "sigHits": 2,
+   "alerts": 30,
+   "falseAlarms": 27,
+   "far": 0.9,
+   "hits_": [
+    "1995-05-31",
+    "1996-01-15",
+    "2004-12-25"
+   ],
+   "misses_": [
+    "1998-07-17",
+    "1998-07-23",
+    "2002-04-12",
+    "2002-08-13",
+    "2004-07-12",
+    "2004-11-21",
+    "2004-12-17",
+    "2005-03-12"
+   ]
+  },
+  "rain:sanandaj": {
+   "county": "Sanandaj",
+   "floods": 10,
+   "hits": 2,
+   "pod": 0.2,
+   "sigFloods": 6,
+   "sigHits": 2,
+   "alerts": 39,
+   "falseAlarms": 37,
+   "far": 0.95,
+   "hits_": [
+    "1996-04-13",
+    "1998-03-17"
+   ],
+   "misses_": [
+    "1994-05-01",
+    "1994-05-08",
+    "1994-11-08",
+    "1994-11-11",
+    "1995-05-06",
+    "1996-04-04",
+    "1996-04-21",
+    "1999-07-17"
+   ]
+  },
+  "rain:urmia": {
+   "county": "Orumiyeh",
+   "floods": 22,
+   "hits": 1,
+   "pod": 0.05,
+   "sigFloods": 9,
+   "sigHits": 1,
+   "alerts": 44,
+   "falseAlarms": 43,
+   "far": 0.98,
+   "hits_": [
+    "1993-05-15"
+   ],
+   "misses_": [
+    "1992-04-15",
+    "1994-05-01",
+    "1995-06-22",
+    "1996-04-12",
+    "1996-05-22",
+    "1996-07-08",
+    "1996-08-29",
+    "1998-07-28",
+    "1999-06-16",
+    "1999-06-28",
+    "1999-07-17",
+    "2002-04-20",
+    "2005-03-16",
+    "2005-05-15",
+    "2006-01-12",
+    "2007-08-04",
+    "2008-06-30",
+    "2008-07-11",
+    "2008-09-13",
+    "2009-06-01",
+    "2009-07-10"
+   ]
+  },
+  "river:karun-ahvaz": {
+   "county": "Ahvaz",
+   "floods": 26,
+   "hits": 1,
+   "pod": 0.04,
+   "sigFloods": 9,
+   "sigHits": 0,
+   "alerts": 14,
+   "falseAlarms": 13,
+   "far": 0.93,
+   "hits_": [
+    "2002-01-09"
+   ],
+   "misses_": [
+    "1992-03-02",
+    "1992-12-15",
+    "1993-01-16",
+    "1993-02-08",
+    "1993-03-13",
+    "1993-04-05",
+    "1993-05-08",
+    "1993-10-29",
+    "1994-02-05",
+    "1994-03-14",
+    "1994-11-20",
+    "1997-11-11",
+    "1998-01-06",
+    "1998-04-07",
+    "1998-04-11",
+    "1999-03-01",
+    "2001-11-24",
+    "2003-04-27",
+    "2003-11-29",
+    "2004-12-17",
+    "2005-01-23",
+    "2006-02-15",
+    "2006-02-22",
+    "2006-03-12",
+    "2008-06-09"
+   ]
+  },
+  "river:karun-shushtar": {
+   "county": "Shushtar",
+   "floods": 2,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 14,
+   "falseAlarms": 14,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1994-04-29",
+    "1996-03-03"
+   ]
+  },
+  "river:dez-dezful": {
+   "county": "Dezful",
+   "floods": 23,
+   "hits": 2,
+   "pod": 0.09,
+   "sigFloods": 5,
+   "sigHits": 0,
+   "alerts": 12,
+   "falseAlarms": 10,
+   "far": 0.83,
+   "hits_": [
+    "2003-04-24",
+    "2004-04-23"
+   ],
+   "misses_": [
+    "1992-12-15",
+    "1992-12-21",
+    "1993-01-10",
+    "1993-02-06",
+    "1993-02-09",
+    "1993-02-23",
+    "1993-03-26",
+    "1993-04-28",
+    "1993-10-31",
+    "1994-01-27",
+    "1994-04-29",
+    "1994-11-07",
+    "1994-11-26",
+    "1995-04-23",
+    "1995-08-02",
+    "1996-01-22",
+    "1997-03-02",
+    "1998-03-08",
+    "1998-04-25",
+    "1999-03-02",
+    "2004-01-13"
+   ]
+  },
+  "river:karkheh-hamidiyeh": {
+   "county": "Ahvaz",
+   "floods": 26,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 9,
+   "sigHits": 0,
+   "alerts": 7,
+   "falseAlarms": 7,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-03-02",
+    "1992-12-15",
+    "1993-01-16",
+    "1993-02-08",
+    "1993-03-13",
+    "1993-04-05",
+    "1993-05-08",
+    "1993-10-29",
+    "1994-02-05",
+    "1994-03-14",
+    "1994-11-20",
+    "1997-11-11",
+    "1998-01-06",
+    "1998-04-07",
+    "1998-04-11",
+    "1999-03-01",
+    "2001-11-24",
+    "2002-01-09",
+    "2003-04-27",
+    "2003-11-29",
+    "2004-12-17",
+    "2005-01-23",
+    "2006-02-15",
+    "2006-02-22",
+    "2006-03-12",
+    "2008-06-09"
+   ]
+  },
+  "river:karkheh-payepol": {
+   "county": "Shush",
+   "floods": 18,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 5,
+   "sigHits": 0,
+   "alerts": 6,
+   "falseAlarms": 6,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-12-27",
+    "1992-12-30",
+    "1993-01-10",
+    "1993-02-04",
+    "1993-02-24",
+    "1993-03-16",
+    "1993-05-01",
+    "1993-05-10",
+    "1993-10-24",
+    "1994-11-26",
+    "1994-11-29",
+    "1994-12-04",
+    "1996-01-06",
+    "1996-04-13",
+    "1996-05-09",
+    "1998-03-08",
+    "2000-12-01",
+    "2004-01-03"
+   ]
+  },
+  "river:seymareh-poledokhtar": {
+   "county": "Poldokhtar",
+   "floods": 7,
+   "hits": 2,
+   "pod": 0.29,
+   "sigFloods": 5,
+   "sigHits": 1,
+   "alerts": 7,
+   "falseAlarms": 5,
+   "far": 0.71,
+   "hits_": [
+    "1998-03-31",
+    "2006-02-04"
+   ],
+   "misses_": [
+    "1993-01-02",
+    "1993-02-06",
+    "1997-03-29",
+    "1997-04-05",
+    "2008-10-28"
+   ]
+  },
+  "river:zohreh-hendijan": {
+   "county": "Hendijan",
+   "floods": 3,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 14,
+   "falseAlarms": 14,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-02-03",
+    "2001-12-21",
+    "2004-12-21"
+   ]
+  },
+  "river:marun-behbahan": {
+   "county": "Behbahan",
+   "floods": 10,
+   "hits": 2,
+   "pod": 0.2,
+   "sigFloods": 2,
+   "sigHits": 1,
+   "alerts": 14,
+   "falseAlarms": 12,
+   "far": 0.86,
+   "hits_": [
+    "2004-01-13",
+    "2007-03-28"
+   ],
+   "misses_": [
+    "1993-01-09",
+    "1993-02-04",
+    "1993-02-24",
+    "1993-11-13",
+    "1994-11-05",
+    "1996-01-17",
+    "1997-12-19",
+    "1998-01-12"
+   ]
+  },
+  "river:mand-dashti": {
+   "county": "Dashti",
+   "floods": 1,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 11,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-12-19"
+   ]
+  },
+  "river:kor-marvdasht": {
+   "county": "Marvdasht",
+   "floods": 6,
+   "hits": 2,
+   "pod": 0.33,
+   "sigFloods": 3,
+   "sigHits": 2,
+   "alerts": 12,
+   "falseAlarms": 10,
+   "far": 0.83,
+   "hits_": [
+    "1999-03-01",
+    "2004-01-08"
+   ],
+   "misses_": [
+    "1998-04-01",
+    "1999-02-06",
+    "2003-08-11",
+    "2004-02-04"
+   ]
+  },
+  "river:sefidrud-astaneh": {
+   "county": "Astaneh Ashrafiyeh",
+   "floods": 3,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 5,
+   "falseAlarms": 5,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-04-18",
+    "1993-06-22",
+    "1994-06-29"
+   ]
+  },
+  "river:qezelowzan-mianeh": {
+   "county": "Miyaneh",
+   "floods": 12,
+   "hits": 1,
+   "pod": 0.08,
+   "sigFloods": 7,
+   "sigHits": 1,
+   "alerts": 6,
+   "falseAlarms": 5,
+   "far": 0.83,
+   "hits_": [
+    "1998-03-19"
+   ],
+   "misses_": [
+    "1993-08-31",
+    "1994-05-11",
+    "1996-07-08",
+    "1996-09-02",
+    "1998-04-15",
+    "1998-08-09",
+    "1999-08-08",
+    "1999-08-12",
+    "1999-08-19",
+    "2005-05-13",
+    "2005-05-30"
+   ]
+  },
+  "river:gorganrud-aqqala": {
+   "county": "Agh Ghala",
+   "floods": 2,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 13,
+   "falseAlarms": 13,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-05-25",
+    "1996-05-24"
+   ]
+  },
+  "river:gorganrud-gonbad": {
+   "county": "Gonbad Kavus",
+   "floods": 25,
+   "hits": 1,
+   "pod": 0.04,
+   "sigFloods": 12,
+   "sigHits": 0,
+   "alerts": 12,
+   "falseAlarms": 11,
+   "far": 0.92,
+   "hits_": [
+    "2003-05-24"
+   ],
+   "misses_": [
+    "1993-03-18",
+    "1994-05-16",
+    "1994-09-12",
+    "1994-10-10",
+    "1996-07-29",
+    "1998-03-19",
+    "1998-04-25",
+    "1998-05-02",
+    "1998-07-24",
+    "1998-08-06",
+    "1999-07-27",
+    "1999-08-17",
+    "2000-09-02",
+    "2000-09-19",
+    "2002-08-13",
+    "2003-04-27",
+    "2003-06-08",
+    "2004-08-27",
+    "2004-09-19",
+    "2005-05-21",
+    "2006-05-24",
+    "2006-07-31",
+    "2006-09-11",
+    "2007-09-30"
+   ]
+  },
+  "river:atrak-maraveh": {
+   "county": "Kalaleh",
+   "floods": 17,
+   "hits": 2,
+   "pod": 0.12,
+   "sigFloods": 7,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 9,
+   "far": 0.82,
+   "hits_": [
+    "2003-05-25",
+    "2004-04-18"
+   ],
+   "misses_": [
+    "1994-10-10",
+    "1998-05-30",
+    "1998-06-30",
+    "1998-07-24",
+    "1998-08-06",
+    "2000-09-12",
+    "2001-08-10",
+    "2001-09-20",
+    "2002-07-28",
+    "2004-09-19",
+    "2005-07-31",
+    "2005-08-09",
+    "2007-06-04",
+    "2007-09-28",
+    "2009-06-12"
+   ]
+  },
+  "river:haraz-amol": {
+   "county": "Amol",
+   "floods": 6,
+   "hits": 1,
+   "pod": 0.17,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 10,
+   "far": 0.91,
+   "hits_": [
+    "2001-08-11"
+   ],
+   "misses_": [
+    "1992-09-26",
+    "1998-08-04",
+    "2002-04-13",
+    "2003-10-21",
+    "2003-11-06"
+   ]
+  },
+  "river:tajan-sari": {
+   "county": "Sari",
+   "floods": 13,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 3,
+   "sigHits": 0,
+   "alerts": 23,
+   "falseAlarms": 23,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1993-11-13",
+    "1999-07-18",
+    "1999-09-22",
+    "2001-07-17",
+    "2001-09-18",
+    "2001-10-09",
+    "2002-07-24",
+    "2005-01-03",
+    "2008-07-23",
+    "2008-10-10",
+    "2008-10-19",
+    "2009-10-26",
+    "2009-11-05"
+   ]
+  },
+  "river:babolrud-babol": {
+   "county": "Babol",
+   "floods": 4,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 11,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1997-06-24",
+    "1999-08-24",
+    "2002-04-22",
+    "2003-09-07"
+   ]
+  },
+  "river:aras-parsabad": {
+   "county": "Pars Abad",
+   "floods": 19,
+   "hits": 4,
+   "pod": 0.21,
+   "sigFloods": 4,
+   "sigHits": 2,
+   "alerts": 14,
+   "falseAlarms": 11,
+   "far": 0.79,
+   "hits_": [
+    "2003-06-05",
+    "2006-05-08",
+    "2007-05-18",
+    "2007-06-02"
+   ],
+   "misses_": [
+    "1993-08-25",
+    "1995-04-16",
+    "1997-04-28",
+    "1997-05-26",
+    "1997-06-18",
+    "1998-05-16",
+    "2000-05-27",
+    "2001-05-05",
+    "2001-05-09",
+    "2002-06-14",
+    "2005-04-16",
+    "2005-06-12",
+    "2008-05-11",
+    "2008-07-07",
+    "2009-09-18"
+   ]
+  },
+  "river:aras-jolfa": {
+   "county": "Jolfa",
+   "floods": 6,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 2,
+   "sigHits": 0,
+   "alerts": 14,
+   "falseAlarms": 14,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1996-07-07",
+    "1998-05-18",
+    "1998-05-31",
+    "1998-06-21",
+    "2008-06-22",
+    "2008-07-09"
+   ]
+  },
+  "river:zarrinehrud-miandoab": {
+   "county": "Miyandoab",
+   "floods": 9,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 11,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-04-25",
+    "1992-05-14",
+    "1993-02-08",
+    "1993-04-08",
+    "1993-04-11",
+    "1995-09-20",
+    "2000-10-29",
+    "2002-03-11",
+    "2008-10-02"
+   ]
+  },
+  "river:ajichay-tabriz": {
+   "county": "Tabriz",
+   "floods": 24,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 12,
+   "sigHits": 0,
+   "alerts": 11,
+   "falseAlarms": 11,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1992-07-25",
+    "1993-07-21",
+    "1993-08-28",
+    "1994-05-01",
+    "1994-05-10",
+    "1994-06-23",
+    "1994-07-04",
+    "1996-01-25",
+    "1996-05-09",
+    "1996-06-28",
+    "1996-07-05",
+    "1996-07-08",
+    "1997-04-24",
+    "1997-04-27",
+    "1997-06-29",
+    "1998-05-09",
+    "1998-06-19",
+    "1998-12-22",
+    "1999-05-18",
+    "1999-08-09",
+    "1999-08-19",
+    "2000-07-12",
+    "2004-05-29",
+    "2008-07-08"
+   ]
+  },
+  "river:kashafrud-mashhad": {
+   "county": "Mashhad",
+   "floods": 37,
+   "hits": 1,
+   "pod": 0.03,
+   "sigFloods": 19,
+   "sigHits": 1,
+   "alerts": 12,
+   "falseAlarms": 11,
+   "far": 0.92,
+   "hits_": [
+    "1997-05-08"
+   ],
+   "misses_": [
+    "1992-06-06",
+    "1993-05-01",
+    "1993-05-09",
+    "1994-03-14",
+    "1995-04-21",
+    "1995-05-31",
+    "1996-05-25",
+    "1996-05-30",
+    "1997-03-26",
+    "1997-05-01",
+    "1997-06-18",
+    "1998-02-21",
+    "1998-04-05",
+    "1998-07-06",
+    "1998-07-22",
+    "1999-06-07",
+    "2000-08-12",
+    "2001-09-02",
+    "2001-11-07",
+    "2001-12-18",
+    "2002-03-15",
+    "2002-05-05",
+    "2002-07-11",
+    "2003-05-23",
+    "2003-05-29",
+    "2003-06-02",
+    "2005-07-21",
+    "2005-11-09",
+    "2008-04-14",
+    "2008-05-31",
+    "2008-08-29",
+    "2009-04-17",
+    "2009-05-01",
+    "2009-07-28",
+    "2009-09-15",
+    "2009-09-20"
+   ]
+  },
+  "river:zayandeh-isfahan": {
+   "county": "Esfahan",
+   "floods": 11,
+   "hits": 1,
+   "pod": 0.09,
+   "sigFloods": 6,
+   "sigHits": 0,
+   "alerts": 8,
+   "falseAlarms": 7,
+   "far": 0.88,
+   "hits_": [
+    "2005-03-12"
+   ],
+   "misses_": [
+    "1995-05-31",
+    "1996-01-15",
+    "1998-07-17",
+    "1998-07-23",
+    "2002-04-12",
+    "2002-08-13",
+    "2004-07-12",
+    "2004-11-21",
+    "2004-12-17",
+    "2004-12-25"
+   ]
+  },
+  "river:hirmand-zahak": {
+   "county": "Zabol",
+   "floods": 5,
+   "hits": 1,
+   "pod": 0.2,
+   "sigFloods": 1,
+   "sigHits": 0,
+   "alerts": 16,
+   "falseAlarms": 15,
+   "far": 0.94,
+   "hits_": [
+    "2007-03-21"
+   ],
+   "misses_": [
+    "1992-04-16",
+    "1992-04-25",
+    "1994-03-03",
+    "1996-04-21"
+   ]
+  },
+  "river:halilrud-jiroft": {
+   "county": "Jiroft",
+   "floods": 13,
+   "hits": 2,
+   "pod": 0.15,
+   "sigFloods": 6,
+   "sigHits": 0,
+   "alerts": 8,
+   "falseAlarms": 6,
+   "far": 0.75,
+   "hits_": [
+    "1998-02-13",
+    "2004-12-25"
+   ],
+   "misses_": [
+    "1993-02-08",
+    "1994-01-02",
+    "1994-07-10",
+    "1996-03-03",
+    "1996-03-12",
+    "1997-09-12",
+    "1997-10-17",
+    "1998-10-17",
+    "2002-11-04",
+    "2004-07-14",
+    "2008-08-07"
+   ]
+  },
+  "river:minab-minab": {
+   "county": "Minab",
+   "floods": 13,
+   "hits": 2,
+   "pod": 0.15,
+   "sigFloods": 3,
+   "sigHits": 2,
+   "alerts": 11,
+   "falseAlarms": 10,
+   "far": 0.91,
+   "hits_": [
+    "1998-01-02",
+    "1998-01-06"
+   ],
+   "misses_": [
+    "1992-04-22",
+    "1993-02-03",
+    "1993-02-08",
+    "1996-01-01",
+    "1996-03-03",
+    "1998-02-03",
+    "1999-01-18",
+    "2002-02-20",
+    "2006-03-18",
+    "2007-08-09",
+    "2008-01-04"
+   ]
+  },
+  "river:sarbaz-rask": {
+   "county": "Sarbaz",
+   "floods": 6,
+   "hits": 0,
+   "pod": 0,
+   "sigFloods": 3,
+   "sigHits": 0,
+   "alerts": 8,
+   "falseAlarms": 8,
+   "far": 1,
+   "hits_": [],
+   "misses_": [
+    "1995-08-24",
+    "2004-12-27",
+    "2005-01-01",
+    "2007-06-06",
+    "2008-03-22",
+    "2008-08-03"
+   ]
+  },
+  "river:gamasiab-bisotun": {
+   "county": "Harsin",
+   "floods": 0,
+   "hits": 0,
+   "pod": null,
+   "sigFloods": 0,
+   "sigHits": 0,
+   "alerts": 7,
+   "falseAlarms": 7,
+   "far": 1,
+   "hits_": [],
+   "misses_": []
+  }
+ },
+ "split": {
+  "fit": {
+   "floods": 259,
+   "hits": 42,
+   "alerts": 586,
+   "falseAlarms": 545,
+   "alertDays": 1392,
+   "pod": 0.162,
+   "far": 0.93,
+   "csi": 0.052,
+   "alertsPerSiteYear": 2.41
+  },
+  "test": {
+   "floods": 136,
+   "hits": 21,
+   "alerts": 432,
+   "falseAlarms": 411,
+   "alertDays": 974,
+   "pod": 0.154,
+   "far": 0.951,
+   "csi": 0.038,
+   "alertsPerSiteYear": 1.78
+  }
+ },
+ "recent": [
+  {
+   "id": "2019-03-golestan",
+   "label": "Golestan floods (Aq Qala, Gonbad, Gorgan)",
+   "from": "2019-03-17",
+   "to": "2019-03-21",
+   "source": "OCHA and Iranian Red Crescent reports; IFRC GO field report 2019-03-25",
+   "sites": [
+    {
+     "key": "rain:gorgan",
+     "level": 3,
+     "levelRainOnly": 3
+    },
+    {
+     "key": "river:gorganrud-aqqala",
+     "level": 3,
+     "levelRainOnly": null
+    },
+    {
+     "key": "river:gorganrud-gonbad",
+     "level": 3,
+     "levelRainOnly": null
+    }
+   ]
+  },
+  {
+   "id": "2019-03-shiraz",
+   "label": "Shiraz flash flood (Darvazeh Quran)",
+   "from": "2019-03-25",
+   "to": "2019-03-25",
+   "source": "OCHA and Iranian Red Crescent reports",
+   "sites": [
+    {
+     "key": "rain:shiraz",
+     "level": 2,
+     "levelRainOnly": 2
+    }
+   ]
+  },
+  {
+   "id": "2019-04-lorestan",
+   "label": "Lorestan floods (Pol-e Dokhtar, Khorramabad)",
+   "from": "2019-03-31",
+   "to": "2019-04-02",
+   "source": "OCHA and Iranian Red Crescent reports",
+   "sites": [
+    {
+     "key": "rain:poledokhtar",
+     "level": 3,
+     "levelRainOnly": 3
+    },
+    {
+     "key": "rain:khorramabad",
+     "level": 3,
+     "levelRainOnly": 3
+    },
+    {
+     "key": "river:seymareh-poledokhtar",
+     "level": 3,
+     "levelRainOnly": null
+    }
+   ]
+  },
+  {
+   "id": "2019-04-khuzestan",
+   "label": "Khuzestan river floods (Karkheh, Dez, Karun)",
+   "from": "2019-04-01",
+   "to": "2019-04-15",
+   "source": "OCHA situation reports, April 2019",
+   "sites": [
+    {
+     "key": "river:karkheh-hamidiyeh",
+     "level": 3,
+     "levelRainOnly": null
+    },
+    {
+     "key": "river:karkheh-payepol",
+     "level": 3,
+     "levelRainOnly": null
+    },
+    {
+     "key": "river:dez-dezful",
+     "level": 2,
+     "levelRainOnly": null
+    },
+    {
+     "key": "river:karun-ahvaz",
+     "level": 1,
+     "levelRainOnly": null
+    }
+   ]
+  },
+  {
+   "id": "2020-01-sistan",
+   "label": "Sistan & Baluchestan floods (Iranshahr, Chabahar, Zahedan, Sarbaz)",
+   "from": "2020-01-10",
+   "to": "2020-01-12",
+   "source": "IFRC GO field report 12084; IFRC DREF MDRIR003",
+   "sites": [
+    {
+     "key": "rain:iranshahr",
+     "level": 3,
+     "levelRainOnly": 3
+    },
+    {
+     "key": "rain:chabahar",
+     "level": 1,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "rain:zahedan",
+     "level": 2,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "river:sarbaz-rask",
+     "level": 3,
+     "levelRainOnly": null
+    }
+   ]
+  },
+  {
+   "id": "2022-01-south",
+   "label": "Southern floods (Chabahar)",
+   "from": "2022-01-01",
+   "to": "2022-01-04",
+   "source": "IFRC GO field report 15142",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "level": 2,
+     "levelRainOnly": 2
+    }
+   ]
+  },
+  {
+   "id": "2022-07-estahban",
+   "label": "Estahban flash flood, 21 dead",
+   "from": "2022-07-22",
+   "to": "2022-07-23",
+   "source": "IFRC GO field report 15968; Iranian Red Crescent via ReliefWeb",
+   "sites": [
+    {
+     "key": "rain:estahban",
+     "level": 0,
+     "levelRainOnly": 0
+    }
+   ]
+  },
+  {
+   "id": "2022-07-tehran",
+   "label": "Imamzadeh Davud mudflow, north-west Tehran",
+   "from": "2022-07-27",
+   "to": "2022-07-28",
+   "source": "OCHA via ReliefWeb (29 Jul 2022); Anadolu Agency",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "level": 0,
+     "levelRainOnly": 0
+    }
+   ]
+  },
+  {
+   "id": "2022-07-firuzkuh",
+   "label": "Firuzkuh flood",
+   "from": "2022-07-29",
+   "to": "2022-07-30",
+   "source": "Al Jazeera / Reuters (31 Jul 2022)",
+   "sites": [
+    {
+     "key": "rain:firuzkuh",
+     "level": 0,
+     "levelRainOnly": 0
+    }
+   ]
+  },
+  {
+   "id": "2024-02-sistan",
+   "label": "Sistan & Baluchestan floods (Chabahar, Iranshahr, Zahedan, Sarbaz)",
+   "from": "2024-02-26",
+   "to": "2024-03-03",
+   "source": "IFRC DREF MDRIR014",
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "level": 2,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "rain:iranshahr",
+     "level": 2,
+     "levelRainOnly": 2
+    },
+    {
+     "key": "rain:zahedan",
+     "level": 0,
+     "levelRainOnly": 0
+    },
+    {
+     "key": "river:sarbaz-rask",
+     "level": 2,
+     "levelRainOnly": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-west",
+   "label": "November 2026 floods (Tehran, Khorramabad, Pol-e Dokhtar, Gorgan)",
+   "from": "2026-11-05",
+   "to": "2026-11-09",
+   "source": "Iranian Red Crescent; Iran International (see the November 2026 replay)",
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "level": 1,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "rain:khorramabad",
+     "level": 1,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "rain:poledokhtar",
+     "level": 1,
+     "levelRainOnly": 1
+    },
+    {
+     "key": "rain:gorgan",
+     "level": 2,
+     "levelRainOnly": 2
+    }
+   ]
+  }
+ ],
+ "forecasts": [
+  {
+   "id": "2019-03-golestan",
+   "label": "Golestan floods (Aq Qala, Gonbad, Gorgan)",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:gorgan",
+     "leads": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    }
+   ]
+  },
+  {
+   "id": "2019-03-shiraz",
+   "label": "Shiraz flash flood (Darvazeh Quran)",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:shiraz",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    }
+   ]
+  },
+  {
+   "id": "2019-04-lorestan",
+   "label": "Lorestan floods (Pol-e Dokhtar, Khorramabad)",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:poledokhtar",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 2,
+     "maxLeadArchived": 4
+    },
+    {
+     "key": "rain:khorramabad",
+     "leads": {
+      "1": 3,
+      "2": 2,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    }
+   ]
+  },
+  {
+   "id": "2020-01-sistan",
+   "label": "Sistan & Baluchestan floods (Iranshahr, Chabahar, Zahedan, Sarbaz)",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:iranshahr",
+     "leads": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    },
+    {
+     "key": "rain:chabahar",
+     "leads": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 3,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    },
+    {
+     "key": "rain:zahedan",
+     "leads": {
+      "1": 3,
+      "2": 2,
+      "3": 3,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 4
+    }
+   ]
+  },
+  {
+   "id": "2022-01-south",
+   "label": "Southern floods (Chabahar)",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "6": 1,
+      "7": 1
+     },
+     "warnedDaysAhead": 7,
+     "maxLeadArchived": 7
+    }
+   ]
+  },
+  {
+   "id": "2022-07-estahban",
+   "label": "Estahban flash flood, 21 dead",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:estahban",
+     "leads": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 0,
+     "maxLeadArchived": 7
+    }
+   ]
+  },
+  {
+   "id": "2022-07-firuzkuh",
+   "label": "Firuzkuh flood",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:firuzkuh",
+     "leads": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 3,
+     "maxLeadArchived": 7
+    }
+   ]
+  },
+  {
+   "id": "2022-07-tehran",
+   "label": "Imamzadeh Davud mudflow, north-west Tehran",
+   "models": [
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "leads": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 0,
+     "maxLeadArchived": 7
+    }
+   ]
+  },
+  {
+   "id": "2024-02-sistan",
+   "label": "Sistan & Baluchestan floods (Chabahar, Iranshahr, Zahedan, Sarbaz)",
+   "models": [
+    "ecmwf_ifs025",
+    "gfs_seamless",
+    "icon_seamless",
+    "gem_seamless",
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:chabahar",
+     "leads": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 2
+     },
+     "warnedDaysAhead": 7,
+     "maxLeadArchived": 7
+    },
+    {
+     "key": "rain:iranshahr",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 0,
+      "6": 1,
+      "7": 1
+     },
+     "warnedDaysAhead": 7,
+     "maxLeadArchived": 7
+    },
+    {
+     "key": "rain:zahedan",
+     "leads": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "5": 3,
+      "6": 1,
+      "7": 1
+     },
+     "warnedDaysAhead": 7,
+     "maxLeadArchived": 7
+    }
+   ]
+  },
+  {
+   "id": "2026-11-west",
+   "label": "November 2026 floods (Tehran, Khorramabad, Pol-e Dokhtar, Gorgan)",
+   "models": [
+    "ecmwf_ifs025",
+    "gfs_seamless",
+    "icon_seamless",
+    "ukmo_seamless",
+    "gem_seamless",
+    "jma_seamless"
+   ],
+   "sites": [
+    {
+     "key": "rain:tehran",
+     "leads": {
+      "1": 2,
+      "2": 1,
+      "3": 3,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 4,
+     "maxLeadArchived": 7
+    },
+    {
+     "key": "rain:khorramabad",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 3,
+     "maxLeadArchived": 7
+    },
+    {
+     "key": "rain:poledokhtar",
+     "leads": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 0,
+     "maxLeadArchived": 7
+    },
+    {
+     "key": "rain:gorgan",
+     "leads": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 0,
+      "7": 0
+     },
+     "warnedDaysAhead": 5,
+     "maxLeadArchived": 7
+    }
+   ]
+  }
+ ]
+}

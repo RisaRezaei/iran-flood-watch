@@ -51,6 +51,12 @@ export const LAND = {
   floor: 0.7,
 };
 
+// Rain points reach Moderate at this share of the 2-year level (in the months listed). Scored on
+// 1992–2009 reported floods (DesInventar), chosen on 1992–2000 and tested on 2001–2009: it caught
+// about 60% more floods with an unchanged share of alerts left unmatched, and two more of the
+// recent named floods. See verify/ in the repository.
+export const RAIN_MODERATE = { factor: 0.8, months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+
 export const topSoil = (sm1, sm2) =>
   sm1 == null || sm2 == null ? null : (LAND.layers[0] * sm1 + LAND.layers[1] * sm2) / (LAND.layers[0] + LAND.layers[1]);
 

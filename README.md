@@ -30,16 +30,25 @@ A model whose newest run is late is left out until it catches up. The page also 
 
 Return levels come from a Gumbel distribution fitted by L-moments to water-year (October–September) annual maxima. Each forecast is compared with its own model's climate, the same idea GloFAS uses for its flood signals. Because of that, river flows are shown as multiples of the 2-year flood rather than as raw m³/s.
 
-**Wet ground and snowmelt.** The same rain does more harm on soaked ground or on melting snow. Following the LISFLOOD model that drives GloFAS, the share of ground that sheds water rises with soil wetness (the Xinanjiang curve), and snowmelt comes from a degree-day model (4.5 mm per °C per day). This check can raise a rain site's level, never lower it, and it can lower the rain needed for a level by at most 30%, so drizzle on damp ground in dry cities does not count. On ERA5 with perfect foresight, it adds 0.6 alert days per year on average: 2.5 instead of 1.8. The most is 1.5 extra days at snowy Ardabil. The extra days fall in wet spells and on snowmelt days, such as Tehran on 1 April 2019. No alert from rain alone is lost.
+**Wet ground and snowmelt.** The same rain does more harm on soaked ground or on melting snow. Following the LISFLOOD model that drives GloFAS, the share of ground that sheds water rises with soil wetness (the Xinanjiang curve), and snowmelt comes from a degree-day model (4.5 mm per °C per day). This check can raise a rain site's level, never lower it, and it can lower the rain needed for a level by at most 30%, so drizzle on damp ground in dry cities does not count. On ERA5 with perfect foresight, it adds 0.6 alert days per year on average: 2.5 instead of 1.8. The most is 1.5 extra days at snowy Ardabil. The extra days fall in wet spells and on snowmelt days, such as Tehran on 1 April 2019. No alert from rain alone is lost. With Moderate rain starting at 80% of the 2-year level (below), a city averages 4.8 Moderate days a year.
 
 Warning levels, checked day by day across the alert window (30 days for rivers, 10 days for rain):
 
 - **Severe**: at least 30% of ensemble members above the 20-year level
 - **High**: at least 30% above the 5-year level
-- **Moderate**: at least 50% above the 2-year level
+- **Moderate**: at least 50% above the 2-year level; for rain, above 80% of the 2-year level (see Accuracy)
 - **Normal**: none of these
 
 For rain the share is model-weighted. A rain site takes the highest level of its four checks: 1-day rain, 3-day rain, and the same two on wet ground or snowmelt. The probabilities, horizons and models are all in `CONFIG` at the top of `src/engine.mjs`.
+
+**Accuracy** ([`docs/verify.html`](https://risarezaei.github.io/iran-flood-watch/verify.html)). Every site was run day by day through past years with the live thresholds and checks, fed the rain and river flow that really came (ERA5, GloFAS reconstruction), and compared with flood reports:
+- Recent floods named in relief and news reports (2019–2026): 23 of 27 flooded city and river sites reached a warning level. The misses are the July 2022 summer storms (Estahban, Imamzadeh Davud, Firuzkuh), which ERA5 and the forecasts barely saw, and Zahedan in February 2024.
+- Archived forecasts (Open-Meteo Previous Runs, up to six models): Chabahar, Iranshahr and Zahedan were warned 7 days before the February 2024 floods; Tehran 4, Gorgan 5 and Khorramabad 3 days before the November 2026 floods. Pol-e Dokhtar in November 2026 was not warned. Before 2024 only one model (JMA) is archived.
+- DesInventar county flood records 1992–2009 (742 site-floods, mostly small): rain points caught 28% of October–March floods and 6% of April–September ones; the same alerts moved to other years catch 3%. Most alerts have no report in the same county within a day (94%), partly because the records are incomplete.
+- The scoring changed one rule: Moderate rain now starts at 80% of the 2-year level. Chosen on 1992–2000 and checked on 2001–2009, it raised caught floods from 11 to 21 of 136 with the share of alerts matching a report unchanged (5%), at about 1.8 times as many Moderate rain alerts. It is `RAIN_MODERATE` in `src/climate.mjs`.
+- River sites match county records less well (7%, 2% by chance), since most floods in a river town's county come from side valleys; all the big river floods of 2019–2020 were reached.
+
+The `Verify` workflow downloads the flood reports, the observed records and the archived forecasts to the `verify-data` branch; `tools/verify/build_truth.py`, `tools/verify/score.mjs` and `tools/verify/build-page.mjs` rebuild the truth list, the scores and the page.
 
 **People at risk and what to do.** Every site carries the number of residents within 5 km (river towns) or 10 km (city centres), from the JRC Global Human Settlement Layer for 2025. Each alert states that number, the chance and the day, and level-specific advice in English and Persian, with the emergency numbers 112 (Red Crescent) and 115 (ambulance).
 

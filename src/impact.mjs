@@ -75,11 +75,14 @@ export function impactOf(s, kind, levels) {
   const day = addDays(s.fcStart, s.levelDay), from = addDays(s.fcStart, s.firstAlertDay ?? s.levelDay);
   const rp = { 1: 2, 2: 5, 3: 20 }[s.level];
   const wet = /wet ground/.test(s.trigger || '');
+  // rain in the wet season reaches Moderate at a share of the 2-year level
+  const f = kind === 'rain' && s.level === 1 && s.modF ? (s.modF[s.levelDay] ?? 1) : 1;
+  const share = f < 1 ? { en: `${Math.round(f * 100)}% of `, fa: `${faNum(Math.round(f * 100))}٪ ` } : { en: '', fa: '' };
   const what = kind === 'river'
     ? { en: `the ${rp}-year flood flow`, fa: `دبی سیل ${faNum(rp)} ساله` }
     : wet
-      ? { en: `the ${rp}-year level for rain on wet ground or snowmelt`, fa: `سطح ${faNum(rp)} ساله باران روی خاک مرطوب یا ذوب برف` }
-      : { en: `the ${rp}-year rainfall`, fa: `بارش ${faNum(rp)} ساله` };
+      ? { en: `${share.en}the ${rp}-year level for rain on wet ground or snowmelt`, fa: `${share.fa}سطح ${faNum(rp)} ساله باران روی خاک مرطوب یا ذوب برف` }
+      : { en: `${share.en}the ${rp}-year rainfall`, fa: `${share.fa}بارش ${faNum(rp)} ساله` };
   out.chance = p;
   out.headline = {
     en: `${LEVEL_NAMES[s.level]} ${kind === 'river' ? 'river-flood' : 'flash-flood'} warning: ${Math.round(p * 100)}% chance of passing ${what.en} on ${enDate(day)}` +

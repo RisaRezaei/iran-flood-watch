@@ -110,13 +110,29 @@ test('wet ground raises a warning that rain alone does not, and never lowers one
   const m = { key: 'a', init: 'i', data: { time: T, p: series(51, (k, i) => (i === 3 ? 22 : 0)), s: series(51, () => 0) } };
   const wet = { time: T, temp: T.map(() => 5), snowfall: T.map(() => 0), sm1: T.map(() => 0.4), sm2: T.map(() => 0.4), swe0: 0 };
   const dry = { ...wet, sm1: T.map(() => 0.1), sm2: T.map(() => 0.1) };
-  const a = combineRain(point, [m], wet, { today: '2026-11-28' });
-  const b = combineRain(point, [m], dry, { today: '2026-11-28' });
+  const cfg = { ...CONFIG, rainModerate: null }; // the wet-ground check on its own
+  const a = combineRain(point, [m], wet, { today: '2026-11-28', cfg });
+  const b = combineRain(point, [m], dry, { today: '2026-11-28', cfg });
   assert.equal(a.levelRainOnly, 0);
   assert.ok(a.level >= 1 && a.boosted);       // 22 mm on saturated ground > 18 mm wet-ground 2-yr level
   assert.equal(b.level, 0);                   // the same rain on dry ground: no alert
   const storm = { key: 'a', init: 'i', data: { time: T, p: series(51, (k, i) => (i === 3 ? 45 : 0)), s: series(51, () => 0) } };
-  assert.equal(combineRain(point, [storm], dry, { today: '2026-11-28' }).level, 3); // dry ground does not hide a big storm
+  assert.equal(combineRain(point, [storm], dry, { today: '2026-11-28', cfg }).level, 3); // dry ground does not hide a big storm
+});
+
+test('rain reaches Moderate at 80% of the 2-year level, only Moderate moves, and the months can be limited', () => {
+  const m = (mm) => ({ key: 'a', init: 'i', data: { time: T, p: series(51, (k, i) => (i === 3 ? mm : 0)), s: series(51, () => 0) } });
+  const P = { ...point, thrE: null, thrE3: null };
+  const winter = combineRain(P, [m(22)], null, { today: '2026-11-28' });
+  assert.equal(winter.level, 1);              // 22 mm > 0.8 × 25 mm
+  assert.equal(winter.fc.pr2[1], 1);
+  assert.deepEqual(winter.modF.slice(0, 2), [0.8, 0.8]);
+  assert.equal(combineRain(P, [m(30)], null, { today: '2026-11-28' }).level, 1); // High still needs the 5-year 32 mm
+  const TS = T.map((t) => t.replace('2026-11', '2026-06').replace('2026-12', '2026-07'));
+  const summer = { key: 'a', init: 'i', data: { time: TS, p: series(51, (k, i) => (i === 3 ? 22 : 0)), s: series(51, () => 0) } };
+  const wetSeason = { ...CONFIG, rainModerate: { factor: 0.8, months: [10, 11, 12, 1, 2, 3] } };
+  assert.equal(combineRain(P, [summer], null, { today: '2026-06-28', cfg: wetSeason }).level, 0); // outside the months: the full 2-year level
+  assert.equal(combineRain(P, [summer], null, { today: '2026-06-28' }).level, 1);
 });
 
 test('snowmelt and soil wetness helpers', () => {
