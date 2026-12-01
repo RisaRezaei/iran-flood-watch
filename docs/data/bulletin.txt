@@ -1,9 +1,10 @@
-Iran Flood Watch — updated 1 Dec 2026, 05:45 (Tehran time)
-River model: GloFAS v4, run 2026-11-30 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-11-30 12 UTC; ECMWF AIFS ENS 2026-11-30 18 UTC; Google WeatherNext 2 2026-11-30 12 UTC; NOAA GEFS 2026-11-30 18 UTC; DWD ICON-EPS 2026-11-30 12 UTC; ECCC GEPS 2026-11-30 12 UTC; Met Office MOGREPS-G 2026-11-30 12 UTC
+Iran Flood Watch — updated 1 Dec 2026, 22:54 (Tehran time)
+River model: GloFAS v4, run 2026-12-01 00 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-01 06 UTC; ECMWF AIFS ENS 2026-12-01 06 UTC; Google WeatherNext 2 2026-12-01 00 UTC; NOAA GEFS 2026-12-01 06 UTC; DWD ICON-EPS 2026-12-01 12 UTC; ECCC GEPS 2026-12-01 00 UTC; Met Office MOGREPS-G 2026-12-01 06 UTC
 Rivers: 0 severe, 0 high, 0 moderate, 29 normal
-Rainfall: 0 severe, 0 high, 3 moderate, 24 normal
-- [MODERATE] Rain: Pol-e Dokhtar (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 32.9 mm on 2026-12-02; P(Moderate) 62%, P(>5y) 17%, P(>20y) 4%; 5 of 7 models agree; about 42,000 people within 10 km
-- [MODERATE] Rain: Langarud (Gilan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain on wet ground or snowmelt); wettest day median 30.5 mm on 2026-12-02; P(Moderate) 55%, P(>5y) 12%, P(>20y) 5%; 5 of 7 models agree; raised by wet ground or snowmelt; about 126,000 people within 10 km
-- [MODERATE] Rain: Khorramabad (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 26.3 mm on 2026-12-02; P(Moderate) 66%, P(>5y) 8%, P(>20y) 1%; 5 of 7 models agree; about 342,000 people within 10 km
+Rainfall: 0 severe, 0 high, 4 moderate, 23 normal
+- [MODERATE] Rain: Ahvaz (Khuzestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 21.6 mm on 2026-12-02; P(Moderate) 65%, P(>5y) 19%, P(>20y) 3%; 5 of 7 models agree; about 1.1 million people within 10 km
+- [MODERATE] Rain: Khorramabad (Lorestan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain); wettest day median 25.1 mm on 2026-12-02; P(Moderate) 75%, P(>5y) 13%, P(>20y) 1%; 6 of 7 models agree; about 342,000 people within 10 km
+- [MODERATE] Rain: Pol-e Dokhtar (Lorestan) — from 2026-12-02, strongest on 2026-12-02 (3-day rain); wettest day median 29.2 mm on 2026-12-02; P(Moderate) 70%, P(>5y) 11%, P(>20y) 2%; 5 of 7 models agree; about 42,000 people within 10 km
+- [MODERATE] Rain: Langarud (Gilan) — from 2026-12-03, strongest on 2026-12-03 (3-day rain on wet ground or snowmelt); wettest day median 29.8 mm on 2026-12-02; P(Moderate) 54%, P(>5y) 10%, P(>20y) 2%; 4 of 7 models agree; raised by wet ground or snowmelt; about 126,000 people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
