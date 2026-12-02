@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>IFW-rain-ahvaz-20261202T154535Z</identifier>
+  <sender>https://risarezaei.github.io/iran-flood-watch/</sender>
+  <sent>2026-12-02T15:45:35-00:00</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <scope>Public</scope>
+  <note>Unofficial automated forecast alert. Not issued by a national authority.</note>
+  <references>https://risarezaei.github.io/iran-flood-watch/,IFW-rain-ahvaz-20261201T192456Z,2026-12-01T19:24:56-00:00</references>
+  <info>
+    <language>en-US</language>
+    <category>Met</category>
+    <event>Flash flood</event>
+    <responseType>Monitor</responseType>
+    <urgency>Expected</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-02T15:45:35-00:00</effective>
+    <onset>2026-12-03T00:00:00+03:30</onset>
+    <expires>2026-12-05T00:00:00+03:30</expires>
+    <senderName>Iran Flood Watch (unofficial)</senderName>
+    <headline>Moderate flash-flood warning: 77% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</headline>
+    <description>Moderate flash-flood warning: 77% chance of passing 80% of the 2-year rainfall on Thu 3 Dec. About 1.1 million people live within 10 km of the city centre. 5 of 7 weather models agree. Automated, unofficial alert based on ensemble forecasts. Follow the Iran Meteorological Organization and crisis-management authorities.</description>
+    <instruction>Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning. Emergency: 112 (Red Crescent rescue), 115 (ambulance).</instruction>
+    <web>https://risarezaei.github.io/iran-flood-watch/#rain-ahvaz</web>
+    <parameter><valueName>warningLevel</valueName><value>Moderate</value></parameter>
+    <parameter><valueName>exceedanceProbability</valueName><value>0.77</value></parameter>
+    <parameter><valueName>peopleWithinRadius</valueName><value>1061200</value></parameter>
+    <area>
+      <areaDesc>Ahvaz, Khuzestan province, Iran</areaDesc>
+      <circle>31.32,48.68 15</circle>
+    </area>
+  </info>
+  <info>
+    <language>fa-IR</language>
+    <category>Met</category>
+    <event>سیلاب ناگهانی</event>
+    <responseType>Monitor</responseType>
+    <urgency>Expected</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>2026-12-02T15:45:35-00:00</effective>
+    <onset>2026-12-03T00:00:00+03:30</onset>
+    <expires>2026-12-05T00:00:00+03:30</expires>
+    <senderName>پایش سیل ایران (غیررسمی)</senderName>
+    <headline>هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۷۷٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.</headline>
+    <description>هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۷۷٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر. حدود ۱٫۱ میلیون نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند. 5 از 7 مدل هم‌نظرند. هشدار خودکار و غیررسمی بر پایه پیش‌بینی‌های گروهی؛ از اطلاعیه‌های سازمان هواشناسی و مدیریت بحران پیروی کنید.</description>
+    <instruction>هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد. امداد و نجات هلال احمر: ۱۱۲ — اورژانس: ۱۱۵</instruction>
+    <web>https://risarezaei.github.io/iran-flood-watch/#rain-ahvaz</web>
+    <parameter><valueName>warningLevel</valueName><value>Moderate</value></parameter>
+    <parameter><valueName>exceedanceProbability</valueName><value>0.77</value></parameter>
+    <parameter><valueName>peopleWithinRadius</valueName><value>1061200</value></parameter>
+    <area>
+      <areaDesc>اهواز</areaDesc>
+      <circle>31.32,48.68 15</circle>
+    </area>
+  </info>
+</alert>
