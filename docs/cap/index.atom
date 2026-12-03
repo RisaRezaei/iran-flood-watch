@@ -2,42 +2,49 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-02T15:45:35Z</updated>
+  <updated>2026-12-03T17:32:04Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
   <rights>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</rights>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261201T192456Z.xml</id>
-    <title>Moderate flash-flood warning: 53% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.</title>
-    <updated>2026-12-01T19:24:56Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261203T173204Z.xml</id>
+    <title>Moderate flash-flood warning: 62% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.</title>
+    <updated>2026-12-03T17:32:04Z</updated>
     <summary>Update · Langarud (Gilan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261201T192456Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261203T173204Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261201T192456Z.xml</id>
-    <title>Moderate flash-flood warning: 76% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
+    <title>Moderate flash-flood warning: 82% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
     <updated>2026-12-01T19:24:56Z</updated>
     <summary>Update · Khorramabad (Lorestan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261201T192456Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-poledokhtar-20261201T192456Z.xml</id>
-    <title>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Wed 2 Dec.</title>
-    <updated>2026-12-01T19:24:56Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-poledokhtar-20261203T173204Z.xml</id>
+    <title>Moderate flash-flood warning: 76% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
+    <updated>2026-12-03T17:32:04Z</updated>
     <summary>Update · Pol-e Dokhtar (Lorestan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-poledokhtar-20261201T192456Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-poledokhtar-20261203T173204Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261202T154535Z.xml</id>
-    <title>Moderate flash-flood warning: 77% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
-    <updated>2026-12-02T15:45:35Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261203T173204Z.xml</id>
+    <title>High flash-flood warning: 34% chance of passing the 5-year rainfall on Thu 3 Dec.</title>
+    <updated>2026-12-03T17:32:04Z</updated>
     <summary>Update · Ahvaz (Khuzestan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261202T154535Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261203T173204Z.xml"/>
+  </entry>
+  <entry>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261203T173204Z.xml</id>
+    <title>Moderate flash-flood warning: 63% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.</title>
+    <updated>2026-12-03T17:32:04Z</updated>
+    <summary>Alert · Kerman (Kerman)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261203T173204Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261202T154535Z.xml</id>
-    <title>Moderate flash-flood warning: 52% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
+    <title>Moderate flash-flood warning: 53% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.</title>
     <updated>2026-12-02T15:45:35Z</updated>
     <summary>Alert · Isfahan (Isfahan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261202T154535Z.xml"/>

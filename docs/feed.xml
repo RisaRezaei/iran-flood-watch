@@ -7,75 +7,89 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Wed, 02 Dec 2026 15:45:35 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 17:32:04 +0000</lastBuildDate>
     <ttl>10</ttl>
     <item>
-      <title>Moderate — Ahvaz (Khuzestan)</title>
+      <title>High — Ahvaz (Khuzestan)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-ahvaz</link>
-      <guid isPermaLink="false">IFW-rain-ahvaz-1-2026-12-03</guid>
-      <pubDate>Wed, 02 Dec 2026 15:45:35 +0000</pubDate>
-      <description>Moderate flash-flood warning: 77% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
+      <guid isPermaLink="false">IFW-rain-ahvaz-2-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>High flash-flood warning: 34% chance of passing the 5-year rainfall on Thu 3 Dec.
 About 1.1 million people live within 10 km of the city centre.
-Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
+Do not camp or park in valleys or riverbeds. Clear drains near your home and keep children away from channels.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۷۷٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
+هشدار سیلاب ناگهانی — سطح زیاد: احتمال ۳۴٪ عبور از بارش ۵ ساله در ۱۲ آذر.
 حدود ۱٫۱ میلیون نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
-هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
+در دره‌ها و بستر رودخانه‌ها چادر نزنید و خودرو پارک نکنید. آبراه‌های اطراف خانه را باز کنید و کودکان را از جوی‌ها و کانال‌ها دور نگه دارید.</description>
     </item>
     <item>
-      <title>Moderate — Khorramabad (Lorestan)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-khorramabad</link>
-      <guid isPermaLink="false">IFW-rain-khorramabad-1-2026-12-03</guid>
-      <pubDate>Wed, 02 Dec 2026 15:45:35 +0000</pubDate>
-      <description>Moderate flash-flood warning: 76% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
-About 342,000 people live within 10 km of the city centre.
+      <title>Moderate — Kerman (Kerman)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-kerman</link>
+      <guid isPermaLink="false">IFW-rain-kerman-1-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>Moderate flash-flood warning: 63% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.
+About 549,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۷۶٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
-حدود ۳۴۲ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
-هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
-    </item>
-    <item>
-      <title>Moderate — Pol-e Dokhtar (Lorestan)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-poledokhtar</link>
-      <guid isPermaLink="false">IFW-rain-poledokhtar-1-2026-12-02</guid>
-      <pubDate>Wed, 02 Dec 2026 15:45:35 +0000</pubDate>
-      <description>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Wed 2 Dec.
-About 42,000 people live within 10 km of the city centre.
-Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
-Emergency: 112 (Red Crescent rescue), 115 (ambulance).
-
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۱٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۱ آذر.
-حدود ۴۲ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۶۳٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۱۲ آذر.
+حدود ۵۴۹ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
     <item>
       <title>Moderate — Isfahan (Isfahan)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-isfahan</link>
       <guid isPermaLink="false">IFW-rain-isfahan-1-2026-12-03</guid>
-      <pubDate>Wed, 02 Dec 2026 15:45:35 +0000</pubDate>
-      <description>Moderate flash-flood warning: 52% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>Moderate flash-flood warning: 53% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
 About 1.5 million people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۲٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۳٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
 حدود ۱٫۵ میلیون نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
+    </item>
+    <item>
+      <title>Moderate — Khorramabad (Lorestan)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-khorramabad</link>
+      <guid isPermaLink="false">IFW-rain-khorramabad-1-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>Moderate flash-flood warning: 82% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
+About 342,000 people live within 10 km of the city centre.
+Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
+Emergency: 112 (Red Crescent rescue), 115 (ambulance).
+
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۸۲٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
+حدود ۳۴۲ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
+    </item>
+    <item>
+      <title>Moderate — Pol-e Dokhtar (Lorestan)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-poledokhtar</link>
+      <guid isPermaLink="false">IFW-rain-poledokhtar-1-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>Moderate flash-flood warning: 76% chance of passing 80% of the 2-year rainfall on Thu 3 Dec.
+About 42,000 people live within 10 km of the city centre.
+Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
+Emergency: 112 (Red Crescent rescue), 115 (ambulance).
+
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۷۶٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ آذر.
+حدود ۴۲ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
     <item>
       <title>Moderate — Langarud (Gilan)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-langarud</link>
       <guid isPermaLink="false">IFW-rain-langarud-1-2026-12-03</guid>
-      <pubDate>Wed, 02 Dec 2026 15:45:35 +0000</pubDate>
-      <description>Moderate flash-flood warning: 53% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.
+      <pubDate>Thu, 03 Dec 2026 17:32:04 +0000</pubDate>
+      <description>Moderate flash-flood warning: 62% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Thu 3 Dec.
 About 126,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۳٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۱۲ آذر.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۶۲٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۱۲ آذر.
 حدود ۱۲۶ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
