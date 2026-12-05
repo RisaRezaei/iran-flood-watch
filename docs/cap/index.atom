@@ -2,23 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-04T18:02:36Z</updated>
+  <updated>2026-12-05T00:48:00Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
   <rights>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</rights>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261204T091541Z.xml</id>
-    <title>Moderate flash-flood warning: 61% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 4 Dec.</title>
-    <updated>2026-12-04T09:15:41Z</updated>
-    <summary>Update · Khorramabad (Lorestan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261204T091541Z.xml"/>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261205T004800Z.xml</id>
+    <title>Cancelled: Khorramabad</title>
+    <updated>2026-12-05T00:48:00Z</updated>
+    <summary>Cancel · Khorramabad (Lorestan)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-khorramabad-20261205T004800Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261204T091541Z.xml</id>
-    <title>Moderate flash-flood warning: 58% chance of passing 80% of the 2-year rainfall on Fri 4 Dec.</title>
-    <updated>2026-12-04T09:15:41Z</updated>
-    <summary>Update · Ahvaz (Khuzestan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261204T091541Z.xml"/>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261205T004800Z.xml</id>
+    <title>Cancelled: Ahvaz</title>
+    <updated>2026-12-05T00:48:00Z</updated>
+    <summary>Cancel · Ahvaz (Khuzestan)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-ahvaz-20261205T004800Z.xml"/>
   </entry>
 </feed>

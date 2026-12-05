@@ -1,8 +1,7 @@
-Iran Flood Watch — updated 4 Dec 2026, 21:32 (Tehran time)
+Iran Flood Watch — updated 5 Dec 2026, 04:18 (Tehran time)
 River model: GloFAS v4, run 2026-12-04 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-12-04 06 UTC; ECMWF AIFS ENS 2026-12-04 06 UTC; Google WeatherNext 2 2026-12-04 00 UTC; NOAA GEFS 2026-12-04 12 UTC; DWD ICON-EPS 2026-12-04 12 UTC; ECCC GEPS 2026-12-04 00 UTC; Met Office MOGREPS-G 2026-12-04 06 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-04 12 UTC; ECMWF AIFS ENS 2026-12-04 12 UTC; Google WeatherNext 2 2026-12-04 12 UTC; NOAA GEFS 2026-12-04 12 UTC; DWD ICON-EPS 2026-12-04 12 UTC; ECCC GEPS 2026-12-04 12 UTC; Met Office MOGREPS-G 2026-12-04 06 UTC
 Rivers: 0 severe, 0 high, 0 moderate, 29 normal
-Rainfall: 0 severe, 0 high, 2 moderate, 25 normal
-- [MODERATE] Rain: Ahvaz (Khuzestan) — from 2026-12-04, strongest on 2026-12-04 (3-day rain); wettest day median 0 mm on 2026-12-04; P(Moderate) 58%, P(>5y) 11%, P(>20y) 1%; 5 of 7 models agree; about 1.1 million people within 10 km
-- [MODERATE] Rain: Khorramabad (Lorestan) — from 2026-12-04, strongest on 2026-12-04 (3-day rain on wet ground or snowmelt); wettest day median 4.4 mm on 2026-12-04; P(Moderate) 61%, P(>5y) 3%, P(>20y) 0%; 4 of 7 models agree; raised by wet ground or snowmelt; about 342,000 people within 10 km
+Rainfall: 0 severe, 0 high, 0 moderate, 27 normal
+No site at or above the selected level.
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
