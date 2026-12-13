@@ -7,7 +7,21 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 12 Dec 2026 15:08:11 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 05:58:39 +0000</lastBuildDate>
     <ttl>10</ttl>
+    <item>
+      <title>Moderate — Langarud (Gilan)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-langarud</link>
+      <guid isPermaLink="false">IFW-rain-langarud-1-2026-12-19</guid>
+      <pubDate>Sun, 13 Dec 2026 05:58:39 +0000</pubDate>
+      <description>Moderate flash-flood warning: 58% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.
+About 126,000 people live within 10 km of the city centre.
+Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
+Emergency: 112 (Red Crescent rescue), 115 (ambulance).
+
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۸٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۲۸ آذر.
+حدود ۱۲۶ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
+    </item>
   </channel>
 </rss>
