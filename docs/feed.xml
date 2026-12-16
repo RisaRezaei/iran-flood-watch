@@ -7,13 +7,13 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 14:07:20 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 22:13:42 +0000</lastBuildDate>
     <ttl>10</ttl>
     <item>
       <title>Severe — Tajan at Sari (Mazandaran)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#river-tajan-sari</link>
       <guid isPermaLink="false">IFW-river-tajan-sari-3-2026-12-19</guid>
-      <pubDate>Wed, 16 Dec 2026 14:07:20 +0000</pubDate>
+      <pubDate>Wed, 16 Dec 2026 22:13:42 +0000</pubDate>
       <description>Severe river-flood warning: 100% chance of passing the 20-year flood flow on Sat 19 Dec (alert conditions from Fri 18 Dec).
 About 262,000 people live within 5 km of this reach.
 Serious flooding is possible. Follow evacuation orders at once and move to higher ground. Never walk or drive into floodwater.
@@ -27,7 +27,7 @@ Emergency: 112 (Red Crescent rescue), 115 (ambulance).
       <title>High — Babolrud at Babol (Mazandaran)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#river-babolrud-babol</link>
       <guid isPermaLink="false">IFW-river-babolrud-babol-2-2026-12-19</guid>
-      <pubDate>Wed, 16 Dec 2026 14:07:20 +0000</pubDate>
+      <pubDate>Wed, 16 Dec 2026 22:13:42 +0000</pubDate>
       <description>High river-flood warning: 63% chance of passing the 5-year flood flow on Sat 19 Dec.
 About 220,000 people live within 5 km of this reach.
 Move vehicles, livestock and valuables away from the river and low ground. Be ready to leave if officials advise it.
@@ -41,7 +41,7 @@ Emergency: 112 (Red Crescent rescue), 115 (ambulance).
       <title>High — Langarud (Gilan)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-langarud</link>
       <guid isPermaLink="false">IFW-rain-langarud-2-2026-12-18</guid>
-      <pubDate>Wed, 16 Dec 2026 14:07:20 +0000</pubDate>
+      <pubDate>Wed, 16 Dec 2026 22:13:42 +0000</pubDate>
       <description>High flash-flood warning: 34% chance of passing the 5-year level for rain on wet ground or snowmelt on Fri 18 Dec.
 About 126,000 people live within 10 km of the city centre.
 Do not camp or park in valleys or riverbeds. Clear drains near your home and keep children away from channels.
@@ -55,28 +55,14 @@ Emergency: 112 (Red Crescent rescue), 115 (ambulance).
       <title>Moderate — Sari (Mazandaran)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-sari</link>
       <guid isPermaLink="false">IFW-rain-sari-1-2026-12-19</guid>
-      <pubDate>Wed, 16 Dec 2026 14:07:20 +0000</pubDate>
-      <description>Moderate flash-flood warning: 59% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.
+      <pubDate>Wed, 16 Dec 2026 22:13:42 +0000</pubDate>
+      <description>Moderate flash-flood warning: 61% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.
 About 323,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۹٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۲۸ آذر.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۶۱٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۲۸ آذر.
 حدود ۳۲۳ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
-هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
-    </item>
-    <item>
-      <title>Moderate — Rasht (Gilan)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-rasht</link>
-      <guid isPermaLink="false">IFW-rain-rasht-1-2026-12-19</guid>
-      <pubDate>Wed, 16 Dec 2026 14:07:20 +0000</pubDate>
-      <description>Moderate flash-flood warning: 50% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.
-About 623,000 people live within 10 km of the city centre.
-Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
-Emergency: 112 (Red Crescent rescue), 115 (ambulance).
-
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۰٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۲۸ آذر.
-حدود ۶۲۳ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
   </channel>

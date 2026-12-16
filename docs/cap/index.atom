@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-16T14:07:20Z</updated>
+  <updated>2026-12-16T22:13:42Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -22,11 +22,11 @@
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-babolrud-babol-20261216T140720Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-rasht-20261216T140720Z.xml</id>
-    <title>Moderate flash-flood warning: 50% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.</title>
-    <updated>2026-12-16T14:07:20Z</updated>
-    <summary>Alert · Rasht (Gilan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-rasht-20261216T140720Z.xml"/>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-rasht-20261216T221342Z.xml</id>
+    <title>Cancelled: Rasht</title>
+    <updated>2026-12-16T22:13:42Z</updated>
+    <summary>Cancel · Rasht (Gilan)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-rasht-20261216T221342Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261216T140720Z.xml</id>
@@ -37,7 +37,7 @@
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261214T093207Z.xml</id>
-    <title>Moderate flash-flood warning: 59% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.</title>
+    <title>Moderate flash-flood warning: 61% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 19 Dec.</title>
     <updated>2026-12-14T09:32:07Z</updated>
     <summary>Update · Sari (Mazandaran)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261214T093207Z.xml"/>
