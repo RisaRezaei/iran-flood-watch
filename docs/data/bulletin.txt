@@ -1,10 +1,10 @@
-Iran Flood Watch — updated 17 Dec 2026, 12:16 (Tehran time)
-River model: GloFAS v4, run 2026-12-16 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-12-16 18 UTC; ECMWF AIFS ENS 2026-12-17 00 UTC; Google WeatherNext 2 2026-12-16 12 UTC; NOAA GEFS 2026-12-16 18 UTC; DWD ICON-EPS 2026-12-17 00 UTC; ECCC GEPS 2026-12-17 00 UTC; Met Office MOGREPS-G 2026-12-16 12 UTC
-Rivers: 1 severe, 1 high, 0 moderate, 27 normal
+Iran Flood Watch — updated 17 Dec 2026, 18:54 (Tehran time)
+River model: GloFAS v4, run 2026-12-17 00 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-17 06 UTC; ECMWF AIFS ENS 2026-12-17 06 UTC; Google WeatherNext 2 2026-12-17 00 UTC; NOAA GEFS 2026-12-17 06 UTC; DWD ICON-EPS 2026-12-17 00 UTC; ECCC GEPS 2026-12-17 00 UTC; Met Office MOGREPS-G 2026-12-17 06 UTC
+Rivers: 2 severe, 0 high, 0 moderate, 27 normal
 Rainfall: 0 severe, 1 high, 1 moderate, 25 normal
-- [SEVERE] River: Tajan at Sari (Mazandaran) — from 2026-12-18, strongest on 2026-12-19; peak median 3.66× the 2-year flood on 2026-12-19; P(Moderate) 100%, P(>5y) 100%, P(>20y) 100%; about 262,000 people within 5 km
-- [HIGH] River: Babolrud at Babol (Mazandaran) — from 2026-12-19, strongest on 2026-12-19; peak median 1.49× the 2-year flood on 2026-12-19; P(Moderate) 86%, P(>5y) 63%, P(>20y) 24%; about 220,000 people within 5 km
-- [HIGH] Rain: Langarud (Gilan) — from 2026-12-18, strongest on 2026-12-18 (1-day rain on wet ground or snowmelt); wettest day median 45.2 mm on 2026-12-18; P(Moderate) 91%, P(>5y) 36%, P(>20y) 17%; 7 of 7 models agree; raised by wet ground or snowmelt; about 126,000 people within 10 km
-- [MODERATE] Rain: Sari (Mazandaran) — from 2026-12-18, strongest on 2026-12-18 (1-day rain on wet ground or snowmelt); wettest day median 32.1 mm on 2026-12-18; P(Moderate) 64%, P(>5y) 19%, P(>20y) 3%; 3 of 7 models agree; raised by wet ground or snowmelt; about 323,000 people within 10 km
+- [SEVERE] River: Tajan at Sari (Mazandaran) — from 2026-12-18, strongest on 2026-12-19; peak median 3.91× the 2-year flood on 2026-12-19; P(Moderate) 100%, P(>5y) 100%, P(>20y) 100%; about 262,000 people within 5 km
+- [SEVERE] River: Babolrud at Babol (Mazandaran) — from 2026-12-18, strongest on 2026-12-19; peak median 1.9× the 2-year flood on 2026-12-19; P(Moderate) 100%, P(>5y) 88%, P(>20y) 57%; about 220,000 people within 5 km
+- [HIGH] Rain: Langarud (Gilan) — from 2026-12-18, strongest on 2026-12-18 (1-day rain on wet ground or snowmelt); wettest day median 48.5 mm on 2026-12-18; P(Moderate) 95%, P(>5y) 43%, P(>20y) 16%; 7 of 7 models agree; raised by wet ground or snowmelt; about 126,000 people within 10 km
+- [MODERATE] Rain: Sari (Mazandaran) — from 2026-12-18, strongest on 2026-12-18 (1-day rain on wet ground or snowmelt); wettest day median 33.9 mm on 2026-12-18; P(Moderate) 68%, P(>5y) 15%, P(>20y) 1%; 5 of 7 models agree; raised by wet ground or snowmelt; about 323,000 people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
