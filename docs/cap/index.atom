@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-18T15:25:22Z</updated>
+  <updated>2026-12-18T19:58:47Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -23,21 +23,21 @@
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261218T152522Z.xml</id>
-    <title>High flash-flood warning: 30% chance of passing the 5-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
+    <title>High flash-flood warning: 31% chance of passing the 5-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
     <updated>2026-12-18T15:25:22Z</updated>
     <summary>Update · Langarud (Gilan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-langarud-20261218T152522Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261217T152453Z.xml</id>
-    <title>Moderate flash-flood warning: 64% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
-    <updated>2026-12-17T15:24:53Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261218T195847Z.xml</id>
+    <title>Moderate flash-flood warning: 65% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
+    <updated>2026-12-18T19:58:47Z</updated>
     <summary>Update · Sari (Mazandaran)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261217T152453Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-sari-20261218T195847Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-gorgan-20261218T085139Z.xml</id>
-    <title>Moderate flash-flood warning: 60% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
+    <title>Moderate flash-flood warning: 61% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 18 Dec.</title>
     <updated>2026-12-18T08:51:39Z</updated>
     <summary>Alert · Gorgan (Golestan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-gorgan-20261218T085139Z.xml"/>
