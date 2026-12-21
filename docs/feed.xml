@@ -7,34 +7,20 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 08:40:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:14:46 +0000</lastBuildDate>
     <ttl>10</ttl>
     <item>
-      <title>Severe — Tajan at Sari (Mazandaran)</title>
+      <title>Moderate — Tajan at Sari (Mazandaran)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#river-tajan-sari</link>
-      <guid isPermaLink="false">IFW-river-tajan-sari-3-2026-12-20</guid>
-      <pubDate>Mon, 21 Dec 2026 08:40:00 +0000</pubDate>
-      <description>Severe river-flood warning: 100% chance of passing the 20-year flood flow on Sun 20 Dec.
+      <guid isPermaLink="false">IFW-river-tajan-sari-1-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 18:14:46 +0000</pubDate>
+      <description>Moderate river-flood warning: 100% chance of passing the 2-year flood flow on Mon 21 Dec.
 About 262,000 people live within 5 km of this reach.
-Serious flooding is possible. Follow evacuation orders at once and move to higher ground. Never walk or drive into floodwater.
-Emergency: 112 (Red Crescent rescue), 115 (ambulance).
-
-هشدار سیل رودخانه‌ای — سطح شدید: احتمال ۱۰۰٪ عبور از دبی سیل ۲۰ ساله در ۲۹ آذر.
-حدود ۲۶۲ هزار نفر در شعاع ۵ کیلومتری این بازه از رودخانه زندگی می‌کنند.
-احتمال سیل شدید وجود دارد. دستور تخلیه را فوراً اجرا کنید و به نقاط بلندتر بروید. هرگز پیاده یا با خودرو وارد آب سیلاب نشوید.</description>
-    </item>
-    <item>
-      <title>Moderate — Babolrud at Babol (Mazandaran)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#river-babolrud-babol</link>
-      <guid isPermaLink="false">IFW-river-babolrud-babol-1-2026-12-20</guid>
-      <pubDate>Mon, 21 Dec 2026 08:40:00 +0000</pubDate>
-      <description>Moderate river-flood warning: 100% chance of passing the 2-year flood flow on Sun 20 Dec.
-About 220,000 people live within 5 km of this reach.
 Keep away from riverbanks, and do not cross flooded roads, fords or low bridges. Check official updates.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیل رودخانه‌ای — سطح متوسط: احتمال ۱۰۰٪ عبور از دبی سیل ۲ ساله در ۲۹ آذر.
-حدود ۲۲۰ هزار نفر در شعاع ۵ کیلومتری این بازه از رودخانه زندگی می‌کنند.
+هشدار سیل رودخانه‌ای — سطح متوسط: احتمال ۱۰۰٪ عبور از دبی سیل ۲ ساله در ۳۰ آذر.
+حدود ۲۶۲ هزار نفر در شعاع ۵ کیلومتری این بازه از رودخانه زندگی می‌کنند.
 از کناره رودخانه دور بمانید و از جاده‌ها، گدارها و پل‌های کوتاهِ زیر آب عبور نکنید. اطلاعیه‌های رسمی را دنبال کنید.</description>
     </item>
   </channel>
