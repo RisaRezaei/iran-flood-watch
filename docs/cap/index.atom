@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-21T18:14:46Z</updated>
+  <updated>2026-12-22T00:40:49Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -13,12 +13,5 @@
     <updated>2026-12-21T18:14:46Z</updated>
     <summary>Update · Tajan at Sari (Mazandaran)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-tajan-sari-20261221T181446Z.xml"/>
-  </entry>
-  <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-babolrud-babol-20261221T181446Z.xml</id>
-    <title>Cancelled: Babolrud at Babol</title>
-    <updated>2026-12-21T18:14:46Z</updated>
-    <summary>Cancel · Babolrud at Babol (Mazandaran)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-babolrud-babol-20261221T181446Z.xml"/>
   </entry>
 </feed>
