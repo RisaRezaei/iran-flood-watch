@@ -1,7 +1,8 @@
-Iran Flood Watch — updated 22 Dec 2026, 04:10 (Tehran time)
+Iran Flood Watch — updated 22 Dec 2026, 10:35 (Tehran time)
 River model: GloFAS v4, run 2026-12-21 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-12-21 12 UTC; ECMWF AIFS ENS 2026-12-21 12 UTC; Google WeatherNext 2 2026-12-21 12 UTC; NOAA GEFS 2026-12-21 12 UTC; DWD ICON-EPS 2026-12-21 12 UTC; ECCC GEPS 2026-12-21 12 UTC; Met Office MOGREPS-G 2026-12-21 06 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-21 18 UTC; ECMWF AIFS ENS 2026-12-21 18 UTC; Google WeatherNext 2 2026-12-21 12 UTC; NOAA GEFS 2026-12-21 12 UTC; DWD ICON-EPS 2026-12-21 12 UTC; ECCC GEPS 2026-12-22 00 UTC; Met Office MOGREPS-G 2026-12-21 18 UTC
 Rivers: 0 severe, 0 high, 1 moderate, 28 normal
-Rainfall: 0 severe, 0 high, 0 moderate, 27 normal
+Rainfall: 0 severe, 0 high, 1 moderate, 26 normal
 - [MODERATE] River: Tajan at Sari (Mazandaran) — from 2026-12-21, strongest on 2026-12-21; peak median 1.26× the 2-year flood on 2026-12-21; P(Moderate) 100%, P(>5y) 8%, P(>20y) 4%; about 262,000 people within 5 km
+- [MODERATE] Rain: Isfahan (Isfahan) — from 2026-12-27, strongest on 2026-12-27 (1-day rain on wet ground or snowmelt); wettest day median 0 mm on 2026-12-22; P(Moderate) 100%, P(>5y) 1%, P(>20y) 0%; 7 of 7 models agree; raised by wet ground or snowmelt; about 1.5 million people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
