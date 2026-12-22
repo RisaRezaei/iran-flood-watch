@@ -2,23 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-22T14:54:24Z</updated>
+  <updated>2026-12-22T20:44:38Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
   <rights>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</rights>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-tajan-sari-20261222T145424Z.xml</id>
-    <title>Cancelled: Tajan at Sari</title>
-    <updated>2026-12-22T14:54:24Z</updated>
-    <summary>Cancel · Tajan at Sari (Mazandaran)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-tajan-sari-20261222T145424Z.xml"/>
-  </entry>
-  <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261222T145424Z.xml</id>
-    <title>Cancelled: Isfahan</title>
-    <updated>2026-12-22T14:54:24Z</updated>
-    <summary>Cancel · Isfahan (Isfahan)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261222T145424Z.xml"/>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261222T204438Z.xml</id>
+    <title>Moderate flash-flood warning: 100% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sun 27 Dec.</title>
+    <updated>2026-12-22T20:44:38Z</updated>
+    <summary>Alert · Isfahan (Isfahan)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-isfahan-20261222T204438Z.xml"/>
   </entry>
 </feed>
