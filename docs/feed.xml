@@ -7,21 +7,7 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 20:44:38 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:47:34 +0000</lastBuildDate>
     <ttl>10</ttl>
-    <item>
-      <title>Moderate — Isfahan (Isfahan)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-isfahan</link>
-      <guid isPermaLink="false">IFW-rain-isfahan-1-2026-12-27</guid>
-      <pubDate>Tue, 22 Dec 2026 20:44:38 +0000</pubDate>
-      <description>Moderate flash-flood warning: 100% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sun 27 Dec.
-About 1.5 million people live within 10 km of the city centre.
-Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
-Emergency: 112 (Red Crescent rescue), 115 (ambulance).
-
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۱۰۰٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۶ دی.
-حدود ۱٫۵ میلیون نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
-هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
-    </item>
   </channel>
 </rss>
