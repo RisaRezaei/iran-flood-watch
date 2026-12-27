@@ -1,6 +1,6 @@
-Iran Flood Watch — updated 27 Dec 2026, 19:46 (Tehran time)
+Iran Flood Watch — updated 28 Dec 2026, 00:12 (Tehran time)
 River model: GloFAS v4, run 2026-12-27 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-12-27 06 UTC; ECMWF AIFS ENS 2026-12-27 06 UTC; Google WeatherNext 2 2026-12-27 00 UTC; NOAA GEFS 2026-12-27 06 UTC; DWD ICON-EPS 2026-12-27 12 UTC; ECCC GEPS 2026-12-27 00 UTC; Met Office MOGREPS-G 2026-12-27 06 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-27 06 UTC; ECMWF AIFS ENS 2026-12-27 12 UTC; Google WeatherNext 2 2026-12-27 00 UTC; NOAA GEFS 2026-12-27 06 UTC; DWD ICON-EPS 2026-12-27 12 UTC; ECCC GEPS 2026-12-27 12 UTC; Met Office MOGREPS-G 2026-12-27 06 UTC
 Rivers: 2 severe, 0 high, 0 moderate, 27 normal
 Rainfall: 0 severe, 0 high, 0 moderate, 27 normal
 - [SEVERE] River: Tajan at Sari (Mazandaran) — from 2027-01-01, strongest on 2027-01-01; peak median 2.72× the 2-year flood on 2027-01-02; P(Moderate) 94%, P(>5y) 80%, P(>20y) 65%; about 262,000 people within 5 km
