@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2026-12-30T17:54:38Z</updated>
+  <updated>2026-12-30T23:26:59Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -15,10 +15,10 @@
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-river-tajan-sari-20261230T175438Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261230T102827Z.xml</id>
-    <title>Moderate flash-flood warning: 61% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 1 Jan.</title>
-    <updated>2026-12-30T10:28:27Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261230T232659Z.xml</id>
+    <title>Moderate flash-flood warning: 74% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Fri 1 Jan.</title>
+    <updated>2026-12-30T23:26:59Z</updated>
     <summary>Update · Kerman (Kerman)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261230T102827Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261230T232659Z.xml"/>
   </entry>
 </feed>
