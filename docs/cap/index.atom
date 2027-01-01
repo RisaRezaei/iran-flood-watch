@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2027-01-01T00:15:17Z</updated>
+  <updated>2027-01-01T07:00:24Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -16,14 +16,14 @@
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bandarabbas-20270101T001517Z.xml</id>
-    <title>Moderate flash-flood warning: 54% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sun 10 Jan.</title>
+    <title>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sun 10 Jan.</title>
     <updated>2027-01-01T00:15:17Z</updated>
     <summary>Alert · Bandar Abbas (Hormozgan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bandarabbas-20270101T001517Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261231T190355Z.xml</id>
-    <title>High flash-flood warning: 41% chance of passing the 5-year level for rain on wet ground or snowmelt on Fri 1 Jan.</title>
+    <title>High flash-flood warning: 44% chance of passing the 5-year level for rain on wet ground or snowmelt on Fri 1 Jan.</title>
     <updated>2026-12-31T19:03:55Z</updated>
     <summary>Update · Kerman (Kerman)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20261231T190355Z.xml"/>

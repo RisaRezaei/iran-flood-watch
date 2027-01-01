@@ -1,9 +1,9 @@
-Iran Flood Watch — updated 1 Jan 2027, 03:45 (Tehran time)
+Iran Flood Watch — updated 1 Jan 2027, 10:30 (Tehran time)
 River model: GloFAS v4, run 2026-12-31 00 UTC
-Rain models (7): ECMWF IFS ENS 2026-12-31 12 UTC; ECMWF AIFS ENS 2026-12-31 12 UTC; Google WeatherNext 2 2026-12-31 12 UTC; NOAA GEFS 2026-12-31 12 UTC; DWD ICON-EPS 2026-12-31 12 UTC; ECCC GEPS 2026-12-31 12 UTC; Met Office MOGREPS-G 2026-12-31 12 UTC
+Rain models (7): ECMWF IFS ENS 2026-12-31 18 UTC; ECMWF AIFS ENS 2026-12-31 18 UTC; Google WeatherNext 2 2026-12-31 12 UTC; NOAA GEFS 2027-01-01 00 UTC; DWD ICON-EPS 2027-01-01 00 UTC; ECCC GEPS 2027-01-01 00 UTC; Met Office MOGREPS-G 2026-12-31 12 UTC
 Rivers: 0 severe, 1 high, 0 moderate, 28 normal
 Rainfall: 0 severe, 1 high, 1 moderate, 25 normal
 - [HIGH] River: Tajan at Sari (Mazandaran) — from 2027-01-02, strongest on 2027-01-02; peak median 1.47× the 2-year flood on 2027-01-02; P(Moderate) 96%, P(>5y) 51%, P(>20y) 12%; about 262,000 people within 5 km
-- [HIGH] Rain: Kerman (Kerman) — from 2027-01-01, strongest on 2027-01-01 (1-day rain on wet ground or snowmelt); wettest day median 14.4 mm on 2027-01-01; P(Moderate) 95%, P(>5y) 41%, P(>20y) 11%; 7 of 7 models agree; raised by wet ground or snowmelt; about 549,000 people within 10 km
-- [MODERATE] Rain: Bandar Abbas (Hormozgan) — from 2027-01-10, strongest on 2027-01-10 (3-day rain on wet ground or snowmelt); wettest day median 16.9 mm on 2027-01-01; P(Moderate) 54%, P(>5y) 21%, P(>20y) 10%; 2 of 4 models agree; raised by wet ground or snowmelt; about 390,000 people within 10 km
+- [HIGH] Rain: Kerman (Kerman) — from 2027-01-01, strongest on 2027-01-01 (1-day rain on wet ground or snowmelt); wettest day median 14.7 mm on 2027-01-01; P(Moderate) 98%, P(>5y) 44%, P(>20y) 12%; 7 of 7 models agree; raised by wet ground or snowmelt; about 549,000 people within 10 km
+- [MODERATE] Rain: Bandar Abbas (Hormozgan) — from 2027-01-10, strongest on 2027-01-10 (3-day rain on wet ground or snowmelt); wettest day median 15.4 mm on 2027-01-01; P(Moderate) 51%, P(>5y) 21%, P(>20y) 11%; 2 of 5 models agree; raised by wet ground or snowmelt; about 390,000 people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
