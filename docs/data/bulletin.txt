@@ -1,12 +1,11 @@
-Iran Flood Watch — updated 2 Jan 2027, 05:46 (Tehran time)
+Iran Flood Watch — updated 2 Jan 2027, 12:43 (Tehran time)
 River model: GloFAS v4, run 2027-01-01 00 UTC
-Rain models (7): ECMWF IFS ENS 2027-01-01 12 UTC; ECMWF AIFS ENS 2027-01-01 18 UTC; Google WeatherNext 2 2027-01-01 12 UTC; NOAA GEFS 2027-01-01 12 UTC; DWD ICON-EPS 2027-01-01 12 UTC; ECCC GEPS 2027-01-01 12 UTC; Met Office MOGREPS-G 2027-01-01 06 UTC
+Rain models (7): ECMWF IFS ENS 2027-01-01 18 UTC; ECMWF AIFS ENS 2027-01-02 00 UTC; Google WeatherNext 2 2027-01-01 12 UTC; NOAA GEFS 2027-01-02 00 UTC; DWD ICON-EPS 2027-01-02 00 UTC; ECCC GEPS 2027-01-02 00 UTC; Met Office MOGREPS-G 2027-01-01 18 UTC
 Rivers: 0 severe, 1 high, 0 moderate, 28 normal
-Rainfall: 0 severe, 1 high, 4 moderate, 22 normal
+Rainfall: 0 severe, 1 high, 3 moderate, 23 normal
+- [HIGH] Rain: Bandar Abbas (Hormozgan) — from 2027-01-09, strongest on 2027-01-09 (1-day rain on wet ground or snowmelt); wettest day median 31.5 mm on 2027-01-09; P(Moderate) 70%, P(>5y) 42%, P(>20y) 23%; 5 of 6 models agree; raised by wet ground or snowmelt; about 390,000 people within 10 km
 - [HIGH] River: Tajan at Sari (Mazandaran) — from 2027-01-02, strongest on 2027-01-10; peak median 1.22× the 2-year flood on 2027-01-02; P(Moderate) 90%, P(>5y) 33%, P(>20y) 22%; about 262,000 people within 5 km
-- [HIGH] Rain: Bandar Abbas (Hormozgan) — from 2027-01-09, strongest on 2027-01-09 (1-day rain on wet ground or snowmelt); wettest day median 29.7 mm on 2027-01-09; P(Moderate) 70%, P(>5y) 41%, P(>20y) 23%; 5 of 6 models agree; raised by wet ground or snowmelt; about 390,000 people within 10 km
-- [MODERATE] Rain: Kerman (Kerman) — from 2027-01-02, strongest on 2027-01-02 (3-day rain); wettest day median 6.5 mm on 2027-01-02; P(Moderate) 96%, P(>5y) 24%, P(>20y) 11%; 7 of 7 models agree; about 549,000 people within 10 km
-- [MODERATE] Rain: Estahban (Fars) — from 2027-01-10, strongest on 2027-01-10 (3-day rain); wettest day median 14.3 mm on 2027-01-09; P(Moderate) 51%, P(>5y) 18%, P(>20y) 10%; 4 of 6 models agree; about 34,000 people within 10 km
-- [MODERATE] Rain: Jiroft (Kerman) — from 2027-01-10, strongest on 2027-01-10 (3-day rain); wettest day median 28.8 mm on 2027-01-09; P(Moderate) 56%, P(>5y) 15%, P(>20y) 4%; 4 of 6 models agree; about 299,000 people within 10 km
-- [MODERATE] Rain: Iranshahr (Sistan & Baluchestan) — from 2027-01-11, strongest on 2027-01-11 (3-day rain on wet ground or snowmelt); wettest day median 6 mm on 2027-01-02; P(Moderate) 52%, P(>5y) 13%, P(>20y) 4%; 2 of 4 models agree; raised by wet ground or snowmelt; about 113,000 people within 10 km
+- [MODERATE] Rain: Kerman (Kerman) — from 2027-01-02, strongest on 2027-01-02 (3-day rain); wettest day median 6.1 mm on 2027-01-02; P(Moderate) 96%, P(>5y) 25%, P(>20y) 14%; 7 of 7 models agree; about 549,000 people within 10 km
+- [MODERATE] Rain: Estahban (Fars) — from 2027-01-10, strongest on 2027-01-10 (3-day rain); wettest day median 17.7 mm on 2027-01-09; P(Moderate) 53%, P(>5y) 20%, P(>20y) 9%; 3 of 6 models agree; about 34,000 people within 10 km
+- [MODERATE] Rain: Jiroft (Kerman) — from 2027-01-09, strongest on 2027-01-09 (1-day rain); wettest day median 29.6 mm on 2027-01-09; P(Moderate) 52%, P(>5y) 20%, P(>20y) 9%; 3 of 6 models agree; about 299,000 people within 10 km
 Not an official warning. Follow the Iran Meteorological Organization and local authorities.
