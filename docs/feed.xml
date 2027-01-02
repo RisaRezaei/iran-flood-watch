@@ -7,13 +7,13 @@
     <description>Unofficial river-flood and flash-flood alerts for Iran from ensemble forecasts. English and Persian.</description>
     <language>en</language>
     <copyright>© 2026 Parisa Abbasalizadehrezaei. All rights reserved.</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 21:50:30 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:16:33 +0000</lastBuildDate>
     <ttl>10</ttl>
     <item>
       <title>High — Tajan at Sari (Mazandaran)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#river-tajan-sari</link>
       <guid isPermaLink="false">IFW-river-tajan-sari-2-2027-01-10</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
       <description>High river-flood warning: 33% chance of passing the 5-year flood flow on Sun 10 Jan (alert conditions from Sat 2 Jan).
 About 262,000 people live within 5 km of this reach.
 Move vehicles, livestock and valuables away from the river and low ground. Be ready to leave if officials advise it.
@@ -24,73 +24,73 @@ Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 خودرو، دام و وسایل باارزش را از کنار رودخانه و زمین‌های پست دور کنید. اگر مسئولان توصیه کردند، آماده ترک محل باشید.</description>
     </item>
     <item>
-      <title>High — Kerman (Kerman)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-kerman</link>
-      <guid isPermaLink="false">IFW-rain-kerman-2-2027-01-02</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
-      <description>High flash-flood warning: 36% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 2 Jan.
-About 549,000 people live within 10 km of the city centre.
-Do not camp or park in valleys or riverbeds. Clear drains near your home and keep children away from channels.
-Emergency: 112 (Red Crescent rescue), 115 (ambulance).
-
-هشدار سیلاب ناگهانی — سطح زیاد: احتمال ۳۶٪ عبور از سطح ۵ ساله باران روی خاک مرطوب یا ذوب برف در ۱۲ دی.
-حدود ۵۴۹ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
-در دره‌ها و بستر رودخانه‌ها چادر نزنید و خودرو پارک نکنید. آبراه‌های اطراف خانه را باز کنید و کودکان را از جوی‌ها و کانال‌ها دور نگه دارید.</description>
-    </item>
-    <item>
       <title>High — Bandar Abbas (Hormozgan)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-bandarabbas</link>
       <guid isPermaLink="false">IFW-rain-bandarabbas-2-2027-01-09</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
-      <description>High flash-flood warning: 37% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 9 Jan.
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
+      <description>High flash-flood warning: 41% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 9 Jan.
 About 390,000 people live within 10 km of the city centre.
 Do not camp or park in valleys or riverbeds. Clear drains near your home and keep children away from channels.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح زیاد: احتمال ۳۷٪ عبور از سطح ۵ ساله باران روی خاک مرطوب یا ذوب برف در ۱۹ دی.
+هشدار سیلاب ناگهانی — سطح زیاد: احتمال ۴۱٪ عبور از سطح ۵ ساله باران روی خاک مرطوب یا ذوب برف در ۱۹ دی.
 حدود ۳۹۰ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 در دره‌ها و بستر رودخانه‌ها چادر نزنید و خودرو پارک نکنید. آبراه‌های اطراف خانه را باز کنید و کودکان را از جوی‌ها و کانال‌ها دور نگه دارید.</description>
+    </item>
+    <item>
+      <title>Moderate — Kerman (Kerman)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-kerman</link>
+      <guid isPermaLink="false">IFW-rain-kerman-1-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
+      <description>Moderate flash-flood warning: 96% chance of passing 80% of the 2-year rainfall on Sat 2 Jan.
+About 549,000 people live within 10 km of the city centre.
+Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
+Emergency: 112 (Red Crescent rescue), 115 (ambulance).
+
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۹۶٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۲ دی.
+حدود ۵۴۹ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
     <item>
       <title>Moderate — Estahban (Fars)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-estahban</link>
       <guid isPermaLink="false">IFW-rain-estahban-1-2027-01-10</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
-      <description>Moderate flash-flood warning: 54% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
+      <description>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.
 About 34,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۴٪ عبور از ۸۰٪ بارش ۲ ساله در ۲۰ دی.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۱٪ عبور از ۸۰٪ بارش ۲ ساله در ۲۰ دی.
 حدود ۳۴ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
     <item>
       <title>Moderate — Jiroft (Kerman)</title>
       <link>https://risarezaei.github.io/iran-flood-watch/#rain-jiroft</link>
-      <guid isPermaLink="false">IFW-rain-jiroft-1-2027-01-09</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
-      <description>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Sat 9 Jan.
+      <guid isPermaLink="false">IFW-rain-jiroft-1-2027-01-10</guid>
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
+      <description>Moderate flash-flood warning: 56% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.
 About 299,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۱٪ عبور از ۸۰٪ بارش ۲ ساله در ۱۹ دی.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۶٪ عبور از ۸۰٪ بارش ۲ ساله در ۲۰ دی.
 حدود ۲۹۹ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
     <item>
-      <title>Moderate — Bushehr (Bushehr)</title>
-      <link>https://risarezaei.github.io/iran-flood-watch/#rain-bushehr</link>
-      <guid isPermaLink="false">IFW-rain-bushehr-1-2027-01-09</guid>
-      <pubDate>Fri, 01 Jan 2027 21:50:30 +0000</pubDate>
-      <description>Moderate flash-flood warning: 50% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 9 Jan.
-About 214,000 people live within 10 km of the city centre.
+      <title>Moderate — Iranshahr (Sistan &amp; Baluchestan)</title>
+      <link>https://risarezaei.github.io/iran-flood-watch/#rain-iranshahr</link>
+      <guid isPermaLink="false">IFW-rain-iranshahr-1-2027-01-11</guid>
+      <pubDate>Sat, 02 Jan 2027 02:16:33 +0000</pubDate>
+      <description>Moderate flash-flood warning: 52% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Mon 11 Jan.
+About 113,000 people live within 10 km of the city centre.
 Avoid riverbeds, dry valleys and underpasses during heavy rain: flash floods arrive with little warning.
 Emergency: 112 (Red Crescent rescue), 115 (ambulance).
 
-هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۰٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۱۹ دی.
-حدود ۲۱۴ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
+هشدار سیلاب ناگهانی — سطح متوسط: احتمال ۵۲٪ عبور از ۸۰٪ سطح ۲ ساله باران روی خاک مرطوب یا ذوب برف در ۲۱ دی.
+حدود ۱۱۳ هزار نفر در شعاع ۱۰ کیلومتری مرکز شهر زندگی می‌کنند.
 هنگام باران شدید از بستر رودخانه‌ها، مسیل‌ها و زیرگذرها دوری کنید؛ سیلاب ناگهانی تقریباً بدون هشدار می‌رسد.</description>
     </item>
   </channel>

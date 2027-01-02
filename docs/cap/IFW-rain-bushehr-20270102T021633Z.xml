@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>IFW-rain-bushehr-20270102T021633Z</identifier>
+  <sender>https://risarezaei.github.io/iran-flood-watch/</sender>
+  <sent>2027-01-02T02:16:33-00:00</sent>
+  <status>Actual</status>
+  <msgType>Cancel</msgType>
+  <scope>Public</scope>
+  <note>Unofficial automated forecast alert. Not issued by a national authority.</note>
+  <references>https://risarezaei.github.io/iran-flood-watch/,IFW-rain-bushehr-20270101T215030Z,2027-01-01T21:50:30-00:00</references>
+  <info>
+    <language>en-US</language>
+    <category>Met</category>
+    <event>Flash flood</event>
+    <responseType>AllClear</responseType>
+    <urgency>Past</urgency>
+    <severity>Minor</severity>
+    <certainty>Unlikely</certainty>
+    <effective>2027-01-02T02:16:33-00:00</effective>
+    <expires>2027-01-02T14:16:33-00:00</expires>
+    <senderName>Iran Flood Watch (unofficial)</senderName>
+    <headline>Flash flood warning cancelled: Bushehr</headline>
+    <description>The latest forecasts no longer reach the warning threshold.</description>
+    <web>https://risarezaei.github.io/iran-flood-watch/#rain-bushehr</web>
+    <area>
+      <areaDesc>Bushehr, Bushehr province, Iran</areaDesc>
+      <circle>28.97,50.84 15</circle>
+    </area>
+  </info>
+  <info>
+    <language>fa-IR</language>
+    <category>Met</category>
+    <event>سیلاب ناگهانی</event>
+    <responseType>AllClear</responseType>
+    <urgency>Past</urgency>
+    <severity>Minor</severity>
+    <certainty>Unlikely</certainty>
+    <effective>2027-01-02T02:16:33-00:00</effective>
+    <expires>2027-01-02T14:16:33-00:00</expires>
+    <senderName>پایش سیل ایران (غیررسمی)</senderName>
+    <headline>لغو هشدار سیلاب ناگهانی: بوشهر</headline>
+    <description>پیش‌بینی‌های تازه دیگر از آستانه هشدار عبور نمی‌کنند.</description>
+    <web>https://risarezaei.github.io/iran-flood-watch/#rain-bushehr</web>
+    <area>
+      <areaDesc>بوشهر</areaDesc>
+      <circle>28.97,50.84 15</circle>
+    </area>
+  </info>
+</alert>

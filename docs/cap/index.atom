@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://risarezaei.github.io/iran-flood-watch/cap/index.atom</id>
   <title>Iran Flood Watch — CAP alerts (unofficial)</title>
-  <updated>2027-01-01T21:50:30Z</updated>
+  <updated>2027-01-02T02:16:33Z</updated>
   <author><name>Iran Flood Watch</name><uri>https://risarezaei.github.io/</uri></author>
   <link rel="self" href="https://risarezaei.github.io/iran-flood-watch/cap/index.atom"/>
   <link rel="alternate" type="text/html" href="https://risarezaei.github.io/iran-flood-watch/"/>
@@ -16,37 +16,44 @@
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-estahban-20270101T215030Z.xml</id>
-    <title>Moderate flash-flood warning: 54% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.</title>
+    <title>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.</title>
     <updated>2027-01-01T21:50:30Z</updated>
     <summary>Alert · Estahban (Fars)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-estahban-20270101T215030Z.xml"/>
   </entry>
   <entry>
     <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bandarabbas-20270101T215030Z.xml</id>
-    <title>High flash-flood warning: 37% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 9 Jan.</title>
+    <title>High flash-flood warning: 41% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 9 Jan.</title>
     <updated>2027-01-01T21:50:30Z</updated>
     <summary>Update · Bandar Abbas (Hormozgan)</summary>
     <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bandarabbas-20270101T215030Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20270101T215030Z.xml</id>
-    <title>High flash-flood warning: 36% chance of passing the 5-year level for rain on wet ground or snowmelt on Sat 2 Jan.</title>
-    <updated>2027-01-01T21:50:30Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-iranshahr-20270102T021633Z.xml</id>
+    <title>Moderate flash-flood warning: 52% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Mon 11 Jan.</title>
+    <updated>2027-01-02T02:16:33Z</updated>
+    <summary>Alert · Iranshahr (Sistan &amp; Baluchestan)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-iranshahr-20270102T021633Z.xml"/>
+  </entry>
+  <entry>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20270102T021633Z.xml</id>
+    <title>Moderate flash-flood warning: 96% chance of passing 80% of the 2-year rainfall on Sat 2 Jan.</title>
+    <updated>2027-01-02T02:16:33Z</updated>
     <summary>Update · Kerman (Kerman)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20270101T215030Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-kerman-20270102T021633Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-jiroft-20270101T215030Z.xml</id>
-    <title>Moderate flash-flood warning: 51% chance of passing 80% of the 2-year rainfall on Sat 9 Jan.</title>
-    <updated>2027-01-01T21:50:30Z</updated>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-jiroft-20270102T021633Z.xml</id>
+    <title>Moderate flash-flood warning: 56% chance of passing 80% of the 2-year rainfall on Sun 10 Jan.</title>
+    <updated>2027-01-02T02:16:33Z</updated>
     <summary>Update · Jiroft (Kerman)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-jiroft-20270101T215030Z.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-jiroft-20270102T021633Z.xml"/>
   </entry>
   <entry>
-    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bushehr-20270101T215030Z.xml</id>
-    <title>Moderate flash-flood warning: 50% chance of passing 80% of the 2-year level for rain on wet ground or snowmelt on Sat 9 Jan.</title>
-    <updated>2027-01-01T21:50:30Z</updated>
-    <summary>Alert · Bushehr (Bushehr)</summary>
-    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bushehr-20270101T215030Z.xml"/>
+    <id>https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bushehr-20270102T021633Z.xml</id>
+    <title>Cancelled: Bushehr</title>
+    <updated>2027-01-02T02:16:33Z</updated>
+    <summary>Cancel · Bushehr (Bushehr)</summary>
+    <link rel="alternate" type="application/cap+xml" href="https://risarezaei.github.io/iran-flood-watch/cap/IFW-rain-bushehr-20270102T021633Z.xml"/>
   </entry>
 </feed>
